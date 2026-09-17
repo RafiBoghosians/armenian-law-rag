@@ -1,0 +1,170 @@
+[
+  {
+    "id": "q01",
+    "language": "am",
+    "type": "factual",
+    "question": "Որո՞նք են Էլեկտրոնային հաղորդակցության մասին օրենքի հիմնական նպատակները:",
+    "expected_answer": "Օրենքի նպատակներից են էլեկտրոնային հաղորդակցության զարգացմանն աջակցելը, արդար ու բաց մրցակցության երաշխավորումը, ծառայությունների հասանելիության ապահովումը ողջ տարածքում, օգտագործողների և օպերատորների շահերի պաշտպանությունը, սակագների մոտեցումը փաստացի ծախսերին, արդյունավետ կարգավորումը, ինչպես նաև սահմանափակ ռեսուրսների (հաճախականություններ, արբանյակային ուղեծիր, համարներ) արդյունավետ օգտագործումը:",
+    "expected_articles": [1]
+  },
+  {
+    "id": "q02",
+    "language": "am",
+    "type": "factual",
+    "question": "Ինչպե՞ս է օրենքը սահմանում «վերջնական օգտագործող» հասկացությունը:",
+    "expected_answer": "Վերջնական օգտագործող է համարվում ցանկացած անձ, որն օգտագործում է հանրային էլեկտրոնային հաղորդակցության ծառայություններ, բայց ինքը այդպիսի ծառայություններ չի առաջարկում կամ մատուցում:",
+    "expected_articles": [2]
+  },
+  {
+    "id": "q03",
+    "language": "en",
+    "type": "factual",
+    "question": "What are the Regulator's core functions under this law?",
+    "expected_answer": "The Regulator must ensure competition in the public electronic communications services and networks sector, including by protecting end-users' choice of price and quality of services and infrastructure, and by preventing any distortion of competition in the provision of electronic communications services and networks.",
+    "expected_articles": [5]
+  },
+  {
+    "id": "q04",
+    "language": "am",
+    "type": "factual",
+    "question": "Ինչպիսի՞ դեպքում է լիցենզիան կամ թույլտվությունը տրամադրվում մրցութային դիմումների կամ աճուրդի միջոցով:",
+    "expected_answer": "Եթե ռադիոհաճախականության օգտագործման թույլտվության թվաքանակը սահմանափակ է ռադիոհաճախականությունների առկայության պատճառով, կամ Կարգավորողն այդպես է որոշել 5-րդ հոդվածի 2-րդ կետի «իզ» ենթակետի համաձայն, ապա թույլտվությունները տրամադրվում են մրցութային դիմումների կամ աճուրդի միջոցով: Կարգավորողը չի կարող մերժել դիմողին միայն այն հիմքով, որ նա ամբողջությամբ կամ մասամբ պատկանում է օտարերկրյա քաղաքացու կամ կազմակերպության:",
+    "expected_articles": [10]
+  },
+  {
+    "id": "q05",
+    "language": "en",
+    "type": "factual",
+    "question": "What is prohibited under the article on radio frequency interference?",
+    "expected_answer": "It is prohibited for any person to use a radio frequency in a manner that has a harmful effect on another person's lawful use of a radio frequency.",
+    "expected_articles": [20]
+  },
+  {
+    "id": "q06",
+    "language": "am",
+    "type": "factual",
+    "question": "Կարո՞ղ է Կարգավորողը կարգավորել ինտերնետ հասանելիության համար գանձվող սակագները:",
+    "expected_answer": "Ոչ. թեև Կարգավորողն իրավասու է կարգավորել գերիշխող չհանդիսացող ծառայություններ մատուցողների սակագները մրցակցությունը և հանրային շահերը պաշտպանելու համար, նա իրավասու չէ կարգավորել ինտերնետային ծառայություններ մատուցողի կողմից ինտերնետ հասանելիության դիմաց գանձվող սակագները:",
+    "expected_articles": [27]
+  },
+  {
+    "id": "q07",
+    "language": "en",
+    "type": "factual",
+    "question": "What interconnection obligation applies to every operator?",
+    "expected_answer": "Every operator is obliged, upon request, to interconnect its public electronic communications network with the public electronic communications network of another operator, including on an \"any-to-any\" and \"end-to-end\" basis so customers of one network can communicate with or receive services from another network.",
+    "expected_articles": [33]
+  },
+  {
+    "id": "q08",
+    "language": "am",
+    "type": "factual",
+    "question": "Ի՞նչ է համընդհանուր ծառայությունը:",
+    "expected_answer": "Համընդհանուր ծառայությունը ծառայությունների որոշակի նվազագույն փաթեթ է, որը հաստատվում է Կարգավորողի և իրավասու մարմնի քաղաքականությանը համապատասխան և բոլոր շահագրգիռ կողմերի հետ խորհրդակցելով, և պետք է հասանելի լինի մատչելի գնով ու սահմանված որակով բոլոր վերջնական օգտագործողներին՝ անկախ աշխարհագրական դիրքից:",
+    "expected_articles": [40]
+  },
+  {
+    "id": "q09",
+    "language": "en",
+    "type": "factual",
+    "question": "What confidentiality obligation do operators have toward customer information?",
+    "expected_answer": "Every operator and service provider must treat as confidential information about the type, location, purpose, destination, quantity, and technical conditions of services used by its customers, and may only disclose it in specific cases such as investigation or prosecution of a criminal offense or a threat to national security, as provided by law.",
+    "expected_articles": [49]
+  },
+  {
+    "id": "q10",
+    "language": "am",
+    "type": "factual",
+    "question": "Ի՞նչ պայմաններով կարող է որևէ անձ միջամտել կամ ձայնագրել էլեկտրոնային հաղորդագրություն:",
+    "expected_answer": "Հաղորդագրության կողմ չհանդիսացող անձը կարող է միջամտել, ձայնագրել կամ բացահայտել հաղորդագրության պարունակությունը միայն հաղորդագրության կողմերի գրավոր համաձայնությամբ կամ դատարանի որոշմամբ՝ օրենքով նախատեսված դեպքերում և կարգով:",
+    "expected_articles": [50]
+  },
+  {
+    "id": "q11",
+    "language": "en",
+    "type": "factual",
+    "question": "Within how many days can a person harmed by a Regulator decision request a review, and what happens next?",
+    "expected_articles": [57],
+    "expected_answer": "A person harmed by a Regulator decision may, within thirty days of its publication, petition the Regulator to review that decision."
+  },
+  {
+    "id": "q12",
+    "language": "am",
+    "type": "factual",
+    "question": "Ի՞նչ նվազագույն և առավելագույն չափերով է սահմանվում տույժը կամ տուգանքը լիցենզավորված ֆիզիկական անձի համար, եթե նա չի կատարել օրենքի որևէ դրույթ:",
+    "expected_answer": "Եթե լիցենզավորված ֆիզիկական անձը չի կատարել օրենքի որևէ դրույթ, տույժը կամ տուգանքը պետք է կազմի նվազագույն աշխատավարձի առնվազն հազարապատիկը, բայց չպետք է գերազանցի նվազագույն աշխատավարձի երկուհազարապատիկը. կրկնվող կամ դիտավորյալ խախտման դեպքում կարող է կիրառվել լրացուցիչ տույժ՝ երկուհազարապատիկի չափով:",
+    "expected_articles": [63]
+  },
+  {
+    "id": "q13",
+    "language": "en",
+    "type": "factual",
+    "question": "When does this law enter into force?",
+    "expected_answer": "The law enters into force on the tenth day following its official publication.",
+    "expected_articles": [67]
+  },
+  {
+    "id": "q14",
+    "language": "am",
+    "type": "factual",
+    "question": "Ի՞նչ իրավունքներ ունեն վերջնական օգտագործողները:",
+    "expected_answer": "Վերջնական օգտագործողներն իրավունք ունեն, ի թիվս այլնի, հավասար հիմունքներով օգտվել հանրային էլեկտրոնային հաղորդակցության ծառայություններից:",
+    "expected_articles": [55]
+  },
+  {
+    "id": "q15",
+    "language": "en",
+    "type": "factual",
+    "question": "Who is responsible for regulating the electronic communications sector in Armenia, and what body created it?",
+    "expected_answer": "The sector is regulated by the \"Regulator\" -- a Commission established under the Republic of Armenia law \"On the Public Services Regulatory Body\" -- which is the government-authorized state body empowered to exercise the powers reserved by this law.",
+    "expected_articles": [2]
+  },
+  {
+    "id": "q16",
+    "language": "en",
+    "type": "synthesis",
+    "question": "If an operator knowingly lets its network be used to threaten or blackmail someone, what confidentiality duty did it already have toward that traffic, and what is the maximum fine it can face?",
+    "expected_answer": "The operator already had a duty under Article 49 to keep information about its customers' communications confidential. Under Article 51, an operator or service provider that knowingly allows its network or services to be used to threaten, deceive, or blackmail another person is subject to the penalty framework in Article 63, and Article 51 caps that penalty at five million AMD.",
+    "expected_articles": [49, 51, 63]
+  },
+  {
+    "id": "q17",
+    "language": "am",
+    "type": "synthesis",
+    "question": "Կապված սակագների կարգավորման և գերիշխող օպերատորների հետ. ո՞ր ծառայությունների սակագները Կարգավորողն իրավասու է կարգավորել, և ինչի՞ վրա նրա իրավասությունը չի տարածվում:",
+    "expected_answer": "Կարգավորողը սահմանում և կարգավորում է ծառայությունների մատուցման մեջ գերիշխողների կողմից մատուցվող կարգավորման ենթակա ծառայությունների սակագները, ինչպես նաև կարող է կարգավորել ոչ գերիշխողների սակագները մրցակցությունը կամ հանրային շահերը պաշտպանելու համար, և կարգավորում է ոչ գերիշխողների կողմից մատուցվող համընդհանուր ծառայությունների սակագները: Սակայն նրա իրավասությունը չի տարածվում ինտերնետային ծառայություններ մատուցողի կողմից ինտերնետ հասանելիության դիմաց գանձվող սակագների վրա:",
+    "expected_articles": [27]
+  },
+  {
+    "id": "q18",
+    "language": "am",
+    "type": "adversarial",
+    "question": "Ի՞նչ է սահմանում այս օրենքը անձնական տվյալների պաշտպանության մասինԝ GDPR-ի պահանջներին համապատասխան:",
+    "expected_answer": "Այս 2005 թվականի օրենքը GDPR-ի կամ դրա նմանատիպ տվյալների պաշտպանության շրջանակի մասին ոչինչ չի սահմանում. այն նախորդում է GDPR-ին և չի հիշատակում այն: Օրենքը սահմանում է միայն հաճախորդի տեղեկությունների գաղտնիության ընդհանուր պարտականություն (Հոդված 49):",
+    "expected_articles": []
+  },
+  {
+    "id": "q19",
+    "language": "en",
+    "type": "adversarial",
+    "question": "What spectrum bands does this law allocate for 5G mobile networks?",
+    "expected_answer": "This law does not allocate specific spectrum bands for 5G or any other generation of mobile technology -- it is technology-neutral and predates 5G. It only sets general principles for allocating and licensing radio frequency use.",
+    "expected_articles": []
+  },
+  {
+    "id": "q20",
+    "language": "en",
+    "type": "adversarial",
+    "question": "What cybersecurity incident reporting obligations does this law impose on telecom operators?",
+    "expected_answer": "The law does not contain cybersecurity incident reporting requirements. It predates modern cybersecurity regulation and only addresses confidentiality of customer information and lawful interception, not breach or incident reporting.",
+    "expected_articles": []
+  },
+  {
+    "id": "q21",
+    "language": "am",
+    "type": "adversarial",
+    "question": "Ի՞նչ պատասխանատվություն է սահմանում օրենքը սոցիալական ցանցերում ատելության խոսքի տարածման համար:",
+    "expected_answer": "Օրենքը որևէ դրույթ չունի սոցիալական ցանցերի, բովանդակության մոդերացիայի կամ ատելության խոսքի վերաբերյալ. այն կարգավորում է էլեկտրոնային հաղորդակցության ցանցերն ու ծառայությունները, այլ ոչ թե դրանցով փոխանցվող բովանդակությունը:",
+    "expected_articles": []
+  }
+]

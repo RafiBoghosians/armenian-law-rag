@@ -1,0 +1,48 @@
+"""Orchestrates retrieve -> assemble context -> generate.
+
+This is the single pipeline the live API, the Streamlit app, and the
+benchmark harness all call -- the benchmark's whole point is comparing
+providers on an *identical* pipeline, so there must be exactly one
+code path for it, not one per caller.
+"""
+import dataclasses
+
+from providers import get_provider
+from providers.base import ProviderResponse
+from rag.prompt_templates import SYSTEM_PROMPT, assemble_context, build_user_prompt
+from retrieval.hybrid_retriever import HybridRetriever
+
+_retriever: HybridRetriever | None = None
+
+
+def get_retriever() -> HybridRetriever:
+    global _retriever
+    if _retriever is None:
+        _retriever = HybridRetriever()
+    return _retriever
+
+
+@dataclasses.dataclass
+class AnswerResult:
+    question: str
+    provider: str
+    retrieved_chunks: list[dict]
+    context: str
+    response: ProviderResponse
+
+
+def answer_question(question: str, provider_name: str, top_k: int = 5) -> AnswerResult:
+    chunks = get_retriever().retrieve(question, top_k=top_k)
+    context = assemble_context(chunks)
+    user_prompt = build_user_prompt(question, context)
+
+    provider = get_provider(provider_name)
+    response = provider.generate(SYSTEM_PROMPT, user_prompt)
+
+    return AnswerResult(
+        question=question,
+        provider=provider_name,
+        retrieved_chunks=chunks,
+        context=context,
+        response=response,
+    )

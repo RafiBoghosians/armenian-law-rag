@@ -1,0 +1,38 @@
+services:
+  build-index:
+    build: .
+    env_file: .env
+    volumes:
+      - .:/app
+    command: ["python", "scripts/build_index.py"]
+    profiles: ["tools"]
+
+  api:
+    build: .
+    env_file: .env
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+    command: ["uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
+
+  app:
+    build: .
+    env_file: .env
+    depends_on:
+      - api
+    environment:
+      - API_BASE_URL=http://api:8000
+    ports:
+      - "8501:8501"
+    volumes:
+      - .:/app
+    command: ["streamlit", "run", "app_streamlit.py", "--server.address=0.0.0.0", "--server.port=8501"]
+
+  benchmark:
+    build: .
+    env_file: .env
+    volumes:
+      - .:/app
+    command: ["python", "-m", "eval.run_benchmark"]
+    profiles: ["tools"]
