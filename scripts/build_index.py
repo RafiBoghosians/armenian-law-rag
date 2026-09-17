@@ -10,7 +10,8 @@ import sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 
 from ingestion.chunk import build_chunks
-from ingestion.parse import ARTICLES_PATH, RAW_PATH, parse_html
+from ingestion.parse import OUT_PATH as ARTICLES_PATH
+from ingestion.parse import RAW_PATH, parse_html
 from ingestion.chunk import OUT_PATH as CHUNKS_PATH
 from retrieval import embeddings, vectorstore
 

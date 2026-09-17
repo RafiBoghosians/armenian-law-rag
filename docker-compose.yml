@@ -4,6 +4,7 @@ services:
     env_file: .env
     volumes:
       - .:/app
+      - hf_cache:/root/.cache/huggingface
     command: ["python", "scripts/build_index.py"]
     profiles: ["tools"]
 
@@ -14,6 +15,7 @@ services:
       - "8000:8000"
     volumes:
       - .:/app
+      - hf_cache:/root/.cache/huggingface
     command: ["uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
 
   app:
@@ -27,6 +29,7 @@ services:
       - "8501:8501"
     volumes:
       - .:/app
+      - hf_cache:/root/.cache/huggingface
     command: ["streamlit", "run", "app_streamlit.py", "--server.address=0.0.0.0", "--server.port=8501"]
 
   benchmark:
@@ -34,5 +37,9 @@ services:
     env_file: .env
     volumes:
       - .:/app
+      - hf_cache:/root/.cache/huggingface
     command: ["python", "-m", "eval.run_benchmark"]
     profiles: ["tools"]
+
+volumes:
+  hf_cache:

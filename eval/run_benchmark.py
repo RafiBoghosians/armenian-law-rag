@@ -23,7 +23,12 @@ RESULTS_DIR = pathlib.Path(__file__).resolve().parent / "results"
 
 def run(providers: list[str], judge_provider_name: str | None, top_k: int = 5) -> list[dict]:
     dataset = json.loads(DATASET_PATH.read_text(encoding="utf-8"))
-    judge_provider = get_provider(judge_provider_name) if judge_provider_name else None
+    judge_provider = None
+    if judge_provider_name:
+        try:
+            judge_provider = get_provider(judge_provider_name)
+        except Exception as exc:  # noqa: BLE001 - judge is a nice-to-have, not fatal
+            print(f"WARNING: judge provider '{judge_provider_name}' unavailable ({exc}); skipping LLM-judge scoring")
 
     rows = []
     for provider_name in providers:

@@ -8,18 +8,23 @@ vectors rather than letting it call an embedding API itself.
 import pathlib
 
 import chromadb
+from chromadb.config import Settings
 
 PERSIST_DIR = pathlib.Path(__file__).resolve().parent.parent / "chroma_db"
 COLLECTION_NAME = "electronic_communications_law"
 
 
+def _client():
+    return chromadb.PersistentClient(path=str(PERSIST_DIR), settings=Settings(anonymized_telemetry=False))
+
+
 def get_collection():
-    client = chromadb.PersistentClient(path=str(PERSIST_DIR))
+    client = _client()
     return client.get_or_create_collection(name=COLLECTION_NAME, metadata={"hnsw:space": "cosine"})
 
 
 def rebuild(chunks: list[dict], embeddings: list[list[float]]) -> None:
-    client = chromadb.PersistentClient(path=str(PERSIST_DIR))
+    client = _client()
     try:
         client.delete_collection(COLLECTION_NAME)
     except Exception:

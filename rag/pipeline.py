@@ -7,7 +7,7 @@ code path for it, not one per caller.
 """
 import dataclasses
 
-from providers import get_provider
+from providers import safe_generate
 from providers.base import ProviderResponse
 from rag.prompt_templates import SYSTEM_PROMPT, assemble_context, build_user_prompt
 from retrieval.hybrid_retriever import HybridRetriever
@@ -36,8 +36,7 @@ def answer_question(question: str, provider_name: str, top_k: int = 5) -> Answer
     context = assemble_context(chunks)
     user_prompt = build_user_prompt(question, context)
 
-    provider = get_provider(provider_name)
-    response = provider.generate(SYSTEM_PROMPT, user_prompt)
+    response = safe_generate(provider_name, SYSTEM_PROMPT, user_prompt)
 
     return AnswerResult(
         question=question,

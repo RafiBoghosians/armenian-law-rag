@@ -79,6 +79,8 @@ def classify_error(exc: Exception) -> str:
         return "rate_limit"
     if "timeout" in name or "timeout" in message:
         return "timeout"
+    if "api key" in message or "unauthorized" in message or "401" in message or "403" in message:
+        return "auth_error"
     if isinstance(exc, (ValueError, KeyError)) or "malformed" in message or "json" in message:
         return "malformed_output"
     return "other"
