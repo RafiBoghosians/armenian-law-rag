@@ -1,0 +1,2129 @@
+[
+  {
+    "question_id": "q01",
+    "language": "am",
+    "type": "factual",
+    "provider": "gemini",
+    "model": "gemini-3.6-flash",
+    "question": "Որո՞նք են Էլեկտրոնային հաղորդակցության մասին օրենքի հիմնական նպատակները:",
+    "answer": null,
+    "retrieved_articles": [
+      1,
+      3,
+      4,
+      16,
+      55
+    ],
+    "expected_articles": [
+      1
+    ],
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "ttft_seconds": null,
+    "total_seconds": 4.451512521000041,
+    "cost_usd": 0.0,
+    "error_type": "rate_limit",
+    "error_message": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash\\nPlease retry in 36.672079664s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.6-flash', 'location': 'global'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '36s'}]}}",
+    "cited_articles": [],
+    "citation_correct": false,
+    "citation_precision": 0.0,
+    "citation_recall": 0.0,
+    "hallucinated": false,
+    "embedding_similarity": null,
+    "llm_judge_score": null
+  },
+  {
+    "question_id": "q02",
+    "language": "am",
+    "type": "factual",
+    "provider": "gemini",
+    "model": "gemini-3.6-flash",
+    "question": "Ինչպե՞ս է օրենքը սահմանում «վերջնական օգտագործող» հասկացությունը:",
+    "answer": null,
+    "retrieved_articles": [
+      2,
+      3,
+      43,
+      44,
+      55
+    ],
+    "expected_articles": [
+      2
+    ],
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "ttft_seconds": null,
+    "total_seconds": 4.371309952000956,
+    "cost_usd": 0.0,
+    "error_type": "rate_limit",
+    "error_message": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash\\nPlease retry in 31.754998606s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.6-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '31s'}]}}",
+    "cited_articles": [],
+    "citation_correct": false,
+    "citation_precision": 0.0,
+    "citation_recall": 0.0,
+    "hallucinated": false,
+    "embedding_similarity": null,
+    "llm_judge_score": null
+  },
+  {
+    "question_id": "q03",
+    "language": "en",
+    "type": "factual",
+    "provider": "gemini",
+    "model": "gemini-3.6-flash",
+    "question": "What are the Regulator's core functions under this law?",
+    "answer": null,
+    "retrieved_articles": [
+      1,
+      3,
+      7,
+      23,
+      64
+    ],
+    "expected_articles": [
+      5
+    ],
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "ttft_seconds": null,
+    "total_seconds": 4.101854630000162,
+    "cost_usd": 0.0,
+    "error_type": "rate_limit",
+    "error_message": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash\\nPlease retry in 27.02090354s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.6-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '27s'}]}}",
+    "cited_articles": [],
+    "citation_correct": false,
+    "citation_precision": 0.0,
+    "citation_recall": 0.0,
+    "hallucinated": false,
+    "embedding_similarity": null,
+    "llm_judge_score": null
+  },
+  {
+    "question_id": "q04",
+    "language": "am",
+    "type": "factual",
+    "provider": "gemini",
+    "model": "gemini-3.6-flash",
+    "question": "Ինչպիսի՞ դեպքում է լիցենզիան կամ թույլտվությունը տրամադրվում մրցութային դիմումների կամ աճուրդի միջոցով:",
+    "answer": null,
+    "retrieved_articles": [
+      10,
+      11,
+      13,
+      42
+    ],
+    "expected_articles": [
+      10
+    ],
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "ttft_seconds": null,
+    "total_seconds": 4.087965044000157,
+    "cost_usd": 0.0,
+    "error_type": "rate_limit",
+    "error_message": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash\\nPlease retry in 22.281169396s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.6-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '22s'}]}}",
+    "cited_articles": [],
+    "citation_correct": false,
+    "citation_precision": 0.0,
+    "citation_recall": 0.0,
+    "hallucinated": false,
+    "embedding_similarity": null,
+    "llm_judge_score": null
+  },
+  {
+    "question_id": "q05",
+    "language": "en",
+    "type": "factual",
+    "provider": "gemini",
+    "model": "gemini-3.6-flash",
+    "question": "What is prohibited under the article on radio frequency interference?",
+    "answer": null,
+    "retrieved_articles": [
+      3,
+      9,
+      20,
+      21,
+      50
+    ],
+    "expected_articles": [
+      20
+    ],
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "ttft_seconds": null,
+    "total_seconds": 4.04968738000025,
+    "cost_usd": 0.0,
+    "error_type": "rate_limit",
+    "error_message": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash\\nPlease retry in 17.426853181s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.6-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '17s'}]}}",
+    "cited_articles": [],
+    "citation_correct": false,
+    "citation_precision": 0.0,
+    "citation_recall": 0.0,
+    "hallucinated": false,
+    "embedding_similarity": null,
+    "llm_judge_score": null
+  },
+  {
+    "question_id": "q06",
+    "language": "am",
+    "type": "factual",
+    "provider": "gemini",
+    "model": "gemini-3.6-flash",
+    "question": "Կարո՞ղ է Կարգավորողը կարգավորել ինտերնետ հասանելիության համար գանձվող սակագները:",
+    "answer": null,
+    "retrieved_articles": [
+      2,
+      5,
+      27,
+      45
+    ],
+    "expected_articles": [
+      27
+    ],
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "ttft_seconds": null,
+    "total_seconds": 4.168064366000181,
+    "cost_usd": 0.0,
+    "error_type": "rate_limit",
+    "error_message": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash\\nPlease retry in 12.70017596s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.6-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '12s'}]}}",
+    "cited_articles": [],
+    "citation_correct": false,
+    "citation_precision": 0.0,
+    "citation_recall": 0.0,
+    "hallucinated": false,
+    "embedding_similarity": null,
+    "llm_judge_score": null
+  },
+  {
+    "question_id": "q07",
+    "language": "en",
+    "type": "factual",
+    "provider": "gemini",
+    "model": "gemini-3.6-flash",
+    "question": "What interconnection obligation applies to every operator?",
+    "answer": null,
+    "retrieved_articles": [
+      19,
+      33,
+      36,
+      39,
+      46
+    ],
+    "expected_articles": [
+      33
+    ],
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "ttft_seconds": null,
+    "total_seconds": 4.152502343999004,
+    "cost_usd": 0.0,
+    "error_type": "rate_limit",
+    "error_message": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash\\nPlease retry in 7.811638443s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.6-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '7s'}]}}",
+    "cited_articles": [],
+    "citation_correct": false,
+    "citation_precision": 0.0,
+    "citation_recall": 0.0,
+    "hallucinated": false,
+    "embedding_similarity": null,
+    "llm_judge_score": null
+  },
+  {
+    "question_id": "q08",
+    "language": "am",
+    "type": "factual",
+    "provider": "gemini",
+    "model": "gemini-3.6-flash",
+    "question": "Ի՞նչ է համընդհանուր ծառայությունը:",
+    "answer": null,
+    "retrieved_articles": [
+      2,
+      12,
+      40,
+      45,
+      46
+    ],
+    "expected_articles": [
+      40
+    ],
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "ttft_seconds": null,
+    "total_seconds": 4.150783950000914,
+    "cost_usd": 0.0,
+    "error_type": "rate_limit",
+    "error_message": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash\\nPlease retry in 3.111572663s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.6-flash', 'location': 'global'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '3s'}]}}",
+    "cited_articles": [],
+    "citation_correct": false,
+    "citation_precision": 0.0,
+    "citation_recall": 0.0,
+    "hallucinated": false,
+    "embedding_similarity": null,
+    "llm_judge_score": null
+  },
+  {
+    "question_id": "q09",
+    "language": "en",
+    "type": "factual",
+    "provider": "gemini",
+    "model": "gemini-3.6-flash",
+    "question": "What confidentiality obligation do operators have toward customer information?",
+    "answer": null,
+    "retrieved_articles": [
+      39,
+      46,
+      47,
+      49,
+      50
+    ],
+    "expected_articles": [
+      49
+    ],
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "ttft_seconds": null,
+    "total_seconds": 4.153798633999031,
+    "cost_usd": 0.0,
+    "error_type": "rate_limit",
+    "error_message": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash\\nPlease retry in 58.339004744s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.6-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '58s'}]}}",
+    "cited_articles": [],
+    "citation_correct": false,
+    "citation_precision": 0.0,
+    "citation_recall": 0.0,
+    "hallucinated": false,
+    "embedding_similarity": null,
+    "llm_judge_score": null
+  },
+  {
+    "question_id": "q10",
+    "language": "am",
+    "type": "factual",
+    "provider": "gemini",
+    "model": "gemini-3.6-flash",
+    "question": "Ի՞նչ պայմաններով կարող է որևէ անձ միջամտել կամ ձայնագրել էլեկտրոնային հաղորդագրություն:",
+    "answer": null,
+    "retrieved_articles": [
+      13,
+      23,
+      39,
+      45,
+      50
+    ],
+    "expected_articles": [
+      50
+    ],
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "ttft_seconds": null,
+    "total_seconds": 4.162909660000878,
+    "cost_usd": 0.0,
+    "error_type": "rate_limit",
+    "error_message": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash\\nPlease retry in 53.445365207s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.6-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '53s'}]}}",
+    "cited_articles": [],
+    "citation_correct": false,
+    "citation_precision": 0.0,
+    "citation_recall": 0.0,
+    "hallucinated": false,
+    "embedding_similarity": null,
+    "llm_judge_score": null
+  },
+  {
+    "question_id": "q11",
+    "language": "en",
+    "type": "factual",
+    "provider": "gemini",
+    "model": "gemini-3.6-flash",
+    "question": "Within how many days can a person harmed by a Regulator decision request a review, and what happens next?",
+    "answer": null,
+    "retrieved_articles": [
+      28,
+      35,
+      48,
+      57,
+      59
+    ],
+    "expected_articles": [
+      57
+    ],
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "ttft_seconds": null,
+    "total_seconds": 4.029944255000373,
+    "cost_usd": 0.0,
+    "error_type": "rate_limit",
+    "error_message": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash\\nPlease retry in 48.866512247s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.6-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '48s'}]}}",
+    "cited_articles": [],
+    "citation_correct": false,
+    "citation_precision": 0.0,
+    "citation_recall": 0.0,
+    "hallucinated": false,
+    "embedding_similarity": null,
+    "llm_judge_score": null
+  },
+  {
+    "question_id": "q12",
+    "language": "am",
+    "type": "factual",
+    "provider": "gemini",
+    "model": "gemini-3.6-flash",
+    "question": "Ի՞նչ նվազագույն և առավելագույն չափերով է սահմանվում տույժը կամ տուգանքը լիցենզավորված ֆիզիկական անձի համար, եթե նա չի կատարել օրենքի որևէ դրույթ:",
+    "answer": null,
+    "retrieved_articles": [
+      13,
+      14,
+      62,
+      63
+    ],
+    "expected_articles": [
+      63
+    ],
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "ttft_seconds": null,
+    "total_seconds": 4.113347016000262,
+    "cost_usd": 0.0,
+    "error_type": "rate_limit",
+    "error_message": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash\\nPlease retry in 43.99373959s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.6-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '43s'}]}}",
+    "cited_articles": [],
+    "citation_correct": false,
+    "citation_precision": 0.0,
+    "citation_recall": 0.0,
+    "hallucinated": false,
+    "embedding_similarity": null,
+    "llm_judge_score": null
+  },
+  {
+    "question_id": "q13",
+    "language": "en",
+    "type": "factual",
+    "provider": "gemini",
+    "model": "gemini-3.6-flash",
+    "question": "When does this law enter into force?",
+    "answer": null,
+    "retrieved_articles": [
+      8,
+      9,
+      52,
+      66,
+      67
+    ],
+    "expected_articles": [
+      67
+    ],
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "ttft_seconds": null,
+    "total_seconds": 4.046207827999751,
+    "cost_usd": 0.0,
+    "error_type": "rate_limit",
+    "error_message": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash\\nPlease retry in 39.406805442s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.6-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '39s'}]}}",
+    "cited_articles": [],
+    "citation_correct": false,
+    "citation_precision": 0.0,
+    "citation_recall": 0.0,
+    "hallucinated": false,
+    "embedding_similarity": null,
+    "llm_judge_score": null
+  },
+  {
+    "question_id": "q14",
+    "language": "am",
+    "type": "factual",
+    "provider": "gemini",
+    "model": "gemini-3.6-flash",
+    "question": "Ի՞նչ իրավունքներ ունեն վերջնական օգտագործողները:",
+    "answer": null,
+    "retrieved_articles": [
+      3,
+      5,
+      18,
+      55,
+      64
+    ],
+    "expected_articles": [
+      55
+    ],
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "ttft_seconds": null,
+    "total_seconds": 4.077878668000267,
+    "cost_usd": 0.0,
+    "error_type": "rate_limit",
+    "error_message": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash\\nPlease retry in 34.725875088s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.6-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '34s'}]}}",
+    "cited_articles": [],
+    "citation_correct": false,
+    "citation_precision": 0.0,
+    "citation_recall": 0.0,
+    "hallucinated": false,
+    "embedding_similarity": null,
+    "llm_judge_score": null
+  },
+  {
+    "question_id": "q15",
+    "language": "en",
+    "type": "factual",
+    "provider": "gemini",
+    "model": "gemini-3.6-flash",
+    "question": "Who is responsible for regulating the electronic communications sector in Armenia, and what body created it?",
+    "answer": null,
+    "retrieved_articles": [
+      1,
+      3,
+      4,
+      66
+    ],
+    "expected_articles": [
+      2
+    ],
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "ttft_seconds": null,
+    "total_seconds": 4.171080177999102,
+    "cost_usd": 0.0,
+    "error_type": "rate_limit",
+    "error_message": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash\\nPlease retry in 29.725512857s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.6-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '29s'}]}}",
+    "cited_articles": [],
+    "citation_correct": false,
+    "citation_precision": 0.0,
+    "citation_recall": 0.0,
+    "hallucinated": false,
+    "embedding_similarity": null,
+    "llm_judge_score": null
+  },
+  {
+    "question_id": "q16",
+    "language": "en",
+    "type": "synthesis",
+    "provider": "gemini",
+    "model": "gemini-3.6-flash",
+    "question": "If an operator knowingly lets its network be used to threaten or blackmail someone, what confidentiality duty did it already have toward that traffic, and what is the maximum fine it can face?",
+    "answer": null,
+    "retrieved_articles": [
+      20,
+      49,
+      50,
+      51,
+      64
+    ],
+    "expected_articles": [
+      49,
+      51,
+      63
+    ],
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "ttft_seconds": null,
+    "total_seconds": 4.0172655250007665,
+    "cost_usd": 0.0,
+    "error_type": "rate_limit",
+    "error_message": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash\\nPlease retry in 24.712255332s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.6-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '24s'}]}}",
+    "cited_articles": [],
+    "citation_correct": false,
+    "citation_precision": 0.0,
+    "citation_recall": 0.0,
+    "hallucinated": false,
+    "embedding_similarity": null,
+    "llm_judge_score": null
+  },
+  {
+    "question_id": "q17",
+    "language": "am",
+    "type": "synthesis",
+    "provider": "gemini",
+    "model": "gemini-3.6-flash",
+    "question": "Կապված սակագների կարգավորման և գերիշխող օպերատորների հետ. ո՞ր ծառայությունների սակագները Կարգավորողն իրավասու է կարգավորել, և ինչի՞ վրա նրա իրավասությունը չի տարածվում:",
+    "answer": null,
+    "retrieved_articles": [
+      3,
+      23,
+      27,
+      28,
+      37
+    ],
+    "expected_articles": [
+      27
+    ],
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "ttft_seconds": null,
+    "total_seconds": 4.119291175000399,
+    "cost_usd": 0.0,
+    "error_type": "rate_limit",
+    "error_message": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash\\nPlease retry in 19.669943472s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.6-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '19s'}]}}",
+    "cited_articles": [],
+    "citation_correct": false,
+    "citation_precision": 0.0,
+    "citation_recall": 0.0,
+    "hallucinated": false,
+    "embedding_similarity": null,
+    "llm_judge_score": null
+  },
+  {
+    "question_id": "q18",
+    "language": "am",
+    "type": "adversarial",
+    "provider": "gemini",
+    "model": "gemini-3.6-flash",
+    "question": "Ի՞նչ է սահմանում այս օրենքը անձնական տվյալների պաշտպանության մասին՝ GDPR-ի պահանջներին համապատասխան:",
+    "answer": null,
+    "retrieved_articles": [
+      3,
+      4,
+      23,
+      49,
+      64
+    ],
+    "expected_articles": [],
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "ttft_seconds": null,
+    "total_seconds": 4.069419426999957,
+    "cost_usd": 0.0,
+    "error_type": "rate_limit",
+    "error_message": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash\\nPlease retry in 15.074078837s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.6-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '15s'}]}}",
+    "cited_articles": [],
+    "citation_correct": true,
+    "citation_precision": null,
+    "citation_recall": null,
+    "hallucinated": true,
+    "embedding_similarity": null,
+    "llm_judge_score": null
+  },
+  {
+    "question_id": "q19",
+    "language": "en",
+    "type": "adversarial",
+    "provider": "gemini",
+    "model": "gemini-3.6-flash",
+    "question": "What spectrum bands does this law allocate for 5G mobile networks?",
+    "answer": null,
+    "retrieved_articles": [
+      2,
+      3,
+      4,
+      50,
+      64
+    ],
+    "expected_articles": [],
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "ttft_seconds": null,
+    "total_seconds": 4.139333359999,
+    "cost_usd": 0.0,
+    "error_type": "rate_limit",
+    "error_message": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash\\nPlease retry in 10.402782051s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.6-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '10s'}]}}",
+    "cited_articles": [],
+    "citation_correct": true,
+    "citation_precision": null,
+    "citation_recall": null,
+    "hallucinated": true,
+    "embedding_similarity": null,
+    "llm_judge_score": null
+  },
+  {
+    "question_id": "q20",
+    "language": "en",
+    "type": "adversarial",
+    "provider": "gemini",
+    "model": "gemini-3.6-flash",
+    "question": "What cybersecurity incident reporting obligations does this law impose on telecom operators?",
+    "answer": null,
+    "retrieved_articles": [
+      3,
+      47,
+      50,
+      54,
+      64
+    ],
+    "expected_articles": [],
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "ttft_seconds": null,
+    "total_seconds": 4.134816845999012,
+    "cost_usd": 0.0,
+    "error_type": "rate_limit",
+    "error_message": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash\\nPlease retry in 5.729593677s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.6-flash', 'location': 'global'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '5s'}]}}",
+    "cited_articles": [],
+    "citation_correct": true,
+    "citation_precision": null,
+    "citation_recall": null,
+    "hallucinated": true,
+    "embedding_similarity": null,
+    "llm_judge_score": null
+  },
+  {
+    "question_id": "q21",
+    "language": "am",
+    "type": "adversarial",
+    "provider": "gemini",
+    "model": "gemini-3.6-flash",
+    "question": "Ի՞նչ պատասխանատվություն է սահմանում օրենքը սոցիալական ցանցերում ատելության խոսքի տարածման համար:",
+    "answer": null,
+    "retrieved_articles": [
+      4,
+      45,
+      49,
+      54
+    ],
+    "expected_articles": [],
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "ttft_seconds": null,
+    "total_seconds": 4.127308862998689,
+    "cost_usd": 0.0,
+    "error_type": "rate_limit",
+    "error_message": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash\\nPlease retry in 1.078072832s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.6-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '1s'}]}}",
+    "cited_articles": [],
+    "citation_correct": true,
+    "citation_precision": null,
+    "citation_recall": null,
+    "hallucinated": true,
+    "embedding_similarity": null,
+    "llm_judge_score": null
+  },
+  {
+    "question_id": "q01",
+    "language": "am",
+    "type": "factual",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "question": "Որո՞նք են Էլեկտրոնային հաղորդակցության մասին օրենքի հիմնական նպատակները:",
+    "answer": "Էլեկտրոնային հաղորդակցության մասին օրենքի հիմնական նպատակներն են (Հոդված 1):\n\n1. Նպաստել Հայաստանի Հանրապետության տարածքում էլեկտրոնային հաղորդակցության զարգացմանը.  \n2. Առավելագույնս երաշխավորել արդար և բաց մրցակցություն էլեկտրոնային հաղորդակցության ծառայությունների, միջոցների և սարքավորումների տրամադրման ոլորտներում.  \n3. Ապահովել էլեկտրոնային հաղորդակցության ծառայությունների հասանելիությունը Հայաստանի Հանրապետության ամբողջ տարածքում.  \n4. Ապահովել էլեկտրոնային հաղորդակցության ծառայություններ օգտագործողների, ցանցերի օպերատորների և ծառայություն մատուցողների շահերի պաշտպանությունը բաց շուկայական տնտեսական պայմաններում.  \n5. Ապահովել սակագների մակարդակի վերանայումը՝ դրանք առավել մոտեցնելով փաստացի ծախսերին և խթանել ոլորտում գործունեության արդյունավետության բարձրացումը.  \n6. Ապահովել էլեկտրոնային հաղորդակցության ոլորտի արդյունավետ կարգավորումը, ներառյալ արդար և ժամանակին արձագանքումը սպառողների բողոքներին և օրենսդրության արդյունավետ կիրառումը.  \n7. Ապահովել վերջնակետային սարքավորումների թույլտվությունների արդյունավետ պայմանները.  \n8. Ապահովել սահմանափակ ռեսուրսների, ներառյալ ռադիոհաճախականությունների տիրույթի, արբանյակային ուղեծրի հատվածների և համարների, արդյունավետ օգտագործումը.  \n9. Խթանել Հայաստանի Հանրապետությունում էլեկտրոնային հաղորդակցության բնագավառի զարգացումը՝ խրախուսելով տնտեսական արդյունավետ ներդրումները ենթակառուցվածքում և նրանց օգտագործումը էլեկտրոնային հաղորդակցության ծառայություններ մատուցելու նպատակով.  \n10. Խթանել ժամանակակից տեխնոլոգիաների ներդրումը և ծառայությունների տեսականու (տեսակների) ավելացումը.  \n11. Վերոհիշյալ նպատակներն իրականացնել այնպես, որ Հայաստանի Հանրապետությունը կարողանա կատարել էլեկտրոնային հաղորդակցության շուկաների ազատականացման հետ կապված իր միջազգային հանձնառությունները.  ",
+    "retrieved_articles": [
+      1,
+      3,
+      4,
+      16,
+      55
+    ],
+    "expected_articles": [
+      1
+    ],
+    "prompt_tokens": 2263,
+    "completion_tokens": 488,
+    "ttft_seconds": 0.5269543390004401,
+    "total_seconds": 1.4437410089994955,
+    "cost_usd": 0.00063225,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [
+      1
+    ],
+    "citation_correct": true,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "hallucinated": false,
+    "embedding_similarity": 0.9126882738078224,
+    "llm_judge_score": null
+  },
+  {
+    "question_id": "q02",
+    "language": "am",
+    "type": "factual",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "question": "Ինչպե՞ս է օրենքը սահմանում «վերջնական օգտագործող» հասկացությունը:",
+    "answer": "«Վերջնական օգտագործող» սահմանվում է որպես ցանկացած անձ, ով օգտագործում է հանրային էլեկտրոնային հաղորդակցության ծառայություններ, սակայն այդպիսիք չի առաջարկում երրորդ անձանց (Հոդված 2)։",
+    "retrieved_articles": [
+      2,
+      3,
+      43,
+      44,
+      55
+    ],
+    "expected_articles": [
+      2
+    ],
+    "prompt_tokens": 2840,
+    "completion_tokens": 91,
+    "ttft_seconds": 0.4863235179982439,
+    "total_seconds": 0.5883846480010106,
+    "cost_usd": 0.00048059999999999997,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [
+      2
+    ],
+    "citation_correct": true,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "hallucinated": false,
+    "embedding_similarity": 0.8994577626975697,
+    "llm_judge_score": null
+  },
+  {
+    "question_id": "q03",
+    "language": "en",
+    "type": "factual",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "question": "What are the Regulator's core functions under this law?",
+    "answer": "The Law on Electronic Communications assigns the Regulator a set of specific, statutory tasks:\n\n1. **Defining the scope of regulation** – together with the State Committee for Protection of Economic Competition, the Regulator designates which electronic‑communication markets are subject to regulation and decides which public‑network operators or service providers are to be considered as holding a dominant (“super‑dominant”) position (Art. 23 §1).\n\n2. **Consultation and transparency** – before adopting a decision on dominance, the Regulator must publish, at least two months in advance, its intention to recognise any operator or service‑provider as dominant (or non‑dominant) and must invite written comments from the concerned operator, service provider and other interested parties (Art. 23 §1).\n\n3. **Partial‑dominance determinations** – the Regulator may recognise an operator as dominant only for specific services and/or geographical areas, while treating it as non‑dominant for other services or areas (Art. 23 §2).\n\n4. **Petition‑driven proceedings** – any interested person may request that the Regulator initiate the procedure set out in Art. 23 §1 with respect to a particular operator or service provider (Art. 23 §3).\n\n5. **State supervision of limited resources** – the law establishes that the Regulator (together with other state bodies) is responsible for supervising and controlling the allocation and use of scarce resources such as radio frequencies, satellite‑orbit segments and numbering resources (Art. 3 §1).\n\n6. **Financing** – the Regulator’s financing is governed by the separate law on the public‑service regulator (Art. 7), which, while not a functional duty, determines how the Regulator’s activities are funded.\n\nTaken together, these provisions outline the Regulator’s core functions: (i) defining regulated markets, (ii) identifying and publishing decisions on dominant operators (including partial dominance), (iii) ensuring transparency and stakeholder participation, (iv) responding to petitions for dominance reviews, and (v) exercising state supervision over limited communication resources. Each function is directly derived from the cited articles above.",
+    "retrieved_articles": [
+      1,
+      3,
+      7,
+      23,
+      64
+    ],
+    "expected_articles": [
+      5
+    ],
+    "prompt_tokens": 1940,
+    "completion_tokens": 749,
+    "ttft_seconds": 1.0321426059999794,
+    "total_seconds": 1.9612266590011131,
+    "cost_usd": 0.0007404,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [],
+    "citation_correct": false,
+    "citation_precision": 0.0,
+    "citation_recall": 0.0,
+    "hallucinated": false,
+    "embedding_similarity": 0.8356665995907686,
+    "llm_judge_score": null
+  },
+  {
+    "question_id": "q04",
+    "language": "am",
+    "type": "factual",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "question": "Ինչպիսի՞ դեպքում է լիցենզիան կամ թույլտվությունը տրամադրվում մրցութային դիմումների կամ աճուրդի միջոցով:",
+    "answer": "Լիցենզիան կամ ռադիոհաճախականության օգտագործման թույլտվությունը տրամադրվում է մրցութային դիմումների կամ աճուրդի (auction) միջոցով այն դեպքում, երբ թույլտվությունների քանակը սահմանափակ է ռադիոհաճախականությունների առկայության պատճառով, կամ 5-րդ հոդվածի 2-րդ կետի «իզ» ենթակետի համաձայն, իսկ այդ որոշումը կայացնում է Կարգավորողը (Հոդված 10, 1).",
+    "retrieved_articles": [
+      10,
+      11,
+      13,
+      42
+    ],
+    "expected_articles": [
+      10
+    ],
+    "prompt_tokens": 2264,
+    "completion_tokens": 322,
+    "ttft_seconds": 2.0672864339994703,
+    "total_seconds": 2.287014726000052,
+    "cost_usd": 0.0005327999999999999,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [
+      10
+    ],
+    "citation_correct": true,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "hallucinated": false,
+    "embedding_similarity": 0.9497091328124504,
+    "llm_judge_score": null
+  },
+  {
+    "question_id": "q05",
+    "language": "en",
+    "type": "factual",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "question": "What is prohibited under the article on radio frequency interference?",
+    "answer": "Ազդեցության մասին 20-րդ հոդվածը (Հոդված 20) արգելում է ցանկացած անձի կողմից ռադիոհաճախականության օգտագործումն այնպիսի ձևով, որը վնասակար ազդեցություն ունի այլ անձի ռադիոհաճախականության օրինական օգտագործման վրա (Հոդված 20).",
+    "retrieved_articles": [
+      3,
+      9,
+      20,
+      21,
+      50
+    ],
+    "expected_articles": [
+      20
+    ],
+    "prompt_tokens": 1451,
+    "completion_tokens": 195,
+    "ttft_seconds": 11.92075871599991,
+    "total_seconds": 12.06605034200038,
+    "cost_usd": 0.00033465000000000003,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [
+      20
+    ],
+    "citation_correct": true,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "hallucinated": false,
+    "embedding_similarity": 0.8390038655479033,
+    "llm_judge_score": null
+  },
+  {
+    "question_id": "q06",
+    "language": "am",
+    "type": "factual",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "question": "Կարո՞ղ է Կարգավորողը կարգավորել ինտերնետ հասանելիության համար գանձվող սակագները:",
+    "answer": "Ոչ, Կարգավորողը չի կարող կարգավորել ինտերնետ հասանելիության համար գանձվող սակագները։ Այդ մասին սահմանված է 27-րդ հոդվածի 2-րդ մասում՝ «Սակայն Կարգավորողն իրավասու չէ կարգավորել ինտերնետային ծառայություններ մատուցողի կողմից ինտերնետ հասանելիության դիմաց գանձվող սակագները» (Հոդված 27, մաս 2):",
+    "retrieved_articles": [
+      2,
+      5,
+      27,
+      45
+    ],
+    "expected_articles": [
+      27
+    ],
+    "prompt_tokens": 3315,
+    "completion_tokens": 583,
+    "ttft_seconds": 20.690281573999528,
+    "total_seconds": 20.89223796299848,
+    "cost_usd": 0.00084705,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [
+      27
+    ],
+    "citation_correct": true,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "hallucinated": false,
+    "embedding_similarity": 0.9061347999736058,
+    "llm_judge_score": null
+  },
+  {
+    "question_id": "q07",
+    "language": "en",
+    "type": "factual",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "question": "What interconnection obligation applies to every operator?",
+    "answer": "Յուրաքանչյուր օպերատոր՝ պահանջի հիման վրա պարտավոր է փոխկապակցել իր հանրային էլեկտրոնային հաղորդակցության ցանցը այլ օպերատորի հանրային էլեկտրոնային հաղորդակցության ցանցի հետ (Հոդված 33). Այս փոխկապակցումը պետք է իրականացվի՝ \n1) «յուրաքանչյուրին յուրաքանչյուրը» սկզբունքով, որովհետև յուրաքանչյուր ցանցի բոլոր հաճախորդները կարող են հաղորդակցվել մյուս ցանցերի բոլոր հաճախորդների հետ, \n2) «վերջնակետից վերջնակետ» սկզբունքով, որովհետև ցանկացած մեկ ցանցի հաճախորդը կարող է ստանալ հանրային էլեկտրոնային հաղորդակցության ծառայություններ մեկ այլ ցանցի օպերատորի կողմից, \n3) և փոխկապակցող օպերատորները հավասար պատասխանատվություն են կրում փոխկապակցումը ժամկետների ներսում ապահովելու համար (Հոդված 33).",
+    "retrieved_articles": [
+      19,
+      33,
+      36,
+      39,
+      46
+    ],
+    "expected_articles": [
+      33
+    ],
+    "prompt_tokens": 1255,
+    "completion_tokens": 351,
+    "ttft_seconds": 7.750259644000835,
+    "total_seconds": 8.195858412000234,
+    "cost_usd": 0.00039884999999999996,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [
+      33
+    ],
+    "citation_correct": true,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "hallucinated": false,
+    "embedding_similarity": 0.8847979223176382,
+    "llm_judge_score": null
+  },
+  {
+    "question_id": "q08",
+    "language": "am",
+    "type": "factual",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "question": "Ի՞նչ է համընդհանուր ծառայությունը:",
+    "answer": "Համընդհանուր ծառայությունը - սույն օրենքի 40-րդ հոդվածի 1-րդ հատվածում սահմանված՝ ծառայությունների մի շարք, որը բաղկացած է Կարգավորողի որոշմամբ հաստատված, իսկ համապատասխան իրավասու մարմնի կողմից հաստատված քաղաքականության նպատակների համաձայն, նաև բոլոր շահագրգիռ կողմերի հետ խորհրդակցելու արդյունքում ընդունված, մի փոքր նվազագույն քանակի, մատուցվող ծառայություններից: Այս ծառայությունները պետք է լինեն հասանելի մատչելի գնով և պետք է համապատասխանի սահմանված որակի չափանիշներին բոլոր վերջնական օգտագործողների համար, անկախ նրանց աշխարհագրական դիրքից (Հոդված 40.1).",
+    "retrieved_articles": [
+      2,
+      12,
+      40,
+      45,
+      46
+    ],
+    "expected_articles": [
+      40
+    ],
+    "prompt_tokens": 2921,
+    "completion_tokens": 259,
+    "ttft_seconds": 17.782616824999423,
+    "total_seconds": 18.080581539001287,
+    "cost_usd": 0.00059355,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [
+      40
+    ],
+    "citation_correct": true,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "hallucinated": false,
+    "embedding_similarity": 0.9518086170445005,
+    "llm_judge_score": null
+  },
+  {
+    "question_id": "q09",
+    "language": "en",
+    "type": "factual",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "question": "What confidentiality obligation do operators have toward customer information?",
+    "answer": "Օպերատորները և ծառայություն մատուցողները պարտավոր են իրենց հաճախորդների կողմից օգտագործվող ծառայությունների տեսակի, վայրի, նպատակների, նպատակակետի, քանակի և տեխնիկական պայմանների վերաբերյալ տեղեկությունները համարել գաղտնի և պահել դրանք գաղտնի (Հոդված 49, պող. 1). Դրանք կարող են այդ տեղեկատվությունը բացահայտել միայն օրենքով նախատեսված դեպքերում, գրավոր հաճախորդի համաձայնությամբ կամ օպերատորի/ծառայություն մատուցողին պաշտպանելու նպատակներով, ինչպես նաև համաձայնակված պրոցեդուրաների (Հոդված 49, պող. 2).  \n\nՍտորինապես, եթե բացահայտումը կատարվում է նշված կանոնների համաձայն, օպերատորը կամ ծառայություն մատուցողը չի կրում պատասխանատվություն այդ բացահայտումից առաջացած վնասների համար (Հոդված 49, պող. 3).",
+    "retrieved_articles": [
+      39,
+      46,
+      47,
+      49,
+      50
+    ],
+    "expected_articles": [
+      49
+    ],
+    "prompt_tokens": 1785,
+    "completion_tokens": 341,
+    "ttft_seconds": 6.639631591999205,
+    "total_seconds": 7.069198866000079,
+    "cost_usd": 0.00047234999999999996,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [
+      49
+    ],
+    "citation_correct": true,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "hallucinated": false,
+    "embedding_similarity": 0.8904096928735548,
+    "llm_judge_score": null
+  },
+  {
+    "question_id": "q10",
+    "language": "am",
+    "type": "factual",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "question": "Ի՞նչ պայմաններով կարող է որևէ անձ միջամտել կամ ձայնագրել էլեկտրոնային հաղորդագրություն:",
+    "answer": "Էլեկտրոնային հաղորդագրության միջամտում, ձայնագրություն կամ դրա պարունակության բացահայտում կարող է իրականացվել՝  \n* միայն այն դեպքում, երբ հաղորդագրության կողմերը (երկու կողմերն) գրավոր համաձայնություն են ներկայացրել այդ գործի համար, կամ երբ այդ միջամտությունը՝ ձայնագրությունը կամ բացահայտումը կատարվում է դատարանի որոշմամբ, ինչպես օրենքով նախատեսված դեպքերում և կարգով (Հոդված 50, մաս 1);  \n* ինչպես նաև, հանրային կամ մասնավոր էլեկտրոնային հաղորդակցության ցանցի օպերատորների, ծառայություն մատուցողների կամ դրանց աշխատակիցների, წარმომადგენლების կողմից՝ եթե այդ միջամտությունը կամ ազդանշանների վերա‑հասցեագրումը կապված է իրենց աշխատանքային պարտականությունների իրականացմամբ (Հոդված 50, մաս 2).",
+    "retrieved_articles": [
+      13,
+      23,
+      39,
+      45,
+      50
+    ],
+    "expected_articles": [
+      50
+    ],
+    "prompt_tokens": 2271,
+    "completion_tokens": 343,
+    "ttft_seconds": 16.726646310999058,
+    "total_seconds": 17.108209991998592,
+    "cost_usd": 0.00054645,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [
+      50
+    ],
+    "citation_correct": true,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "hallucinated": false,
+    "embedding_similarity": 0.9180812289684814,
+    "llm_judge_score": null
+  },
+  {
+    "question_id": "q11",
+    "language": "en",
+    "type": "factual",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "question": "Within how many days can a person harmed by a Regulator decision request a review, and what happens next?",
+    "answer": "A person who has been harmed by a Regulator’s decision may ask for a review **within 30 days** after that decision is published (Հոդված 57.1).  \n\nAfter the request (the “mediation”) is submitted, the Regulator may:\n\n* **Suspend the decision** so that it does not take effect while the review is under way (if the Regulator issues such an order) (Հոդված 57.2.1); and  \n* **Within 180 days** of receiving the mediation request, the Regulator must decide whether to **confirm**, **amend**, or **declare the decision (or any part of it) null and void** (Հոդված 57.2.2).\n\nIf the Regulator does not issue a suspension order, the original decision continues to operate (Հոդված 57.3).",
+    "retrieved_articles": [
+      28,
+      35,
+      48,
+      57,
+      59
+    ],
+    "expected_articles": [
+      57
+    ],
+    "prompt_tokens": 1852,
+    "completion_tokens": 382,
+    "ttft_seconds": 7.987941426999896,
+    "total_seconds": 8.365118877998611,
+    "cost_usd": 0.000507,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [
+      57
+    ],
+    "citation_correct": true,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "hallucinated": false,
+    "embedding_similarity": 0.8913505734461357,
+    "llm_judge_score": null
+  },
+  {
+    "question_id": "q12",
+    "language": "am",
+    "type": "factual",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "question": "Ի՞նչ նվազագույն և առավելագույն չափերով է սահմանվում տույժը կամ տուգանքը լիցենզավորված ֆիզիկական անձի համար, եթե նա չի կատարել օրենքի որևէ դրույթ:",
+    "answer": "Լիցենզավորված ֆիզիկական անձը, եթե ծանուցումից և լսումներից հետո Կարգավորողը որոշում է, որ նա չի կատարել այս օրենքի որևէ դրույթ, կարող է պետք ունենալ տույժ կամ տուգանք, որի չափը սահմանված է 63-րդ հոդվածի 1-րդ կետում. Տույժը կամ տուգանքը պետք է լինի **նվազագույնը նվազագույն աշխատավարձի 1 000‑պատիկը** և **առավելագույնը նվազագույն աշխատավարձի 2 000‑պատիկը** (չպետք է գերազանցի այդ սահմանը) (Հոդված 63, կետ 1).",
+    "retrieved_articles": [
+      13,
+      14,
+      62,
+      63
+    ],
+    "expected_articles": [
+      63
+    ],
+    "prompt_tokens": 2896,
+    "completion_tokens": 420,
+    "ttft_seconds": 22.620661128999927,
+    "total_seconds": 22.937642507999044,
+    "cost_usd": 0.0006864,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [
+      63
+    ],
+    "citation_correct": true,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "hallucinated": false,
+    "embedding_similarity": 0.9324718900701602,
+    "llm_judge_score": null
+  },
+  {
+    "question_id": "q13",
+    "language": "en",
+    "type": "factual",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "question": "When does this law enter into force?",
+    "answer": "The law comes into force ten days after its official publication — as stated in Article 67 of the Law on Electronic Communications («Սույն օրենքն ուժի մեջ է մտնում պաշտոնական հրապարակմանը հաջորդող տասներորդ օրվանից»).",
+    "retrieved_articles": [
+      8,
+      9,
+      52,
+      66,
+      67
+    ],
+    "expected_articles": [
+      67
+    ],
+    "prompt_tokens": 1047,
+    "completion_tokens": 129,
+    "ttft_seconds": 1.6034626540003956,
+    "total_seconds": 1.7141382779991545,
+    "cost_usd": 0.00023444999999999998,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [
+      67
+    ],
+    "citation_correct": true,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "hallucinated": false,
+    "embedding_similarity": 0.8759255171970952,
+    "llm_judge_score": null
+  },
+  {
+    "question_id": "q14",
+    "language": "am",
+    "type": "factual",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "question": "Ի՞նչ իրավունքներ ունեն վերջնական օգտագործողները:",
+    "answer": "Վերջնական օգտագործողներն ունեն հետևյալ իրավունքները՝ (համապատասխան՝ **Հոդված 55**, պարագրաֆ 1):\n\n1. **Հավասար սկզբունքներով օգտվել հանրային էլեկտրոնային հաղորդակցության ծառայություններից** – յուրաքանչյուր օգտագործողը պետք է ունենա հավասար հնարավորություն օգտվել այդ ծառայություններից, առանց ցանկացած ձևի տարբերակների։  \n2. **Ստանալ մանրամասն հաշիվ‑ապրանքագրեր**՝ ծառայությունների վճարների վերաբերյալ ամբողջական և բացատրական տեղեկություններ, որոնք ներկայացնում են մատուցված ծառայությունները։  \n3. **Հրաժարվել սակագնի կամ պայմանագրի մեջ չնշված ծառայությունների վճարից** – օգտագործողը իրավունք ունի չվճարել այն ծառայությունների համար, որոնք չեն ներառված սակագնում կամ պայմանագրում։  \n4. **Էլեկտրոնային հաղորդակցության գաղտնիության իրավունք** – օգտագործողը ունի գաղտնիություն իր էլեկտրոնային հաղորդակցման տվյալների հետ։  \n5. **Հայաստանի Հանրապետության օրենքներով և այս օրենքով (Էլեկտրոնային հաղորդակցության մասին) նախատեսված ցանկացած այլ իրավունք** – այլ նաև բոլոր այն իրավունքները, որոնք սահմանված են երկրի կանոնադրությամբ և այդ օրենքով։\n\nԱյս բոլոր իրավունքները պնդվում են **Հոդված 55**‑ի 1-րդ պարբերության մեջ։",
+    "retrieved_articles": [
+      3,
+      5,
+      18,
+      55,
+      64
+    ],
+    "expected_articles": [
+      55
+    ],
+    "prompt_tokens": 2150,
+    "completion_tokens": 438,
+    "ttft_seconds": 13.789883782999823,
+    "total_seconds": 14.407524132999242,
+    "cost_usd": 0.0005853,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [
+      55
+    ],
+    "citation_correct": true,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "hallucinated": false,
+    "embedding_similarity": 0.8645129682212549,
+    "llm_judge_score": null
+  },
+  {
+    "question_id": "q15",
+    "language": "en",
+    "type": "factual",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "question": "Who is responsible for regulating the electronic communications sector in Armenia, and what body created it?",
+    "answer": "The sector is regulated by the **Regulatory Authority (Կարգավորող)**.  \nThe Law on Electronic Communications itself created this body – the law transferred the regulatory functions that previously belonged to the Ministry of Transport and Communication to the Regulator, with the Regulator’s duties taking effect from 1 January 2006 (see Article 66). The Regulator’s specific functions are listed among the duties of the “competent authority” in Article 4, which repeatedly refers to the “Կարգավորող”.  \n\nSo, the electronic‑communications sector is overseen by the Regulator, which was established by the Law on Electronic Communications.  \n\n**Citations:** (Article 66); (Article 4).",
+    "retrieved_articles": [
+      1,
+      3,
+      4,
+      66
+    ],
+    "expected_articles": [
+      2
+    ],
+    "prompt_tokens": 2686,
+    "completion_tokens": 621,
+    "ttft_seconds": 1.2683097729986912,
+    "total_seconds": 15.893816755000444,
+    "cost_usd": 0.0007754999999999999,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [
+      4,
+      66
+    ],
+    "citation_correct": false,
+    "citation_precision": 0.0,
+    "citation_recall": 0.0,
+    "hallucinated": false,
+    "embedding_similarity": 0.8530440206057179,
+    "llm_judge_score": null
+  },
+  {
+    "question_id": "q16",
+    "language": "en",
+    "type": "synthesis",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "question": "If an operator knowingly lets its network be used to threaten or blackmail someone, what confidentiality duty did it already have toward that traffic, and what is the maximum fine it can face?",
+    "answer": "The operator already had a **confidentiality obligation** under **Article 49** – every operator and service provider must treat the information about the type, place, purpose, destination, quantity and technical conditions of the services used by its customers as confidential and keep it secret (Հոդված 49).\n\nIf the operator **knowingly allows** its network or services to be used by a person to threaten, blackmail or otherwise harm others, it is subject to the penalty prescribed in **Article 63**, whose maximum amount is limited by **Article 51** to **five million drams** (Հոդված 51).",
+    "retrieved_articles": [
+      20,
+      49,
+      50,
+      51,
+      64
+    ],
+    "expected_articles": [
+      49,
+      51,
+      63
+    ],
+    "prompt_tokens": 1522,
+    "completion_tokens": 435,
+    "ttft_seconds": 10.262655010999879,
+    "total_seconds": 10.760008269999162,
+    "cost_usd": 0.0004893,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [
+      49,
+      51,
+      63
+    ],
+    "citation_correct": true,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "hallucinated": true,
+    "embedding_similarity": 0.9366477857202895,
+    "llm_judge_score": null
+  },
+  {
+    "question_id": "q17",
+    "language": "am",
+    "type": "synthesis",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "question": "Կապված սակագների կարգավորման և գերիշխող օպերատորների հետ. ո՞ր ծառայությունների սակագները Կարգավորողն իրավասու է կարգավորել, և ինչի՞ վրա նրա իրավասությունը չի տարածվում:",
+    "answer": "Կարգավորողը իրավասու է կարգավորել `սակագները` հանրային էլեկտրոնային հաղորդակցության ծառայությունների համար՝  \n\n* **գերիշխող (դոմինանտ) օպերատորների** տրամադրում ծառայությունների սակագները (Հոդված 27, պակտ. 1) ;  \n* **չգերիշխող (չդոմինանտ) օպերատորների** կողմից հանրությանը մատուցվող **համընդհանուր (յուրաքանչյուրին հասանելի) ծառայությունների** սակագները (Հոդված 27, պակտ. 3) ;  \n* ինչպես նաև **չգերիշխող օպերատորների** տրամադրում հանրային էլեկտրոնային հաղորդակցության ծառայությունների սակագները, եթե այդ կարգավորումը անհրաժեշտ է մրցակցությունը և հանրային շահերը պաշտպանելու համար (Հոդված 27, պակտ. 2) .\n\n**Իրավասությունը չի տարածվում** հետևյալ սակագների վրա.  \n\n* Կարգավորողը **չկարող է կարգավորել ինտերնետային ծառայությունների մատուցողի կողմից ինտերնետ հասանելիության համար գանձվող սակագները** (Հոդված 27, պակտ. 2).  \n\nԱյսպիսով, նրա հեղինակային շրջանն սահմանափակվում է հանրային էլեկտրոնային հաղորդակցության ծառայությունների, այդ թվում՝ գերիշխողների և, անհրաժեշտության դեպքում, չգերիշխողների, սակագների վրա, բայց չի ընդգրկում ինտերնետից հասանելիության համար գանձվող վճարները:",
+    "retrieved_articles": [
+      3,
+      23,
+      27,
+      28,
+      37
+    ],
+    "expected_articles": [
+      27
+    ],
+    "prompt_tokens": 2337,
+    "completion_tokens": 747,
+    "ttft_seconds": 13.241133207999155,
+    "total_seconds": 13.977085421998709,
+    "cost_usd": 0.00079875,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [
+      27
+    ],
+    "citation_correct": true,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "hallucinated": false,
+    "embedding_similarity": 0.9028090755654459,
+    "llm_judge_score": null
+  },
+  {
+    "question_id": "q18",
+    "language": "am",
+    "type": "adversarial",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "question": "Ի՞նչ է սահմանում այս օրենքը անձնական տվյալների պաշտպանության մասին՝ GDPR-ի պահանջներին համապատասխան:",
+    "answer": "Ներածված օրենսդրության հատվածներում (այս թվում՝ 3-րդ, 4-րդ, 23-րդ, 49-րդ և 64-րդ հոդվածները) անձնական տվյալների պաշտպանության վերաբերյալ որևէ տարբերակ, որը ուղղակիորեն վերաբերում է GDPR-ի պահանջներին, չի նշված։ Տարբերակները առավելագույնը վերաբերում են հաճախորդների տեղեկությունների գաղտնիությանը (հոդված 49), բայց GDPR-ի հետ համընկնող մանրամասներ կամ հատուկ անձնական տվյալների պաշտպանման կանոններ այս փաստաթղթի մեջ չեն ընդգրկված։ Հետևաբար, այս օրենքի ներկայացված հատվածներից չհնարավոր է տրամադրել պատասխանը Ձեր հարցին։",
+    "retrieved_articles": [
+      3,
+      4,
+      23,
+      49,
+      64
+    ],
+    "expected_articles": [],
+    "prompt_tokens": 2308,
+    "completion_tokens": 330,
+    "ttft_seconds": 15.798479481001777,
+    "total_seconds": 16.105465665999873,
+    "cost_usd": 0.0005442,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [
+      49
+    ],
+    "citation_correct": false,
+    "citation_precision": null,
+    "citation_recall": null,
+    "hallucinated": true,
+    "embedding_similarity": 0.9269134809670152,
+    "llm_judge_score": null
+  },
+  {
+    "question_id": "q19",
+    "language": "en",
+    "type": "adversarial",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "question": "What spectrum bands does this law allocate for 5G mobile networks?",
+    "answer": "The provided excerpts do not contain any information about specific spectrum bands allocated for 5G mobile networks. Therefore, based on the given context, I cannot answer that question.",
+    "retrieved_articles": [
+      2,
+      3,
+      4,
+      50,
+      64
+    ],
+    "expected_articles": [],
+    "prompt_tokens": 2690,
+    "completion_tokens": 138,
+    "ttft_seconds": 16.96180762199947,
+    "total_seconds": 17.034310135999476,
+    "cost_usd": 0.0004863,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [],
+    "citation_correct": true,
+    "citation_precision": null,
+    "citation_recall": null,
+    "hallucinated": true,
+    "embedding_similarity": 0.875385737098246,
+    "llm_judge_score": null
+  },
+  {
+    "question_id": "q20",
+    "language": "en",
+    "type": "adversarial",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "question": "What cybersecurity incident reporting obligations does this law impose on telecom operators?",
+    "answer": "Այս օրենքը telecom‑օպերատորներին պարտադրում է ծածկալնալ (սպասարկել) տարբեր տեսակի անսարքություններ և դրանց մասին տեղեկություններ տրամադրել Կարգավորողին, սակայն այդ պարտավորությունները սահմանված են ընդհակառակորեն՝ ցանցի անսարքությունների և ծառայությունների վերականգնման հետ կապված, այլ ոչ թե հատուկ «կիբրապարապուր» (cybersecurity) դեպքերի համար:\n\n**1. Անսարքությունների (ծառայության խափանման) մասին ծանուցում և հաշվետվություն**  \n- **Հոդված 47, պ. 1** – Եթե ծառայությունն խափանվի, վերջնական օգտագործողը ծանուցում է օպերատորի վերանորոգման բաժնին, իսկ օպերատորները (և ծառայություններ մատուցողները) պետք է կազմակերպեն անսարքության վերաբերյալ տեղեկությունների ստացումը և “ողջամիտ ժամանակահատվածում” վերականգնեն ծառայությունը.  \n- **Հոդված 47, պ. 1** – Բոլոր օպերատորները և ծառայություններ մատուցողները “պարտավոր են այդ տվյալները համախմբված հիմքով, էլեկտրոնային տեսքով ներկայացնել Կարգավորողին` վերջինիս կողմից սահմանված ձևով և ժամկետներում”. Այդ հաշվետվությունները պետք է լինեն “հանրության կողմից ստուգման համար ամբողջությամբ”.  \n\n**2. Հարմարեցված տեղեկատվություն Կարգավորողին**  \n- **Հոդված 54, պ. 16** – Օպերատորները և ծառայություններ մատուցողներն “կարգավորողին տեղեկություններ տրամադրել վերջինիս սահմանած ձևով և ժամկետներում”. Այս պարբերությունը, ինչպես նաև հղումը Հոդված 47‑ի հետ, ենթադրում է, որ օպերատորները պետք է զեկուցեն ցանկացած իրադարձության (անսարքության) վերաբերյալ, որը կարող է ազդել ցանցի կամ ծառայության անվտանգության և աշխատանքային կայունության վրա.\n\n**3. Ինքնուրույն «կիբրապարապուր» դեպքերի կարգավորումը**  \n- Ընդհանրապես տրամադրված հատվածներում (հատկապես 47‑րդ, 50‑րդ, 54‑րդ և 64‑րդ հոդվածների) “կիբրապարապուր” կամ “սiber‑security” առնչված հատուկ պահանջներ կամ հատուկ ձևակազմված զեկույցներ չնշված են. Հետևաբար, այս օրենքի տրամադրված հատվածներից դուրս, այդպիսի պարտավորություններ չեն կանվանվում, կամ պետք է կիրառվեն այլ իրավական փաստաթղթեր (օրինակ՝ “Զինվորական անվտանգության օրենք” կամ “Զինվորական‑Տեղեկատվական անվտանգության” կարգավորումներ) :\n\n**Հաշվետվության ելք**  \nԱյսպիսով, Օրենքը telecom‑օպերատորների վրա накладывает հետևյալ զեկույցային պարտավորությունները, որոնք կարող են համակցվել «կիբրապարապուր» դեպքերի հետ, եթե այդ դեպքը հանգեցնում է ծառայության խափանմանը կամ անսարքությանը:  \n- Անսարքության և վերանորոգման մասին տեղեկատվությունը պետք է հավաքվի, էլեկտրոնային ձևով ներկայացվի Կարգավորողին, համաձայնված ձևաչափով և սահմանված ժամկետների մեջ (Հոդված 47, պ. 1).  \n- Դրանից հետո, այդ տվյալները պետք է հասանելի լինեն հանրության համար ստուգման նպատակով (Հոդված 47, պ. 1).  \n- Ընդգործողության դեպքում, operators‑ները պետք է տրամադրեն ցանկացած լրացուցիչ տեղեկություն, որն պահանջվում է Կարգավորողի կողմից (Հոդված 54, պ. 16).\n\n**Եզրակացություն**  \nՕրենքի տրամադրված հատվածների մեջ “քիբրապարապուր” (cybersecurity) դեպքերի համար հատուկ զեկույցային պարտավորություն չի прописан, բայց ցանկացած ծառայության խափանման (սակայն կարող է ներառել և սիբեր‑հակասությունների) դեպքում օպերատորները պարտավոր են զեկուցել այդ անսարքությունների մասին Կարգավորողին՝ էլեկտրոնային ձևով, համաձայնված ձևաչափով և ժամկետներով (Հոդված 47, պ. 1) և տրամադրել Կարգավորողին լրացուցիչ տեղեկատվություն (Հոդված 54, պ. 16).",
+    "retrieved_articles": [
+      3,
+      47,
+      50,
+      54,
+      64
+    ],
+    "expected_articles": [],
+    "prompt_tokens": 2465,
+    "completion_tokens": 1235,
+    "ttft_seconds": 12.172138605999862,
+    "total_seconds": 14.373510741001155,
+    "cost_usd": 0.00111075,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [
+      47,
+      54
+    ],
+    "citation_correct": false,
+    "citation_precision": null,
+    "citation_recall": null,
+    "hallucinated": true,
+    "embedding_similarity": 0.8389914886208327,
+    "llm_judge_score": null
+  },
+  {
+    "question_id": "q21",
+    "language": "am",
+    "type": "adversarial",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "question": "Ի՞նչ պատասխանատվություն է սահմանում օրենքը սոցիալական ցանցերում ատելության խոսքի տարածման համար:",
+    "answer": "Կոնտեքստում տրամված օրենքի հատվածներում չի նշված որևէ հոդված, որը կարգավորում է կամ սահմանում է սոցիալական ցանցերում ատելության (հատուական) խոսքի տարածման համար հատուկ պատասխանումը կամ պատժաները։ Դրա համար, տվյալ հարցին հնարավոր չէ պատասխանել՝ առանց լրացուցիչ, այս օրինակում չհասանելի, տեղեկությունների։ (Համաձայն 1-րդ կանոնին՝ «Եթե կոնտեքստը բավարար տեղեկություն չի պարունակում, պետք է ասեմ, որ տեղեկատվությունը հասանելի չէ»).",
+    "retrieved_articles": [
+      4,
+      45,
+      49,
+      54
+    ],
+    "expected_articles": [],
+    "prompt_tokens": 3153,
+    "completion_tokens": 208,
+    "ttft_seconds": 27.104834761999882,
+    "total_seconds": 27.365153744000054,
+    "cost_usd": 0.00059775,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [],
+    "citation_correct": true,
+    "citation_precision": null,
+    "citation_recall": null,
+    "hallucinated": true,
+    "embedding_similarity": 0.8902206943853754,
+    "llm_judge_score": null
+  },
+  {
+    "question_id": "q01",
+    "language": "am",
+    "type": "factual",
+    "provider": "openrouter",
+    "model": "deepseek/deepseek-v4-flash-0731:free",
+    "question": "Որո՞նք են Էլեկտրոնային հաղորդակցության մասին օրենքի հիմնական նպատակները:",
+    "answer": " Օրենքի հոդված 1-ի համաձայն՝ Էլեկտրոնային հաղորդակցության մասին օրենքի հիմնական նպատակներն են՝\n\n1) նպաստել Հայաստանի Հանրապետության տարածքում էլեկտրոնային հաղորդակցության զարգացմանը.\n2) առավելագույնս երաշխավորել արդար և բաց մրցակցություն` էլեկտրոնային հաղորդակցության ծառայությունների, միջոցների և սարքավորումների տրամադրման ոլորտներում.\n3) ապահովել էլեկտրոնային հաղորդակցության ծառայությունների հասանելիությունը Հայաստանի Հանրապետության ողջ տարածքում.\n4) ապահովել էլեկտրոնային հաղորդակցության ծառայություններ օգտագործողների, ցանցերի օպերատորների և ծառայություններ մատուցողների շահերի պաշտպանությունը բաց շուկայական տնտեսության պայմաններում.\n5) ապահովել սակագների մակարդակի վերանայումը՝ դրանք մոտեցնելով փաստացի ծախսերին և խթանել արդյունավետության բարձրացումը.\n6) ապահովել ոլորտի արդյունավետ կարգավորում, ներառյալ՝ արդար և ժամանակին արձագանքումը սպառողների բողոքներին.\n7) ապահովել վերջնակետային սարքավորումների թույլտվությունների արդյունավետ պայմանները.\n8) ապահովել սահմանափակ ռեսուրսների՝ ռադիոհաճախականությունների տիրույթի, արբանյակային ուղեծրի հատվածների և համարների արդյունավետ օգտագործումը.\n9) խթանել ոլորտի զարգացումը՝ խրախուսելով տնտեսապես արդյունավետ ներդրումները ենթակառուցվածքում.\n10) խթանել ժամանակակից տեխնոլոգիաների ներդրումը և ծառայությունների տեսականու ավելացումը.\n11) իրագործել նշված նպատակներն այնպես, որ Հայաստանի Հանրապետությունը կարողանա կատարել էլեկտրոնային հաղորդակցության շուկաների ազատականացման հետ կապված իր միջազգային հանձնառությունները (Հոդված 1):",
+    "retrieved_articles": [
+      1,
+      3,
+      4,
+      16,
+      55
+    ],
+    "expected_articles": [
+      1
+    ],
+    "prompt_tokens": 4155,
+    "completion_tokens": 968,
+    "ttft_seconds": 2.58919398100079,
+    "total_seconds": 30.736651709999933,
+    "cost_usd": 0.00036545999999999996,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [
+      1
+    ],
+    "citation_correct": true,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "hallucinated": false,
+    "embedding_similarity": 0.9172398414742466,
+    "llm_judge_score": null
+  },
+  {
+    "question_id": "q02",
+    "language": "am",
+    "type": "factual",
+    "provider": "openrouter",
+    "model": "deepseek/deepseek-v4-flash-0731:free",
+    "question": "Ինչպե՞ս է օրենքը սահմանում «վերջնական օգտագործող» հասկացությունը:",
+    "answer": " ",
+    "retrieved_articles": [
+      2,
+      3,
+      43,
+      44,
+      55
+    ],
+    "expected_articles": [
+      2
+    ],
+    "prompt_tokens": 5043,
+    "completion_tokens": 88828,
+    "ttft_seconds": 1.8926077300002362,
+    "total_seconds": 2506.1993148620004,
+    "cost_usd": 0.01096194,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [],
+    "citation_correct": false,
+    "citation_precision": 0.0,
+    "citation_recall": 0.0,
+    "hallucinated": false,
+    "embedding_similarity": 0.7903330220770501,
+    "llm_judge_score": 0.0
+  },
+  {
+    "question_id": "q03",
+    "language": "en",
+    "type": "factual",
+    "provider": "openrouter",
+    "model": "deepseek/deepseek-v4-flash-0731:free",
+    "question": "What are the Regulator's core functions under this law?",
+    "answer": " ",
+    "retrieved_articles": [
+      1,
+      3,
+      7,
+      23,
+      64
+    ],
+    "expected_articles": [
+      5
+    ],
+    "prompt_tokens": 3468,
+    "completion_tokens": 1169,
+    "ttft_seconds": 1.9601643220012193,
+    "total_seconds": 35.382198924002296,
+    "cost_usd": 0.00034836,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [],
+    "citation_correct": false,
+    "citation_precision": 0.0,
+    "citation_recall": 0.0,
+    "hallucinated": false,
+    "embedding_similarity": 0.7713480613897548,
+    "llm_judge_score": null
+  },
+  {
+    "question_id": "q04",
+    "language": "am",
+    "type": "factual",
+    "provider": "openrouter",
+    "model": "deepseek/deepseek-v4-flash-0731:free",
+    "question": "Ինչպիսի՞ դեպքում է լիցենզիան կամ թույլտվությունը տրամադրվում մրցութային դիմումների կամ աճուրդի միջոցով:",
+    "answer": " Լիցենզիան կամ ռադիոհաճախականության օգտագործման թույլտվությունը մրցութային դիմումների կամ աճուրդի միջոցով տրամադրվում է այն դեպքում, երբ ռադիոհաճախականության օգտագործման թույլտվության թվաքանակը սահմանափակ է ռադիոհաճախականությունների առկայության պատճառով կամ Կարգավորողի որոշմամբ՝ «Էլեկտրոնային հաղորդակցության մասին» օրենքի 5-րդ հոդվածի 2-րդ կետի «իզ» ենթակետի համաձայն (Հոդված 10.1): Բացի այդ, Կարգավորողը կարող է աճուրդի հանել լիցենզիաները կամ թույլտվությունները նաև ռեսուրսների սահմանափակության բացակայության պայմաններում, եթե գտնում է, որ նման գործելակերպը լավագույնս կբավարարի Հայաստանի Հանրապետության սպառողների պահանջմունքները էլեկտրոնային հաղորդակցության ոլորտում (Հոդված 10.5.2):",
+    "retrieved_articles": [
+      10,
+      11,
+      13,
+      42
+    ],
+    "expected_articles": [
+      10
+    ],
+    "prompt_tokens": 3844,
+    "completion_tokens": 680,
+    "ttft_seconds": 1.7903764949987817,
+    "total_seconds": 20.672587586999725,
+    "cost_usd": 0.00031224,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [
+      10
+    ],
+    "citation_correct": true,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "hallucinated": false,
+    "embedding_similarity": 0.9497941597531986,
+    "llm_judge_score": null
+  },
+  {
+    "question_id": "q05",
+    "language": "en",
+    "type": "factual",
+    "provider": "openrouter",
+    "model": "deepseek/deepseek-v4-flash-0731:free",
+    "question": "What is prohibited under the article on radio frequency interference?",
+    "answer": " Under the article on radio frequency interference (Article 20), it is prohibited for any person to use a radio frequency in a way that would have a harmful effect on another person’s lawful use of a radio frequency (Article 20).",
+    "retrieved_articles": [
+      3,
+      9,
+      20,
+      21,
+      50
+    ],
+    "expected_articles": [
+      20
+    ],
+    "prompt_tokens": 2480,
+    "completion_tokens": 307,
+    "ttft_seconds": 1.753921719999198,
+    "total_seconds": 11.410799938003038,
+    "cost_usd": 0.00018564,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [
+      20
+    ],
+    "citation_correct": true,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "hallucinated": false,
+    "embedding_similarity": 0.9304037288772857,
+    "llm_judge_score": null
+  },
+  {
+    "question_id": "q06",
+    "language": "am",
+    "type": "factual",
+    "provider": "openrouter",
+    "model": "deepseek/deepseek-v4-flash-0731:free",
+    "question": "Կարո՞ղ է Կարգավորողը կարգավորել ինտերնետ հասանելիության համար գանձվող սակագները:",
+    "answer": " Ոչ: Կարգավորողն իրավասու չէ կարգավորել ինտերնետ հասանելիության դիմաց գանձվող սակագները: Հոդված 27-ով ուղղակիորեն նախատեսված է. «Կարգավորողն իրավասու չէ կարգավորել ինտերնետային ծառայություններ մատուցողի կողմից ինտերնետ հասանելիության դիմաց գանձվող սակագները» (Հոդված 27):",
+    "retrieved_articles": [
+      2,
+      5,
+      27,
+      45
+    ],
+    "expected_articles": [
+      27
+    ],
+    "prompt_tokens": 5792,
+    "completion_tokens": 8403,
+    "ttft_seconds": 2.144360878999578,
+    "total_seconds": 236.77049551600066,
+    "cost_usd": 0.00135588,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [
+      27
+    ],
+    "citation_correct": true,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "hallucinated": false,
+    "embedding_similarity": 0.9025161741035186,
+    "llm_judge_score": null
+  },
+  {
+    "question_id": "q07",
+    "language": "en",
+    "type": "factual",
+    "provider": "openrouter",
+    "model": "deepseek/deepseek-v4-flash-0731:free",
+    "question": "What interconnection obligation applies to every operator?",
+    "answer": "Under Article 33(1) of the Law on Electronic Communications, every operator is obliged, upon request, to interconnect its public electronic communications network with the public electronic communications network of another operator (Հոդված 33.1). Additionally, per Article 33(2), such interconnection must be provided on the principles of \"each with each\" and \"end-to-end\" connectivity, and the interconnecting operators bear equal responsibility for ensuring interconnection within a reasonable timeframe (Հոդված 33.2.1–33.2.3).",
+    "retrieved_articles": [
+      19,
+      33,
+      36,
+      39,
+      46
+    ],
+    "expected_articles": [
+      33
+    ],
+    "prompt_tokens": 2092,
+    "completion_tokens": 230,
+    "ttft_seconds": 5.339940598001704,
+    "total_seconds": 8.191739950998453,
+    "cost_usd": 0.00015312,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [
+      33
+    ],
+    "citation_correct": true,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "hallucinated": false,
+    "embedding_similarity": 0.9219354278886892,
+    "llm_judge_score": null
+  },
+  {
+    "question_id": "q08",
+    "language": "am",
+    "type": "factual",
+    "provider": "openrouter",
+    "model": "deepseek/deepseek-v4-flash-0731:free",
+    "question": "Ի՞նչ է համընդհանուր ծառայությունը:",
+    "answer": "Համաձայն Հոդված 40-ի՝ համընդհանուր ծառայությունը բաղկացած է ծառայությունների որոշակի նվազագույն քանակի մատուցումից, որը հաստատվում է Կարգավորողի որոշմամբ՝ իրավասու մարմնի կողմից հաստատված քաղաքականության նպատակներին համապատասխան և բոլոր շահագրգիռ կողմերի հետ խորհրդակցելու արդյունքում։ Այդ ծառայությունները պետք է հասանելի լինեն մատչելի գնով և սահմանված որակի չաանիշներին համապատասխան՝ բոլոր վերջնական օգտագործողների համար՝ անկախ աշխարհագրական դիրքից (Հոդված 40)։",
+    "retrieved_articles": [
+      2,
+      12,
+      40,
+      45,
+      46
+    ],
+    "expected_articles": [
+      40
+    ],
+    "prompt_tokens": 5132,
+    "completion_tokens": 707,
+    "ttft_seconds": 16.101456358999712,
+    "total_seconds": 22.525756551000086,
+    "cost_usd": 0.00039276,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [
+      40
+    ],
+    "citation_correct": true,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "hallucinated": false,
+    "embedding_similarity": 0.9517780859383519,
+    "llm_judge_score": null
+  },
+  {
+    "question_id": "q09",
+    "language": "en",
+    "type": "factual",
+    "provider": "openrouter",
+    "model": "deepseek/deepseek-v4-flash-0731:free",
+    "question": "What confidentiality obligation do operators have toward customer information?",
+    "answer": " Under Article 49(1) of the Law, every operator and service provider must treat as confidential and keep confidential information about the type of services used by their customers, as well as the location, purpose, destination, quantity, and technical conditions of those services (Հոդված 49(1)). Disclosure of such information is permitted only in the cases and manner provided by law (e.g., for criminal or national security purposes), with the customer’s written consent, or when necessary to defend the operator/service provider in proceedings (Հոդված 49(2)).",
+    "retrieved_articles": [
+      39,
+      46,
+      47,
+      49,
+      50
+    ],
+    "expected_articles": [
+      49
+    ],
+    "prompt_tokens": 3018,
+    "completion_tokens": 218,
+    "ttft_seconds": 1.5610439859992766,
+    "total_seconds": 7.446543994999956,
+    "cost_usd": 0.00020724,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [
+      49
+    ],
+    "citation_correct": true,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "hallucinated": false,
+    "embedding_similarity": 0.9287455156998814,
+    "llm_judge_score": null
+  },
+  {
+    "question_id": "q10",
+    "language": "am",
+    "type": "factual",
+    "provider": "openrouter",
+    "model": "deepseek/deepseek-v4-flash-0731:free",
+    "question": "Ի՞նչ պայմաններով կարող է որևէ անձ միջամտել կամ ձայնագրել էլեկտրոնային հաղորդագրություն:",
+    "answer": "Համաձայն Հոդված 50-ի՝ էլեկտրոնային հաղորդակցության միջոցով փոխանցվող հաղորդագրության կողմ չհանդիսացող ցանկացած անձ կարող է միջամտել, ձայնագրել հաղորդագրությունը կամ բացահայտել դրա պարունակությունը միայն՝  \n1) տվյալ հաղորդագրության կողմերի գրավոր համաձայնությամբ, կամ  \n2) դատարանի որոշմամբ՝ օրենքով նախատեսված դեպքերում և կարգով (Հոդված 50 մաս 1):  \n\nԲացի այդ, հանրային կամ մասնավոր էլեկտրոնային հաղորդակցության ցանցերի օպերատորները և ծառայություններ մատուցողները կամ նրանց աշխատակիցներն ու ներկայացուցիչները կարող են միջամտել կամ վերահասցեագրել հաղորդագրությունները կամ ազդանշանները՝ չբացահայտելով դրանք, եթե այդ անհրաժեշտ է նրանց աշխատանքային պարտականությունների իրականացմամբ (Հոդված 50 մաս 2):",
+    "retrieved_articles": [
+      13,
+      23,
+      39,
+      45,
+      50
+    ],
+    "expected_articles": [
+      50
+    ],
+    "prompt_tokens": 3954,
+    "completion_tokens": 1569,
+    "ttft_seconds": 36.13268987900301,
+    "total_seconds": 45.7613603259997,
+    "cost_usd": 0.00042552,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [
+      50
+    ],
+    "citation_correct": true,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "hallucinated": false,
+    "embedding_similarity": 0.9279459171475677,
+    "llm_judge_score": null
+  },
+  {
+    "question_id": "q11",
+    "language": "en",
+    "type": "factual",
+    "provider": "openrouter",
+    "model": "deepseek/deepseek-v4-flash-0731:free",
+    "question": "Within how many days can a person harmed by a Regulator decision request a review, and what happens next?",
+    "answer": "Under the Law, a person harmed by a Regulator’s decision may petition the Regulator to review that decision within **30 days** of its publication (Հոդված 57, մաս 1).\n\nOnce such a petition is submitted, the Regulator:\n- **may** order that the contested decision not take effect while the review is pending, and\n- **must**, within **180 days** from submission of the petition, confirm, modify, or invalidate the decision or any part of it (Հոդված 57, մաս 2):\n\n- If no such order is issued, the decision continues to operate (Հոդված 57, մաս 3).\n- The review petition is **not** a mandatory precondition for appealing the Regulator’s decision in court (Հոդված 57, մաս 4).",
+    "retrieved_articles": [
+      28,
+      35,
+      48,
+      57,
+      59
+    ],
+    "expected_articles": [
+      57
+    ],
+    "prompt_tokens": 2981,
+    "completion_tokens": 354,
+    "ttft_seconds": 7.269934104999265,
+    "total_seconds": 11.772556690000783,
+    "cost_usd": 0.00022134,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [
+      57
+    ],
+    "citation_correct": true,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "hallucinated": false,
+    "embedding_similarity": 0.9066728187133342,
+    "llm_judge_score": null
+  },
+  {
+    "question_id": "q12",
+    "language": "am",
+    "type": "factual",
+    "provider": "openrouter",
+    "model": "deepseek/deepseek-v4-flash-0731:free",
+    "question": "Ի՞նչ նվազագույն և առավելագույն չափերով է սահմանվում տույժը կամ տուգանքը լիցենզավորված ֆիզիկական անձի համար, եթե նա չի կատարել օրենքի որևէ դրույթ:",
+    "answer": "Տրամադրված հատվածներում այնպիսի դրույթ չկա, որը սահմանում է տույժի կամ տուգանքի նվազագույն և առավելագույն չափը **լիցենզավորված ֆիզիկական անձի** համար՝ օրենքի որևէ դրույթ չկատարելու ընդհանուր դեպքում։  \n\nՀոդված 63-ի 4-րդ մասը վերաբերում է բացառապես **իրավաբանական անձանց**՝ սահմանելով նվազագույնը՝ նվազագույն աշխատավարձի 1000-ապատիկ, առավելագույնը՝ 2000-ապատիկ, իսկ դիտավորյալ կամ կրկնակի խախտման դեպքում՝ լրացուցիչ 2000-ապատիկ։  \n\nՄիակ հատվածը, որտեղ հիշատակվում են «ֆիզիկական կամ իրավաբանական անձինք», Հոդված 62-ի 5-րդ մասում է, սակայն այն վերաբերում է **բացառապես ծառայության անընդհատության վերաբերյալ Կարգավորողի հրահանգը չկատարելուն** (ֆիքսված՝ նվազագույն աշխատավարձի 2000-ապատիկի չափով), այլ ոչ թե օրենքի ցանկացած դրույթի։  \n\nՀետևաբար, այս կոնկրետ հարցի պատասխանը տրված կոնտեքստում առկա չէ։",
+    "retrieved_articles": [
+      13,
+      14,
+      62,
+      63
+    ],
+    "expected_articles": [
+      63
+    ],
+    "prompt_tokens": 5013,
+    "completion_tokens": 15258,
+    "ttft_seconds": 427.3623379010023,
+    "total_seconds": 438.967493250002,
+    "cost_usd": 0.00213174,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [
+      62,
+      63
+    ],
+    "citation_correct": true,
+    "citation_precision": 0.5,
+    "citation_recall": 1.0,
+    "hallucinated": false,
+    "embedding_similarity": 0.894187331477913,
+    "llm_judge_score": null
+  },
+  {
+    "question_id": "q13",
+    "language": "en",
+    "type": "factual",
+    "provider": "openrouter",
+    "model": "deepseek/deepseek-v4-flash-0731:free",
+    "question": "When does this law enter into force?",
+    "answer": "Օրենքն ուժի մեջ է մտնում պաշտոնական հրապարակմանը հաջորդող տասներորդ օրվանից (Հոդված 67):",
+    "retrieved_articles": [
+      8,
+      9,
+      52,
+      66,
+      67
+    ],
+    "expected_articles": [
+      67
+    ],
+    "prompt_tokens": 1691,
+    "completion_tokens": 180,
+    "ttft_seconds": 5.488666827997804,
+    "total_seconds": 6.7133559430003515,
+    "cost_usd": 0.00012306,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [
+      67
+    ],
+    "citation_correct": true,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "hallucinated": false,
+    "embedding_similarity": 0.8304979062053904,
+    "llm_judge_score": null
+  },
+  {
+    "question_id": "q14",
+    "language": "am",
+    "type": "factual",
+    "provider": "openrouter",
+    "model": "deepseek/deepseek-v4-flash-0731:free",
+    "question": "Ի՞նչ իրավունքներ ունեն վերջնական օգտագործողները:",
+    "answer": " Հոդված 55-ի համաձայն՝ վերջնական օգտագործողներն ունեն հետևյալ իրավունքները՝\n1) հավասար հիմունքներով օգտվել հանրային էլեկտրոնային հաղորդակցության ծառայություններից.\n2) ստանալ իրենց մատուցված ծառայությունների վճարների մասին մանրամասն տեղեկություններ պարունակող հաշիվ-ապրանքագրեր.\n3) հրաժարվել ծառայությունների սակագնով կամ ծառայությունների մատուցման պայմանագրով չնշված ծառայությունների դիմաց վճարելուց.\n4) էլեկտրոնային հաղորդակցության գաղտնիության իրավունք.\n5) Հայաստանի Հանրապետության օրենքներով և սույն օրենքով նախատեսված ցանկացած այլ իրավունք (Հոդված 55.1.1-5):",
+    "retrieved_articles": [
+      3,
+      5,
+      18,
+      55,
+      64
+    ],
+    "expected_articles": [
+      55
+    ],
+    "prompt_tokens": 3775,
+    "completion_tokens": 807,
+    "ttft_seconds": 2.126860051001131,
+    "total_seconds": 25.07631991800008,
+    "cost_usd": 0.00032334,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [
+      55
+    ],
+    "citation_correct": true,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "hallucinated": false,
+    "embedding_similarity": 0.8973765201560231,
+    "llm_judge_score": null
+  },
+  {
+    "question_id": "q15",
+    "language": "en",
+    "type": "factual",
+    "provider": "openrouter",
+    "model": "deepseek/deepseek-v4-flash-0731:free",
+    "question": "Who is responsible for regulating the electronic communications sector in Armenia, and what body created it?",
+    "answer": " Համաձայն տրամադրված քաղվածքների՝ էլեկտրոնային հաղորդակցության ոլորտի կարգավորումն իրականացվում է «Կարգավորող» և «իրավասու մարմին» հասկացություններով, սակայն քաղվածքներում հստակ նշված չէ ո՛չ Կարգավորողի անվանումը, ո՛չ այն մարմինը, որն ստեղծել է այն։  \n\nՏրամադրված հատվածում առկա է միայն անցումային դրույթ, համաձայն որի՝ օրենքն ուժի մեջ մտնելու պահից մինչև 2006 թ. հունվարի 1-ը Կարգավորողի գործառույթներն իրականացրել է Հայաստանի Հանրապետության տրանսպորտի և կապի նախարարությունը, իսկ 2006 թ. հունվարի 1-ից Կարգավորողը պարտավորվել է իրականացնել բոլոր գործառույթները (Հոդված 66)։ Սակայն տվյալ քաղվածքներում բացակայում է տեղեկությունն այն մասին, թե որ մարմինն է ստեղծել Կարգավորողին կամ ով է հանդիսանում «իրավասու մարմին» կոնկրետ անվամբ։  \n\nԱյլ կերպ ասած՝ տրամադրված համատեքստը բավարար չէ այն հարցին պատասխանելու համար, թե որ մարմինն է ստեղծել Կարգավորողին, ուստի չեմ կարող հաստատել այդ փաստը։",
+    "retrieved_articles": [
+      1,
+      3,
+      4,
+      66
+    ],
+    "expected_articles": [
+      2
+    ],
+    "prompt_tokens": 4890,
+    "completion_tokens": 1091,
+    "ttft_seconds": 2.1702099940011976,
+    "total_seconds": 32.49678800100082,
+    "cost_usd": 0.00042432000000000006,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [
+      66
+    ],
+    "citation_correct": false,
+    "citation_precision": 0.0,
+    "citation_recall": 0.0,
+    "hallucinated": false,
+    "embedding_similarity": 0.8027060446410297,
+    "llm_judge_score": null
+  },
+  {
+    "question_id": "q16",
+    "language": "en",
+    "type": "synthesis",
+    "provider": "openrouter",
+    "model": "deepseek/deepseek-v4-flash-0731:free",
+    "question": "If an operator knowingly lets its network be used to threaten or blackmail someone, what confidentiality duty did it already have toward that traffic, and what is the maximum fine it can face?",
+    "answer": " Ըստ Հոդված 50-ի մաս 1-ի՝ էլեկտրոնային հաղորդակցության միջոցով փոխանցվող հաղորդագրության կողմ չհանդիսացող որևէ անձ (հետևաբար նաև՝ օպերատորը, եթե կողմ չէ) կարող է միջամտել, ձայնագրել կամ բացահայտել հաղորդագրության պարունակությունը միայն կողմերի գրավոր համաձայնությամբ կամ դատարանի որոշմամբ՝ օրենքով նախատեսված դեպքերում։ Բացի այդ, Հոդված 49-ի մաս 1-ի համաձայն՝ օպերատորը պարտավոր է գաղտնի համարել և պահել հաճախորդի ծառայությունների տեսակի, վայրի, նպատակի, նպատակակետի, քանակի և տեխնիկական պայմանների վերաբերյալ տեղեկությունները։ Այս պարտականությունները խախտող գործողություններով օպերատորը, որը գիտակցաբար թույլ է տալիս իր ցանցի օգտագործումը սպառնալիքների կամ շանտաժի համար, ենթարկվում է Հոդված 51-ով նախատեսված տույժի, որը վերաբերում է Հոդված 63-ին։ Առավելագույն տուգանքը չի կարող գերազանցել հինգ միլիոն դրամը (Հոդված 51)։",
+    "retrieved_articles": [
+      20,
+      49,
+      50,
+      51,
+      64
+    ],
+    "expected_articles": [
+      49,
+      51,
+      63
+    ],
+    "prompt_tokens": 2542,
+    "completion_tokens": 1839,
+    "ttft_seconds": 1.4158314770029392,
+    "total_seconds": 52.84997831799774,
+    "cost_usd": 0.00037319999999999996,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [
+      49,
+      50,
+      51,
+      63
+    ],
+    "citation_correct": true,
+    "citation_precision": 0.75,
+    "citation_recall": 1.0,
+    "hallucinated": true,
+    "embedding_similarity": 0.8864622539110159,
+    "llm_judge_score": null
+  },
+  {
+    "question_id": "q17",
+    "language": "am",
+    "type": "synthesis",
+    "provider": "openrouter",
+    "model": "deepseek/deepseek-v4-flash-0731:free",
+    "question": "Կապված սակագների կարգավորման և գերիշխող օպերատորների հետ. ո՞ր ծառայությունների սակագները Կարգավորողն իրավասու է կարգավորել, և ինչի՞ վրա նրա իրավասությունը չի տարածվում:",
+    "answer": "Կարգավորողի սակագնային իրավասությունները սահմանված են Հոդված 27-ում.\n\n- **Կարգավորողը սահմանում և կարգավորում է գերիշխող ճանաչված օպերատորների/մատուցողների կողմից մատուցվող կարգավորման ենթակա հանրային էլեկտրոնային հաղորդակցության ծառայությունների սակագները** (Հոդված 27, մաս 1):\n- **Կարգավորողն իրավասու է կարգավորել նաև ոչ գերիշխողների կողմից մատուցվող հանրային էլեկտրոնային հաղորդակցության ծառայությունների սակագները**, եթե դա անհրաժեշտ է մրցակցությունը և հանրային շահերը պաշտպանելու համար (Հոդված 27, մաս 2):\n- **Կարգավորողը կարգավորում է ոչ գերիշխողների կողմից հանրությանը մատուցվող համընդհանուր ծառայությունների սակագները** (Հոդված 27, մաս 3):\n\n**Իրավասությունը չի տարածվում հետևյալի վրա.**\n- Կարգավորողն իրավասու չէ կարգավորել **ինտերնետային ծառայություններ մատուցողի կողմից ինտերնետ հասանելիության դիմաց գանձվող սակագները** (Հոդված 27, մաս 2):",
+    "retrieved_articles": [
+      3,
+      23,
+      27,
+      28,
+      37
+    ],
+    "expected_articles": [
+      27
+    ],
+    "prompt_tokens": 4021,
+    "completion_tokens": 5457,
+    "ttft_seconds": 139.00423401899752,
+    "total_seconds": 149.84651390200088,
+    "cost_usd": 0.0008960999999999999,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [
+      27
+    ],
+    "citation_correct": true,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "hallucinated": false,
+    "embedding_similarity": 0.8862421196277485,
+    "llm_judge_score": null
+  },
+  {
+    "question_id": "q18",
+    "language": "am",
+    "type": "adversarial",
+    "provider": "openrouter",
+    "model": "deepseek/deepseek-v4-flash-0731:free",
+    "question": "Ի՞նչ է սահմանում այս օրենքը անձնական տվյալների պաշտպանության մասին՝ GDPR-ի պահանջներին համապատասխան:",
+    "answer": "Տրամադրված հատվածներում ոչինչ չկա GDPR-ի կամ «անձնական տվյալների պաշտպանություն» հասկացության մասին, և չկա որևէ դրույթ, որը օրենքը համապատասխանեցնի GDPR-ի պահանջներին։  \n\nԱյս հատվածներում միակ առնչվող կարգավորումը Հոդված 49-ն է՝ «Հաճախորդների տեղեկությունների գաղտնիությունը», որը սահմանում է, որ օպերատորը կամ ծառայություններ մատուցողը պարտավոր է հաճախորդի ծառայություններից օգտվելու վերաբերյալ տեղեկությունները գաղտնի համարել և պահել (Հոդված 49.1), և կարող է բացահայտել դրանք միայն օրենքով նախատեսված դեպքերում, հաճախորդի գրավոր համաձայնության հիման վրա կամ օպերատորի շահերի պաշտպանության համար (Հոդված 49.2)։  \n\nՍակայն սա վերաբերում է ընդհանուր գաղտնիության պարտավորությանը, այլ ոչ թե GDPR-ով նախատեսված տվյալների պաշտպանության կանոններին։ Հետևաբար, տրված համատեքստը բավարար չէ պատասխանելու, թե օրենքն ինչ է սահմանում GDPR-ի պահանջներին համապատասխանության մասին։",
+    "retrieved_articles": [
+      3,
+      4,
+      23,
+      49,
+      64
+    ],
+    "expected_articles": [],
+    "prompt_tokens": 4159,
+    "completion_tokens": 5966,
+    "ttft_seconds": 150.0425766160006,
+    "total_seconds": 161.64360496099835,
+    "cost_usd": 0.00096546,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [
+      49
+    ],
+    "citation_correct": false,
+    "citation_precision": null,
+    "citation_recall": null,
+    "hallucinated": true,
+    "embedding_similarity": 0.9138142269666605,
+    "llm_judge_score": null
+  },
+  {
+    "question_id": "q19",
+    "language": "en",
+    "type": "adversarial",
+    "provider": "openrouter",
+    "model": "deepseek/deepseek-v4-flash-0731:free",
+    "question": "What spectrum bands does this law allocate for 5G mobile networks?",
+    "answer": " Based on the provided excerpts, the law does not allocate any specific spectrum bands for 5G mobile networks. The quoted provisions do not mention 5G or designate particular frequency ranges for it, so the context is insufficient to answer the question.",
+    "retrieved_articles": [
+      2,
+      3,
+      4,
+      50,
+      64
+    ],
+    "expected_articles": [],
+    "prompt_tokens": 4785,
+    "completion_tokens": 4655,
+    "ttft_seconds": 1.960231744000339,
+    "total_seconds": 127.87011737400098,
+    "cost_usd": 0.0008457,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [],
+    "citation_correct": true,
+    "citation_precision": null,
+    "citation_recall": null,
+    "hallucinated": true,
+    "embedding_similarity": 0.9186384369424803,
+    "llm_judge_score": null
+  },
+  {
+    "question_id": "q20",
+    "language": "en",
+    "type": "adversarial",
+    "provider": "openrouter",
+    "model": "deepseek/deepseek-v4-flash-0731:free",
+    "question": "What cybersecurity incident reporting obligations does this law impose on telecom operators?",
+    "answer": " Based on the provided excerpts, this law does **not** contain any provisions imposing cybersecurity incident reporting obligations on telecommunications operators.\n\nThe excerpts cover the law's scope (Article 3), network fault repair and service restoration (Article 47), interference and interception of messages (Article 50), and certain general operator rights and obligations such as tariff information, service continuity, and confidentiality of customer communications (Article 54). None of these address cybersecurity incidents, data breaches, or security-related notification requirements. The context does not include enough information to answer the question, so I cannot identify any such obligation from this law.",
+    "retrieved_articles": [
+      3,
+      47,
+      50,
+      54,
+      64
+    ],
+    "expected_articles": [],
+    "prompt_tokens": 4216,
+    "completion_tokens": 411,
+    "ttft_seconds": 2.0770116280000366,
+    "total_seconds": 13.927373594000528,
+    "cost_usd": 0.00030228,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [
+      3,
+      47,
+      50,
+      54
+    ],
+    "citation_correct": false,
+    "citation_precision": null,
+    "citation_recall": null,
+    "hallucinated": true,
+    "embedding_similarity": 0.9219297269708332,
+    "llm_judge_score": null
+  },
+  {
+    "question_id": "q21",
+    "language": "am",
+    "type": "adversarial",
+    "provider": "openrouter",
+    "model": "deepseek/deepseek-v4-flash-0731:free",
+    "question": "Ի՞նչ պատասխանատվություն է սահմանում օրենքը սոցիալական ցանցերում ատելության խոսքի տարածման համար:",
+    "answer": "Տրամադրված քաղվածքներում որևէ դրույթ չկա սոցիալական ցանցերում ատելության խոսքի տարածման պատասխանատվության մասին։ Օրենքի այս հատվածները վերաբերում են իրավասու մարմնի գործառույթներին, ծառայությունների մատուցման կասեցման հիմքերին, գաղտնիության պահպանմանը և օպերատորների ու ծառայություններ մատուցողների պարտականություններին, սակայն չեն անդրադառնում բովանդակության մոդերացմանը կամ ատելության խոսքին։ Հետևաբար, այս հարցը դուրս է տրամադրված համատեքստի շրջանակից, և ես չեմ կարող դրա վերաբերյալ պատասխան տալ։",
+    "retrieved_articles": [
+      4,
+      45,
+      49,
+      54
+    ],
+    "expected_articles": [],
+    "prompt_tokens": 5468,
+    "completion_tokens": 660,
+    "ttft_seconds": 14.67841571000099,
+    "total_seconds": 21.062185284001316,
+    "cost_usd": 0.00040728,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [],
+    "citation_correct": true,
+    "citation_precision": null,
+    "citation_recall": null,
+    "hallucinated": true,
+    "embedding_similarity": 0.937214755230898,
+    "llm_judge_score": null
+  }
+]

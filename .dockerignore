@@ -1,0 +1,11 @@
+.env
+.git/
+.idea/
+__pycache__/
+*.pyc
+.venv/
+venv/
+chroma_db/
+logs/*.jsonl
+.pytest_cache/
+*.egg-info/

@@ -14,13 +14,17 @@ from retrieval.embeddings import embed_for_similarity
 from rag.citations import extract_cited_articles
 
 DECLINE_PATTERNS = [
-    r"does not (cover|address|contain|specify|regulate|mention)",
+    r"(?:does|do) not (cover|address|contain|specify|regulate|mention)",
     r"not (covered|addressed|regulated|specified) by (this|the) law",
     r"no provision",
     r"outside (the )?scope",
-    r"չի (սահմանում|կարգավորում|նախատեսում|հիշատակում)",
+    r"(?:cannot|can't|unable to) (answer|determine|provide)",
+    r"not possible to answer",
+    r"չի (սահմանում|կարգավորում|նախատեսում|հիշատակում|նշում|անդրադառնում)",
     r"օրենքը?.{0,20}(ոչինչ|որևէ դրույթ)",
     r"չի տարածվում",
+    r"չկա",
+    r"հնարավոր չէ",
 ]
 DECLINE_RE = re.compile("|".join(DECLINE_PATTERNS), re.IGNORECASE | re.UNICODE)
 
