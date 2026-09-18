@@ -42,8 +42,8 @@ deliverable.
 
 | Provider | Model | Citation acc. | Hallucination rate | Embedding sim. | LLM-judge (0-1) | Avg TTFT (s) | Avg total (s) | Avg tokens (prompt/completion) | Total cost (est., 21 q) | Failure rate |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Gemini | gemini-2.5-flash | — | — | — | — | — | — | — | — | — |
-| Groq | llama-3.3-70b-versatile | — | — | — | — | — | — | — | — | — |
+| Gemini | gemini-3.6-flash | — | — | — | — | — | — | — | — | — |
+| Groq | openai/gpt-oss-120b | — | — | — | — | — | — | — | — | — |
 | Mistral | mistral-small-latest | — | — | — | — | — | — | — | — | — |
 | Grok | grok-4-fast | — | — | — | — | — | — | — | — | — |
 

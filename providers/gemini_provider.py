@@ -11,7 +11,7 @@ class GeminiProvider(LLMProvider):
     name = "gemini"
 
     def __init__(self, model: str | None = None):
-        self.model = model or os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+        self.model = model or os.environ.get("GEMINI_MODEL", "gemini-3.6-flash")
         self._client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
 
     def _call(self, system_prompt: str, user_prompt: str) -> tuple[str, int, int, float | None]:

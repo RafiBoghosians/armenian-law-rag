@@ -2,14 +2,23 @@
 this project runs on a free tier.
 
 Rates are USD per 1M tokens, captured manually from each provider's public
-pricing page on 2026-09-17. Provider pricing changes without notice --
+pricing page on 2026-09-18. Provider pricing changes without notice --
 re-check the source pages before quoting these numbers outside this
 assessment. Recorded here (not fetched live) so every benchmark run is
 reproducible from a fixed, documented snapshot.
 
 Sources:
-  Gemini:  https://ai.google.dev/gemini-api/docs/pricing
-  Groq:    https://groq.com/pricing
+  Gemini:  https://ai.google.dev/gemini-api/docs/pricing -- gemini-2.5-flash
+           has been retired for new users in favor of gemini-3.6-flash (the
+           model id this project now defaults to, see GEMINI_MODEL). Its
+           listed rate is introductory pricing in effect through
+           2026-12-31 ($0.75 in / $3.75 out); it rises to $1.50 / $7.50 on
+           2027-01-01 -- worth noting in the evaluation report since a
+           "standardize on this model" recommendation should account for
+           the price roughly doubling shortly after this assessment.
+  Groq:    https://console.groq.com/docs/model/openai/gpt-oss-120b -- Groq
+           retired llama-3.3-70b-versatile; this project now defaults to
+           openai/gpt-oss-120b (see GROQ_MODEL)
   Mistral: https://mistral.ai/pricing
   xAI:     https://docs.x.ai/docs/models (grok-4-fast rate is an approximate
            figure pending re-verification -- xAI's pricing page/model
@@ -22,8 +31,8 @@ Sources:
 
 # (provider, model) -> {"input": $/1M input tokens, "output": $/1M output tokens}
 PRICING_USD_PER_1M: dict[tuple[str, str], dict[str, float]] = {
-    ("gemini", "gemini-2.5-flash"): {"input": 0.30, "output": 2.50},
-    ("groq", "llama-3.3-70b-versatile"): {"input": 0.59, "output": 0.79},
+    ("gemini", "gemini-3.6-flash"): {"input": 0.75, "output": 3.75},
+    ("groq", "openai/gpt-oss-120b"): {"input": 0.15, "output": 0.60},
     ("mistral", "mistral-small-latest"): {"input": 0.10, "output": 0.30},
     ("grok", "grok-4-fast"): {"input": 0.20, "output": 0.50},
 }

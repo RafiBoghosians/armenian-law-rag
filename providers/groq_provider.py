@@ -10,7 +10,7 @@ class GroqProvider(LLMProvider):
     name = "groq"
 
     def __init__(self, model: str | None = None):
-        self.model = model or os.environ.get("GROQ_MODEL", "llama-3.3-70b-versatile")
+        self.model = model or os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b")
         self._client = Groq(api_key=os.environ["GROQ_API_KEY"])
 
     def _call(self, system_prompt: str, user_prompt: str) -> tuple[str, int, int, float | None]:
