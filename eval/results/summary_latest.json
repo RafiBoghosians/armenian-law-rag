@@ -1,32 +1,4 @@
 {
-  "groq": {
-    "n_questions": 21,
-    "n_failed": 0,
-    "failure_rate": 0.0,
-    "citation_accuracy": 0.7142857142857143,
-    "hallucination_rate": 0.14285714285714285,
-    "avg_embedding_similarity": 0.8836484705563046,
-    "avg_llm_judge_score": null,
-    "avg_ttft_seconds": 10.755891345523976,
-    "avg_total_seconds": 11.692905500047866,
-    "avg_prompt_tokens": 2257.6666666666665,
-    "avg_completion_tokens": 403.14285714285717,
-    "total_cost_usd": 0.012191249999999999
-  },
-  "openrouter": {
-    "n_questions": 21,
-    "n_failed": 0,
-    "failure_rate": 0.0,
-    "citation_accuracy": 0.47619047619047616,
-    "hallucination_rate": 0.19047619047619047,
-    "avg_embedding_similarity": 0.8675664583220326,
-    "avg_llm_judge_score": null,
-    "avg_ttft_seconds": 4.722636572000283,
-    "avg_total_seconds": 22.03091013438115,
-    "avg_prompt_tokens": 3914.4285714285716,
-    "avg_completion_tokens": 756.7142857142857,
-    "total_cost_usd": 0.006839100000000001
-  },
   "gemini": {
     "n_questions": 21,
     "n_failed": 21,
@@ -40,5 +12,33 @@
     "avg_prompt_tokens": null,
     "avg_completion_tokens": null,
     "total_cost_usd": 0.0
+  },
+  "groq": {
+    "n_questions": 21,
+    "n_failed": 0,
+    "failure_rate": 0.0,
+    "citation_accuracy": 0.7619047619047619,
+    "hallucination_rate": 0.09523809523809523,
+    "avg_embedding_similarity": 0.887328041037524,
+    "avg_llm_judge_score": null,
+    "avg_ttft_seconds": 10.70936489142869,
+    "avg_total_seconds": 11.140361885524422,
+    "avg_prompt_tokens": 2257.6666666666665,
+    "avg_completion_tokens": 396.3333333333333,
+    "total_cost_usd": 0.01210545
+  },
+  "openrouter": {
+    "n_questions": 21,
+    "n_failed": 0,
+    "failure_rate": 0.0,
+    "citation_accuracy": 0.5238095238095238,
+    "hallucination_rate": 0.09523809523809523,
+    "avg_embedding_similarity": 0.8831436023930115,
+    "avg_llm_judge_score": null,
+    "avg_ttft_seconds": 6.737265356177137,
+    "avg_total_seconds": 21.164753806619654,
+    "avg_prompt_tokens": 3914.4285714285716,
+    "avg_completion_tokens": 730.7142857142857,
+    "total_cost_usd": 0.0067735799999999995
   }
 }
