@@ -11,6 +11,13 @@ Sources:
   Gemini:  https://ai.google.dev/gemini-api/docs/pricing
   Groq:    https://groq.com/pricing
   Mistral: https://mistral.ai/pricing
+  xAI:     https://docs.x.ai/docs/models (grok-4-fast rate is an approximate
+           figure pending re-verification -- xAI's pricing page/model
+           lineup has changed frequently; confirm before citing this number
+           anywhere outside this assessment. Also note: unlike the other
+           three, xAI's API historically requires a funded/paid account
+           rather than an ongoing no-cost free tier -- worth flagging in
+           the evaluation report's rate-limit-reliability discussion.)
 """
 
 # (provider, model) -> {"input": $/1M input tokens, "output": $/1M output tokens}
@@ -18,6 +25,7 @@ PRICING_USD_PER_1M: dict[tuple[str, str], dict[str, float]] = {
     ("gemini", "gemini-2.5-flash"): {"input": 0.30, "output": 2.50},
     ("groq", "llama-3.3-70b-versatile"): {"input": 0.59, "output": 0.79},
     ("mistral", "mistral-small-latest"): {"input": 0.10, "output": 0.30},
+    ("grok", "grok-4-fast"): {"input": 0.20, "output": 0.50},
 }
 
 

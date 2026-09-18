@@ -14,6 +14,9 @@ def get_provider(name: str) -> LLMProvider:
         elif name == "mistral":
             from providers.mistral_provider import MistralProvider
             _REGISTRY[name] = MistralProvider()
+        elif name == "grok":
+            from providers.grok_provider import GrokProvider
+            _REGISTRY[name] = GrokProvider()
         else:
             raise ValueError(f"Unknown provider: {name}")
     return _REGISTRY[name]
@@ -42,6 +45,16 @@ def safe_generate(name: str, system_prompt: str, user_prompt: str) -> ProviderRe
     return provider.generate(system_prompt, user_prompt)
 
 
-ALL_PROVIDERS = ["gemini", "groq", "mistral"]
+ALL_PROVIDERS = ["gemini", "groq", "mistral", "grok"]
 
-__all__ = ["LLMProvider", "ProviderResponse", "get_provider", "safe_generate", "ALL_PROVIDERS"]
+# Display labels naming each provider's actual company -- "Groq" (GroqCloud,
+# an inference-hardware company) and "Grok" (xAI's model) are easy to
+# conflate by name alone, so every user-facing listing spells this out.
+PROVIDER_LABELS = {
+    "gemini": "Gemini (Google)",
+    "groq": "Groq (GroqCloud -- hosts Llama/Mixtral/Qwen)",
+    "mistral": "Mistral (Mistral AI)",
+    "grok": "Grok (xAI)",
+}
+
+__all__ = ["LLMProvider", "ProviderResponse", "get_provider", "safe_generate", "ALL_PROVIDERS", "PROVIDER_LABELS"]

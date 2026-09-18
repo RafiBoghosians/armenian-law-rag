@@ -104,12 +104,25 @@ Rule 4 is what the adversarial eval questions test directly.
 
 `providers/base.py::LLMProvider` defines one interface (`generate` → `ProviderResponse`
 with text, prompt/completion tokens, time-to-first-token, total latency, and a
-classified error type) that `providers/gemini_provider.py`, `groq_provider.py`, and
-`mistral_provider.py` each implement by streaming the underlying SDK's chat/generate
-call — streaming is what makes TTFT measurable at all, rather than only total latency.
-`providers/pricing.py` holds a static, dated, sourced $/1M-token table so cost is
-reported at each provider's published paid rate even though every call in this
-assessment runs on a free-tier key.
+classified error type) that `providers/gemini_provider.py`, `groq_provider.py`,
+`mistral_provider.py`, and `providers/grok_provider.py` each implement by streaming the
+underlying SDK's chat/generate call — streaming is what makes TTFT measurable at all,
+rather than only total latency. `providers/pricing.py` holds a static, dated, sourced
+$/1M-token table so cost is reported at each provider's published paid rate even though
+every call in this assessment runs on a free-tier key.
+
+**On the fourth provider, Grok:** the assignment's example list names "Grok", which is
+easy to conflate with Groq (GroqCloud) — two unrelated companies. The original three
+benchmarked providers were Gemini, Groq, and Mistral, chosen because all three have a
+genuine, ongoing free tier; OpenAI was excluded because its "free tier" today is a
+limited trial credit, not an ongoing one. xAI's Grok was added as a fourth provider
+(`providers/grok_provider.py`, an OpenAI-compatible client pointed at `api.x.ai`) to
+cover the assignment's example literally as well — but xAI's API has historically
+required a funded account rather than a no-cost free tier, which is worth stating
+explicitly in the evaluation report's rate-limit/reliability discussion rather than
+silently assuming it satisfies the "free-tier" constraint the same way the other three
+do. `providers/PROVIDER_LABELS` spells out each provider's actual company everywhere
+it's shown in the UI, precisely to keep Groq and Grok from being misread as a typo.
 
 `rag/pipeline.py::answer_question` is the one function that calls
 retrieve → assemble_context → generate — the live API (`api/main.py`), the Streamlit

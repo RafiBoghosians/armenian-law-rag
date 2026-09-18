@@ -12,6 +12,8 @@ import pandas as pd
 import requests
 import streamlit as st
 
+from providers import ALL_PROVIDERS, PROVIDER_LABELS
+
 API_BASE_URL = os.environ.get("API_BASE_URL", "http://localhost:8000")
 RESULTS_DIR = pathlib.Path(__file__).resolve().parent / "eval" / "results"
 
@@ -23,7 +25,7 @@ ask_tab, benchmark_tab, about_tab = st.tabs(["Ask", "Benchmark", "About this pip
 with ask_tab:
     st.caption("Ask in Armenian or English. Answers are grounded in the law's text and cite specific articles.")
 
-    provider = st.radio("Model", ["gemini", "groq", "mistral"], horizontal=True)
+    provider = st.radio("Model", ALL_PROVIDERS, format_func=lambda p: PROVIDER_LABELS[p], horizontal=True)
     question = st.text_area("Your question", placeholder="Օրինակ՝ Ի՞նչ է համընդհանուր ծառայությունը: / e.g. What is a universal service?")
 
     if st.button("Ask", type="primary") and question.strip():
@@ -52,9 +54,10 @@ with ask_tab:
 
 with benchmark_tab:
     st.caption(
-        "Runs the ground-truth eval set (eval/dataset.json) through the same RAG pipeline for all three "
-        "providers. A full live run can take a few minutes and is subject to each provider's free-tier "
-        "rate limits -- loading the most recent precomputed run is usually faster for a demo."
+        "Runs the ground-truth eval set (eval/dataset.json) through the same RAG pipeline for all "
+        f"{len(ALL_PROVIDERS)} providers ({', '.join(PROVIDER_LABELS[p] for p in ALL_PROVIDERS)}). A full "
+        "live run can take a few minutes and is subject to each provider's free-tier rate limits -- "
+        "loading the most recent precomputed run is usually faster for a demo."
     )
 
     summary_files = sorted(RESULTS_DIR.glob("summary_*.json"), reverse=True)
@@ -66,9 +69,9 @@ with benchmark_tab:
     raw_rows = None
 
     if run_live:
-        with st.spinner("Running eval set across gemini / groq / mistral..."):
+        with st.spinner(f"Running eval set across {', '.join(ALL_PROVIDERS)}..."):
             from eval.run_benchmark import run, summarize
-            raw_rows = run(["gemini", "groq", "mistral"], judge_provider_name="gemini")
+            raw_rows = run(ALL_PROVIDERS, judge_provider_name="gemini")
             summary = summarize(raw_rows)
 
     elif load_latest and summary_files:
@@ -110,7 +113,9 @@ using retrieval-augmented generation:
 4. **Context assembly** (`rag/prompt_templates.py`): retrieved chunks are deduped,
    re-ordered by article number, and capped to a character budget.
 5. **Generation** (`providers/`): a provider-agnostic interface with adapters for
-   Gemini, Groq, and Mistral, each returning uniform latency/token/cost/error data.
+   Gemini (Google), Groq (GroqCloud), Mistral (Mistral AI), and Grok (xAI), each
+   returning uniform latency/token/cost/error data. Note Groq and Grok are
+   unrelated companies despite the near-identical name.
 
 See `docs/RAG_PIPELINE.md` for the full design rationale and `docs/EVALUATION_REPORT.md`
 for the benchmark results and recommendation.

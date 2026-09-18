@@ -2,8 +2,10 @@
 
 Converse Bank Applied AI Engineer assessment. A grounded, cited Q&A app over the
 Armenian [Law on Electronic Communications](https://www.arlis.am/hy/acts/1869)
-(Armenian and English), plus a Benchmark tab comparing Google Gemini, Groq, and
-Mistral on the identical RAG pipeline.
+(Armenian and English), plus a Benchmark tab comparing four LLM providers on the
+identical RAG pipeline: **Gemini** (Google), **Groq** (GroqCloud), **Mistral**
+(Mistral AI), and **Grok** (xAI). Note Groq and Grok are unrelated companies despite
+the near-identical name — see `docs/RAG_PIPELINE.md` §5 for why both are included.
 
 See [`docs/RAG_PIPELINE.md`](docs/RAG_PIPELINE.md) for the architecture writeup and
 [`docs/EVALUATION_REPORT.md`](docs/EVALUATION_REPORT.md) for benchmark results and
@@ -13,8 +15,10 @@ the model recommendation.
 
 1. Copy `.env.example` to `.env` and fill in free-tier API keys:
    - Gemini: https://aistudio.google.com/apikey
-   - Groq: https://console.groq.com/keys
+   - Groq (GroqCloud): https://console.groq.com/keys
    - Mistral: https://console.mistral.ai/api-keys
+   - Grok (xAI) — note this one has historically required a funded account rather
+     than a no-cost free tier, verify current terms first: https://console.x.ai
 2. Build the retrieval index (parses the law, embeds it, persists to Chroma):
    ```bash
    docker compose run --rm build-index
@@ -39,7 +43,7 @@ Raw results land in `eval/results/raw_<timestamp>.json`, with a per-model summar
 ingestion/    scrape -> parse -> chunk the law's HTML into citable article records
 retrieval/    local multilingual embeddings + Chroma + BM25, fused (hybrid retrieval)
 rag/          prompt templates + the retrieve -> assemble -> generate pipeline
-providers/    provider-agnostic LLM interface, adapters for gemini/groq/mistral, pricing
+providers/    provider-agnostic LLM interface, adapters for gemini/groq/mistral/grok, pricing
 eval/         ground-truth question set, scoring, benchmark runner
 api/          FastAPI service (POST /ask)
 app_streamlit.py   Ask tab + Benchmark tab
@@ -50,7 +54,7 @@ docs/         RAG pipeline design doc + evaluation report (source for the PDF de
 
 1. (30s) One-sentence framing: internal Q&A assistant for regulatory/legal teams,
    grounded + cited answers over the Electronic Communications Law, benchmarked
-   across 3 free-tier LLM providers.
+   across 4 LLM providers (Gemini, Groq, Mistral, Grok).
 2. (90s) Ask tab: ask one Armenian question and one English question live, point out
    the inline article citations and the retrieved-articles expander.
 3. (30s) Ask an adversarial question (e.g. "what does this law say about GDPR?") and

@@ -10,8 +10,14 @@ synthesis across multiple articles), comfortably above the assignment's minimums
 (≥15 total, ≥5 AM, ≥5 EN, ≥3 adversarial).
 
 `eval/run_benchmark.py` sends every question through the identical pipeline
-(`rag/pipeline.answer_question`) once per provider (Gemini, Groq, Mistral) and scores
-each answer with `eval/metrics.py`:
+(`rag/pipeline.answer_question`) once per provider — Gemini (Google), Groq (GroqCloud),
+Mistral (Mistral AI), and Grok (xAI) — and scores each answer with `eval/metrics.py`.
+Four providers rather than the assignment's minimum of three: the original three
+(Gemini/Groq/Mistral) were chosen for having a genuine ongoing free tier; Grok was
+added afterward since the assignment's example list names "Grok" specifically, and
+"Groq" is a different, easily-confused company (see `docs/RAG_PIPELINE.md` §5 for the
+full reasoning, including the caveat that xAI's API has historically required a funded
+account rather than a true no-cost free tier).
 
 | Metric | How it's computed |
 |---|---|
@@ -39,6 +45,7 @@ deliverable.
 | Gemini | gemini-2.5-flash | — | — | — | — | — | — | — | — | — |
 | Groq | llama-3.3-70b-versatile | — | — | — | — | — | — | — | — | — |
 | Mistral | mistral-small-latest | — | — | — | — | — | — | — | — | — |
+| Grok | grok-4-fast | — | — | — | — | — | — | — | — | — |
 
 ## Recommendation
 
@@ -57,21 +64,24 @@ deliverable.
   hosted APIs by design (custom LPU hardware); whether that's worth a possible accuracy
   gap depends on the numbers above and on whether this tool is used interactively or in
   batch.
-- **Armenian-language handling**: all three providers claim multilingual support, but
+- **Armenian-language handling**: all four providers claim multilingual support, but
   quality on a lower-resource language like Armenian is not guaranteed to match their
   English performance — this is exactly why the eval set has a dedicated Armenian
   question set rather than assuming English results generalize.
-- **Rate-limit reliability**: free-tier limits differ substantially by provider and
-  change often; a provider that's fast and accurate but frequently rate-limited on free
-  tier may still be the wrong standardization choice if the paid tier's limits or price
-  don't scale the same way.
+- **Rate-limit / account reliability**: free-tier limits differ substantially by
+  provider and change often; a provider that's fast and accurate but frequently
+  rate-limited on free tier may still be the wrong standardization choice if the paid
+  tier's limits or price don't scale the same way. Grok is a special case here: unlike
+  the other three, xAI's API has historically needed a funded account rather than an
+  ongoing no-cost tier, which by itself is a reason to prefer one of the other three for
+  a "standardize on a free tier" recommendation, independent of its benchmark scores.
 
 ## Known limitations of this pipeline
 
 - **Automatic accuracy scoring only.** Both accuracy proxies (embedding similarity,
-  LLM-judge) are approximations, not human grading. The LLM-judge in particular uses
-  Gemini, one of the three benchmarked providers — a self-preference bias risk for
-  Gemini's own row that a neutral 4th judge model would avoid.
+  LLM-judge) are approximations, not human grading. The LLM-judge uses Gemini, itself
+  one of the four benchmarked providers — a self-preference bias risk for Gemini's own
+  row that a neutral judge model outside the comparison set would avoid.
 - **Hallucination detection is heuristic.** "Cited an article that wasn't retrieved" and
   "declined vs. answered" are both regex/keyword-based, not a semantic fact-check
   against the retrieved text.
