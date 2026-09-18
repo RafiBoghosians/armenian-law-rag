@@ -10,14 +10,25 @@ synthesis across multiple articles), comfortably above the assignment's minimums
 (≥15 total, ≥5 AM, ≥5 EN, ≥3 adversarial).
 
 `eval/run_benchmark.py` sends every question through the identical pipeline
-(`rag/pipeline.answer_question`) once per provider — Gemini (Google), Groq (GroqCloud),
-Mistral (Mistral AI), and Grok (xAI) — and scores each answer with `eval/metrics.py`.
-Four providers rather than the assignment's minimum of three: the original three
-(Gemini/Groq/Mistral) were chosen for having a genuine ongoing free tier; Grok was
-added afterward since the assignment's example list names "Grok" specifically, and
-"Groq" is a different, easily-confused company (see `docs/RAG_PIPELINE.md` §5 for the
-full reasoning, including the caveat that xAI's API has historically required a funded
-account rather than a true no-cost free tier).
+(`rag/pipeline.answer_question`) once per provider and scores each answer with
+`eval/metrics.py`. The default benchmark run covers `providers.FREE_TIER_PROVIDERS`:
+**Gemini** (Google), **Groq** (GroqCloud), and **OpenRouter** (a free-model
+aggregator) — the three verified to have a genuine, ongoing, no-card-required free
+tier. Two more providers are fully wired up and selectable from the Ask tab but
+excluded from the default benchmark, each for a documented reason (full story in
+`docs/RAG_PIPELINE.md` §5):
+
+- **Mistral** was one of the original three until testing with a real key on
+  2026-09-18 found its console now requires enabling Pay-As-You-Go billing before any
+  `chat.complete()` call succeeds — a genuine finding from this assessment, not a
+  guess. **OpenRouter replaced it** as the third free-tier provider.
+- **Grok (xAI)** was added to cover the assignment's example list literally (it names
+  "Grok", not "Groq" — two unrelated companies), but xAI's API has never had a no-card
+  free tier either, so it was never part of the "free-tier" comparison to begin with.
+
+OpenAI was excluded from the start for the same reason as Grok and Mistral: no ongoing
+free tier (a one-time trial credit, or an opt-in data-sharing program, but not a
+standing no-cost tier).
 
 | Metric | How it's computed |
 |---|---|
@@ -44,8 +55,13 @@ deliverable.
 |---|---|---|---|---|---|---|---|---|---|---|
 | Gemini | gemini-3.6-flash | — | — | — | — | — | — | — | — | — |
 | Groq | openai/gpt-oss-120b | — | — | — | — | — | — | — | — | — |
-| Mistral | mistral-small-latest | — | — | — | — | — | — | — | — | — |
-| Grok | grok-4-fast | — | — | — | — | — | — | — | — | — |
+| OpenRouter | deepseek/deepseek-v4-flash-0731:free | — | — | — | — | — | — | — | — | — |
+
+Not run by default (excluded for the reasons above, not benchmark failures): **Mistral**
+(`mistral-small-latest`, blocked by account billing status) and **Grok**
+(`grok-4-fast`, xAI, no free tier at all). Either can be added back with
+`docker compose run --rm benchmark --providers gemini groq openrouter mistral grok`
+once/if their account situations change.
 
 ## Recommendation
 
@@ -60,28 +76,34 @@ deliverable.
 
 ## Trade-offs
 
-- **Latency vs. accuracy**: Groq's inference is materially faster than Gemini/Mistral's
-  hosted APIs by design (custom LPU hardware); whether that's worth a possible accuracy
-  gap depends on the numbers above and on whether this tool is used interactively or in
-  batch.
-- **Armenian-language handling**: all four providers claim multilingual support, but
+- **Latency vs. accuracy**: Groq's inference is materially faster than Gemini's or
+  OpenRouter's hosted APIs by design (custom LPU hardware); whether that's worth a
+  possible accuracy gap depends on the numbers above and on whether this tool is used
+  interactively or in batch.
+- **Armenian-language handling**: all three providers claim multilingual support, but
   quality on a lower-resource language like Armenian is not guaranteed to match their
   English performance — this is exactly why the eval set has a dedicated Armenian
-  question set rather than assuming English results generalize.
-- **Rate-limit / account reliability**: free-tier limits differ substantially by
-  provider and change often; a provider that's fast and accurate but frequently
-  rate-limited on free tier may still be the wrong standardization choice if the paid
-  tier's limits or price don't scale the same way. Grok is a special case here: unlike
-  the other three, xAI's API has historically needed a funded account rather than an
-  ongoing no-cost tier, which by itself is a reason to prefer one of the other three for
-  a "standardize on a free tier" recommendation, independent of its benchmark scores.
+  question set rather than assuming English results generalize. One concrete instance
+  already observed during testing: asked the same question in English, Groq's
+  `gpt-oss-120b` answered in Armenian instead (mirroring the retrieved context's
+  language rather than the question's), while Gemini correctly answered in English —
+  a real instruction-following gap the benchmark's per-language breakdown should
+  surface systematically, not just anecdotally.
+- **Rate-limit / account reliability**: free-tier limits and terms differ substantially
+  by provider and change without notice — this assessment is itself a case study:
+  Mistral was originally one of the three benchmarked providers and had to be swapped
+  for OpenRouter mid-project when its console started requiring billing setup. A
+  "standardize on this model" recommendation should weight account/API stability, not
+  just the metrics table, for exactly this reason.
 
 ## Known limitations of this pipeline
 
 - **Automatic accuracy scoring only.** Both accuracy proxies (embedding similarity,
   LLM-judge) are approximations, not human grading. The LLM-judge uses Gemini, itself
-  one of the four benchmarked providers — a self-preference bias risk for Gemini's own
-  row that a neutral judge model outside the comparison set would avoid.
+  one of the three benchmarked providers — a self-preference bias risk for Gemini's own
+  row that a neutral judge model outside the comparison set would avoid (Mistral or
+  Grok would be the obvious neutral choices, but neither can currently answer without
+  a funded account -- see above).
 - **Hallucination detection is heuristic.** "Cited an article that wasn't retrieved" and
   "declined vs. answered" are both regex/keyword-based, not a semantic fact-check
   against the retrieved text.

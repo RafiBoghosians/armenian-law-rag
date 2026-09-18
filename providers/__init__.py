@@ -17,6 +17,9 @@ def get_provider(name: str) -> LLMProvider:
         elif name == "grok":
             from providers.grok_provider import GrokProvider
             _REGISTRY[name] = GrokProvider()
+        elif name == "openrouter":
+            from providers.openrouter_provider import OpenRouterProvider
+            _REGISTRY[name] = OpenRouterProvider()
         else:
             raise ValueError(f"Unknown provider: {name}")
     return _REGISTRY[name]
@@ -45,7 +48,20 @@ def safe_generate(name: str, system_prompt: str, user_prompt: str) -> ProviderRe
     return provider.generate(system_prompt, user_prompt)
 
 
-ALL_PROVIDERS = ["gemini", "groq", "mistral", "grok"]
+# Every provider the app knows how to call, for the Ask tab's picker.
+ALL_PROVIDERS = ["gemini", "groq", "openrouter", "mistral", "grok"]
+
+# The three that satisfy the assignment's "genuine free-tier API, no card on
+# file" constraint, verified live: Gemini and Groq keys work out of the box;
+# Mistral's console now gates all inference behind enabling Pay-As-You-Go
+# billing (confirmed 2026-09-18 -- models.list() works with no plan, but
+# every chat.complete() call 429s until PAYG is enabled), so OpenRouter's
+# free ":free" model variants (no key even needed to list them) replaced it
+# as the third. Mistral and Grok stay fully wired up and selectable -- this
+# is exactly the "swap a provider" scenario the provider-agnostic interface
+# in base.py exists for -- but the default benchmark run doesn't spend
+# someone's time (or money) on two providers that can't currently answer.
+FREE_TIER_PROVIDERS = ["gemini", "groq", "openrouter"]
 
 # Display labels naming each provider's actual company -- "Groq" (GroqCloud,
 # an inference-hardware company) and "Grok" (xAI's model) are easy to
@@ -53,8 +69,12 @@ ALL_PROVIDERS = ["gemini", "groq", "mistral", "grok"]
 PROVIDER_LABELS = {
     "gemini": "Gemini (Google)",
     "groq": "Groq (GroqCloud -- hosts Llama/Mixtral/Qwen)",
-    "mistral": "Mistral (Mistral AI)",
-    "grok": "Grok (xAI)",
+    "openrouter": "OpenRouter (free model aggregator)",
+    "mistral": "Mistral (Mistral AI -- requires PAYG billing enabled)",
+    "grok": "Grok (xAI -- requires funded account)",
 }
 
-__all__ = ["LLMProvider", "ProviderResponse", "get_provider", "safe_generate", "ALL_PROVIDERS", "PROVIDER_LABELS"]
+__all__ = [
+    "LLMProvider", "ProviderResponse", "get_provider", "safe_generate",
+    "ALL_PROVIDERS", "FREE_TIER_PROVIDERS", "PROVIDER_LABELS",
+]

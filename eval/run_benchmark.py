@@ -14,7 +14,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 from eval.metrics import score_answer
-from providers import ALL_PROVIDERS, get_provider
+from providers import FREE_TIER_PROVIDERS, get_provider
 from rag.pipeline import answer_question
 
 DATASET_PATH = pathlib.Path(__file__).resolve().parent / "dataset.json"
@@ -102,7 +102,7 @@ def summarize(rows: list[dict]) -> dict:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--providers", nargs="+", default=ALL_PROVIDERS)
+    parser.add_argument("--providers", nargs="+", default=FREE_TIER_PROVIDERS)
     parser.add_argument("--judge-provider", default="gemini", help="Provider used for the secondary LLM-judge score; pass '' to disable")
     parser.add_argument("--top-k", type=int, default=5)
     args = parser.parse_args()

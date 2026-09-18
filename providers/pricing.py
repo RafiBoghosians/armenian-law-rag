@@ -19,7 +19,15 @@ Sources:
   Groq:    https://console.groq.com/docs/model/openai/gpt-oss-120b -- Groq
            retired llama-3.3-70b-versatile; this project now defaults to
            openai/gpt-oss-120b (see GROQ_MODEL)
-  Mistral: https://mistral.ai/pricing
+  Mistral: https://mistral.ai/pricing (kept for reference -- Mistral's
+           console now gates all inference behind enabling Pay-As-You-Go
+           billing, confirmed 2026-09-18; see FREE_TIER_PROVIDERS in
+           providers/__init__.py. Not part of the default benchmark run.)
+  OpenRouter: https://openrouter.ai/api/v1/models (public, no key needed).
+           deepseek/deepseek-v4-flash-0731:free costs $0 to actually call;
+           the rate below is its non-":free" sibling's published per-token
+           price (prompt $0.00000006, completion $0.00000012), i.e. what
+           this model would cost at OpenRouter's standard paid rate.
   xAI:     https://docs.x.ai/docs/models (grok-4-fast rate is an approximate
            figure pending re-verification -- xAI's pricing page/model
            lineup has changed frequently; confirm before citing this number
@@ -35,6 +43,7 @@ PRICING_USD_PER_1M: dict[tuple[str, str], dict[str, float]] = {
     ("groq", "openai/gpt-oss-120b"): {"input": 0.15, "output": 0.60},
     ("mistral", "mistral-small-latest"): {"input": 0.10, "output": 0.30},
     ("grok", "grok-4-fast"): {"input": 0.20, "output": 0.50},
+    ("openrouter", "deepseek/deepseek-v4-flash-0731:free"): {"input": 0.06, "output": 0.12},
 }
 
 

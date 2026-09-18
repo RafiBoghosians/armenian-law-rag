@@ -104,25 +104,38 @@ Rule 4 is what the adversarial eval questions test directly.
 
 `providers/base.py::LLMProvider` defines one interface (`generate` → `ProviderResponse`
 with text, prompt/completion tokens, time-to-first-token, total latency, and a
-classified error type) that `providers/gemini_provider.py`, `groq_provider.py`,
-`mistral_provider.py`, and `providers/grok_provider.py` each implement by streaming the
-underlying SDK's chat/generate call — streaming is what makes TTFT measurable at all,
-rather than only total latency. `providers/pricing.py` holds a static, dated, sourced
-$/1M-token table so cost is reported at each provider's published paid rate even though
-every call in this assessment runs on a free-tier key.
+classified error type) that every adapter under `providers/` implements by streaming
+the underlying SDK's chat/generate call — streaming is what makes TTFT measurable at
+all, rather than only total latency. `providers/pricing.py` holds a static, dated,
+sourced $/1M-token table so cost is reported at each provider's published paid rate
+even though every call in this assessment runs on a free-tier key.
 
-**On the fourth provider, Grok:** the assignment's example list names "Grok", which is
-easy to conflate with Groq (GroqCloud) — two unrelated companies. The original three
-benchmarked providers were Gemini, Groq, and Mistral, chosen because all three have a
-genuine, ongoing free tier; OpenAI was excluded because its "free tier" today is a
-limited trial credit, not an ongoing one. xAI's Grok was added as a fourth provider
-(`providers/grok_provider.py`, an OpenAI-compatible client pointed at `api.x.ai`) to
-cover the assignment's example literally as well — but xAI's API has historically
-required a funded account rather than a no-cost free tier, which is worth stating
-explicitly in the evaluation report's rate-limit/reliability discussion rather than
-silently assuming it satisfies the "free-tier" constraint the same way the other three
-do. `providers/PROVIDER_LABELS` spells out each provider's actual company everywhere
-it's shown in the UI, precisely to keep Groq and Grok from being misread as a typo.
+**On which providers are actually benchmarked:** `providers.FREE_TIER_PROVIDERS`
+(currently Gemini, Groq, OpenRouter) is the set the default benchmark run and the
+Streamlit Benchmark tab use — chosen because all three have a verified, ongoing,
+no-card-required free tier. `providers.ALL_PROVIDERS` additionally includes Mistral and
+Grok (xAI) — both fully implemented and selectable from the Ask tab, both currently
+excluded from the default benchmark because neither can answer without a funded
+account:
+
+- **Mistral** was one of the original three until 2026-09-18, when testing with a real
+  key found its console now gates every `chat.complete()` call behind enabling
+  Pay-As-You-Go billing (`models.list()` works with no plan at all, but generation
+  returns a flat 429 until PAYG is turned on) — a real, load-bearing finding from this
+  assessment, not a hypothetical. **OpenRouter** replaced it: it hosts a rotating set of
+  genuinely free `:free` model variants (verified live against its public,
+  no-key-required `/models` endpoint), so `providers/openrouter_provider.py` calls
+  `deepseek/deepseek-v4-flash-0731:free`.
+- **Grok (xAI)** was added specifically because the assignment's example list names
+  "Grok", easy to conflate with Groq (GroqCloud) — two unrelated companies. OpenAI was
+  never added at all: as of this writing its API has no ongoing free tier either (a
+  one-time trial credit, or an opt-in data-sharing program), the same problem as Grok
+  and now Mistral.
+
+`providers/PROVIDER_LABELS` spells out each provider's actual company (and, for Mistral
+and Grok, the funding caveat) everywhere it's shown in the UI. Swapping Mistral for
+OpenRouter here — one new adapter file, one registry entry, one constant updated — is
+exactly the scenario the provider-agnostic interface in `base.py` exists for.
 
 `rag/pipeline.py::answer_question` is the one function that calls
 retrieve → assemble_context → generate — the live API (`api/main.py`), the Streamlit

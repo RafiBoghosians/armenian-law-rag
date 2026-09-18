@@ -12,7 +12,7 @@ import pandas as pd
 import requests
 import streamlit as st
 
-from providers import ALL_PROVIDERS, PROVIDER_LABELS
+from providers import ALL_PROVIDERS, FREE_TIER_PROVIDERS, PROVIDER_LABELS
 
 API_BASE_URL = os.environ.get("API_BASE_URL", "http://localhost:8000")
 RESULTS_DIR = pathlib.Path(__file__).resolve().parent / "eval" / "results"
@@ -54,10 +54,13 @@ with ask_tab:
 
 with benchmark_tab:
     st.caption(
-        "Runs the ground-truth eval set (eval/dataset.json) through the same RAG pipeline for all "
-        f"{len(ALL_PROVIDERS)} providers ({', '.join(PROVIDER_LABELS[p] for p in ALL_PROVIDERS)}). A full "
-        "live run can take a few minutes and is subject to each provider's free-tier rate limits -- "
-        "loading the most recent precomputed run is usually faster for a demo."
+        "Runs the ground-truth eval set (eval/dataset.json) through the same RAG pipeline for the "
+        f"{len(FREE_TIER_PROVIDERS)} providers with a genuine no-card free tier "
+        f"({', '.join(PROVIDER_LABELS[p] for p in FREE_TIER_PROVIDERS)}). Mistral and Grok are also "
+        "wired up (selectable in the Ask tab) but currently require a funded account, so they're excluded "
+        "from the default benchmark run -- see docs/RAG_PIPELINE.md. A full live run can take a few "
+        "minutes and is subject to each provider's rate limits -- loading the most recent precomputed run "
+        "is usually faster for a demo."
     )
 
     summary_files = sorted(RESULTS_DIR.glob("summary_*.json"), reverse=True)
@@ -69,9 +72,9 @@ with benchmark_tab:
     raw_rows = None
 
     if run_live:
-        with st.spinner(f"Running eval set across {', '.join(ALL_PROVIDERS)}..."):
+        with st.spinner(f"Running eval set across {', '.join(FREE_TIER_PROVIDERS)}..."):
             from eval.run_benchmark import run, summarize
-            raw_rows = run(ALL_PROVIDERS, judge_provider_name="gemini")
+            raw_rows = run(FREE_TIER_PROVIDERS, judge_provider_name="gemini")
             summary = summarize(raw_rows)
 
     elif load_latest and summary_files:
