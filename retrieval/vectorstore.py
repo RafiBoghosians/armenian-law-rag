@@ -5,6 +5,7 @@ matches the "minimal infra" spirit of a 7-day assessment. We compute
 embeddings ourselves (retrieval/embeddings.py) and hand Chroma raw
 vectors rather than letting it call an embedding API itself.
 """
+import functools
 import pathlib
 
 import chromadb
@@ -14,7 +15,11 @@ PERSIST_DIR = pathlib.Path(__file__).resolve().parent.parent / "chroma_db"
 COLLECTION_NAME = "electronic_communications_law"
 
 
+@functools.lru_cache(maxsize=1)
 def _client():
+    # one client per process, not one per query -- PersistentClient opens a
+    # sqlite connection, and re-opening it on every retrieve() call (as
+    # happened before this was cached) is pure overhead for no benefit
     return chromadb.PersistentClient(path=str(PERSIST_DIR), settings=Settings(anonymized_telemetry=False))
 
 

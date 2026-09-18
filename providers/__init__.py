@@ -68,7 +68,7 @@ FREE_TIER_PROVIDERS = ["gemini", "groq", "openrouter"]
 # conflate by name alone, so every user-facing listing spells this out.
 PROVIDER_LABELS = {
     "gemini": "Gemini (Google)",
-    "groq": "Groq (GroqCloud -- hosts Llama/Mixtral/Qwen)",
+    "groq": "Groq (GroqCloud -- LLM inference-hosting company, not a model creator)",
     "openrouter": "OpenRouter (free model aggregator)",
     "mistral": "Mistral (Mistral AI -- requires PAYG billing enabled)",
     "grok": "Grok (xAI -- requires funded account)",

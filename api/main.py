@@ -42,31 +42,14 @@ def health():
 def ask(req: AskRequest):
     result = answer_question(req.question, req.provider, top_k=req.top_k)
     response = result.response
-    cited = sorted(extract_cited_articles(response.text))
-    retrieved = sorted({c["article_num"] for c in result.retrieved_chunks})
 
-    record_audit_entry(AuditEntry(
-        question=req.question,
-        provider=req.provider,
-        model=response.model,
-        retrieved_articles=retrieved,
-        cited_articles=cited,
-        answer=response.text,
-        prompt_tokens=response.prompt_tokens,
-        completion_tokens=response.completion_tokens,
-        ttft_seconds=response.ttft_seconds,
-        total_seconds=response.total_seconds,
-        cost_usd=response.cost_usd,
-        error_type=response.error_type,
-    ))
-
-    return AskResponse(
+    fields = dict(
         question=req.question,
         provider=req.provider,
         model=response.model,
         answer=response.text,
-        cited_articles=cited,
-        retrieved_articles=retrieved,
+        cited_articles=sorted(extract_cited_articles(response.text)),
+        retrieved_articles=sorted({c["article_num"] for c in result.retrieved_chunks}),
         prompt_tokens=response.prompt_tokens,
         completion_tokens=response.completion_tokens,
         ttft_seconds=response.ttft_seconds,
@@ -74,3 +57,6 @@ def ask(req: AskRequest):
         cost_usd=response.cost_usd,
         error_type=response.error_type,
     )
+
+    record_audit_entry(AuditEntry(**fields))
+    return AskResponse(**fields)

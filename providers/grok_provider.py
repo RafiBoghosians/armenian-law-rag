@@ -18,7 +18,7 @@ class GrokProvider(LLMProvider):
 
     def __init__(self, model: str | None = None):
         self.model = model or os.environ.get("XAI_MODEL", "grok-4-fast")
-        self._client = OpenAI(api_key=os.environ["XAI_API_KEY"], base_url=XAI_BASE_URL)
+        self._client = OpenAI(api_key=os.environ["XAI_API_KEY"], base_url=XAI_BASE_URL, timeout=45.0)
 
     def _call(self, system_prompt: str, user_prompt: str) -> tuple[str, int, int, float | None]:
         start = time.monotonic()

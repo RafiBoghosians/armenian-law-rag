@@ -31,10 +31,10 @@ Sources:
   xAI:     https://docs.x.ai/docs/models (grok-4-fast rate is an approximate
            figure pending re-verification -- xAI's pricing page/model
            lineup has changed frequently; confirm before citing this number
-           anywhere outside this assessment. Also note: unlike the other
-           three, xAI's API historically requires a funded/paid account
-           rather than an ongoing no-cost free tier -- worth flagging in
-           the evaluation report's rate-limit-reliability discussion.)
+           anywhere outside this assessment. Also note: like Mistral above,
+           xAI's API requires a funded/paid account rather than an ongoing
+           no-cost free tier -- Gemini/Groq/OpenRouter are the only three
+           confirmed to need neither.)
 """
 
 # (provider, model) -> {"input": $/1M input tokens, "output": $/1M output tokens}

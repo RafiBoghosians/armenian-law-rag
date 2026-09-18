@@ -48,16 +48,17 @@ time. Here we do know it, and it's more reliable than anything inferred after th
 `retrieval/bm25_index.py`, `retrieval/hybrid_retriever.py`
 
 **Embeddings:** a local `sentence-transformers` multilingual model
-(`intfloat/multilingual-e5-base`), not any of the three benchmarked LLM providers' own
-embedding APIs.
+(`intfloat/multilingual-e5-base`), not any benchmarked LLM provider's own embedding
+API.
 
 *Why fix the embedder independently of the benchmarked LLMs:* the assessment's goal is
-to compare Gemini vs. Groq vs. Mistral on an *identical* pipeline. If retrieval used
-e.g. Gemini's embedding endpoint, any Gemini-specific embedding strength or weakness
-would leak into the "which LLM answers best" comparison, confounding the benchmark. A
-model-independent, local embedder isolates the comparison to the generation step,
-which is the actual thing being evaluated. It's also free with no rate limit, which
-matters when re-embedding the corpus during development.
+to compare Gemini vs. Groq vs. OpenRouter (see §5 for why this trio, not Mistral) on an
+*identical* pipeline. If retrieval used e.g. Gemini's embedding endpoint, any
+Gemini-specific embedding strength or weakness would leak into the "which LLM answers
+best" comparison, confounding the benchmark. A model-independent, local embedder
+isolates the comparison to the generation step, which is the actual thing being
+evaluated. It's also free with no rate limit, which matters when re-embedding the
+corpus during development.
 
 **Vector store:** Chroma, embedded and file-persisted under `chroma_db/` — no separate
 database process, matching the assessment's "minimal infra" framing.
@@ -109,6 +110,14 @@ the underlying SDK's chat/generate call — streaming is what makes TTFT measura
 all, rather than only total latency. `providers/pricing.py` holds a static, dated,
 sourced $/1M-token table so cost is reported at each provider's published paid rate
 even though every call in this assessment runs on a free-tier key.
+
+`generate()` also retries automatically (`tenacity`, up to 2 retries with exponential
+backoff) but only for errors classified as `rate_limit` or `timeout` — an `auth_error`
+or `malformed_output` won't fix itself on a second attempt, so those still fail
+immediately rather than burning several seconds of backoff first. This makes the
+benchmark's failure-rate metric mean "failed after a reasonable retry policy," not
+"failed on the first transient hiccup," which is closer to how a real deployment would
+behave.
 
 **On which providers are actually benchmarked:** `providers.FREE_TIER_PROVIDERS`
 (currently Gemini, Groq, OpenRouter) is the set the default benchmark run and the

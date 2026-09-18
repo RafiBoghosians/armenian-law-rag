@@ -115,9 +115,12 @@ using retrieval-augmented generation:
    providers being benchmarked so retrieval quality can't bias the comparison.
 4. **Context assembly** (`rag/prompt_templates.py`): retrieved chunks are deduped,
    re-ordered by article number, and capped to a character budget.
-5. **Generation** (`providers/`): a provider-agnostic interface with adapters for
-   Gemini (Google), Groq (GroqCloud), Mistral (Mistral AI), and Grok (xAI), each
-   returning uniform latency/token/cost/error data. Note Groq and Grok are
+5. **Generation** (`providers/`): a provider-agnostic interface with adapters for five
+   providers, each returning uniform latency/token/cost/error data. The Benchmark tab
+   defaults to the three with a genuine no-card free tier -- Gemini (Google), Groq
+   (GroqCloud), and OpenRouter (a free-model aggregator). Mistral (Mistral AI) and Grok
+   (xAI) are still selectable here in the Ask tab, but both currently require a funded
+   account, so they're excluded from the default benchmark run. Note Groq and Grok are
    unrelated companies despite the near-identical name.
 
 See `docs/RAG_PIPELINE.md` for the full design rationale and `docs/EVALUATION_REPORT.md`

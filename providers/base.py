@@ -1,12 +1,18 @@
 """Provider-agnostic interface every LLM adapter implements.
 
 The benchmark and the live /ask endpoint both talk only to this
-interface, never to a specific SDK -- that's what makes swapping in a
-4th provider later a one-file change.
+interface, never to a specific SDK -- that's what made adding Grok and
+OpenRouter after the fact (and swapping Mistral out of the default
+benchmark) a one-file-plus-registry-entry change each time, not a
+rewrite. generate() also owns retrying transient failures (rate limits,
+timeouts) so every adapter gets that behavior for free rather than
+reimplementing it per SDK.
 """
 import dataclasses
 import time
 from abc import ABC, abstractmethod
+
+import tenacity
 
 
 @dataclasses.dataclass
@@ -42,9 +48,19 @@ class LLMProvider(ABC):
     def generate(self, system_prompt: str, user_prompt: str) -> ProviderResponse:
         from providers.pricing import estimate_cost_usd
 
+        # only rate-limit/timeout errors are worth retrying -- an auth error
+        # or a malformed response won't fix itself on attempt 2, so those
+        # still fail immediately rather than wasting 2 backoff cycles first
+        retrying = tenacity.Retrying(
+            stop=tenacity.stop_after_attempt(3),
+            wait=tenacity.wait_exponential(multiplier=1, min=1, max=8),
+            retry=tenacity.retry_if_exception(lambda exc: classify_error(exc) in ("rate_limit", "timeout")),
+            reraise=True,
+        )
+
         start = time.monotonic()
         try:
-            text, prompt_tokens, completion_tokens, ttft = self._call(system_prompt, user_prompt)
+            text, prompt_tokens, completion_tokens, ttft = retrying(self._call, system_prompt, user_prompt)
             total = time.monotonic() - start
             return ProviderResponse(
                 provider=self.name,

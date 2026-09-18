@@ -11,7 +11,7 @@ class MistralProvider(LLMProvider):
 
     def __init__(self, model: str | None = None):
         self.model = model or os.environ.get("MISTRAL_MODEL", "mistral-small-latest")
-        self._client = Mistral(api_key=os.environ["MISTRAL_API_KEY"])
+        self._client = Mistral(api_key=os.environ["MISTRAL_API_KEY"], timeout_ms=45000)
 
     def _call(self, system_prompt: str, user_prompt: str) -> tuple[str, int, int, float | None]:
         start = time.monotonic()

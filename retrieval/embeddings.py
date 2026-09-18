@@ -1,12 +1,11 @@
 """Local multilingual embedding model, shared across ingestion and query time.
 
-Kept independent of all three benchmarked LLM providers on purpose: if
-retrieval used e.g. Gemini's embedding API, a Gemini-specific embedding
-bias would leak into "which LLM answers best", contaminating the
-benchmark. A fixed local embedder keeps retrieval identical across all
-three provider runs so the benchmark only measures generation quality.
-It also means embedding 67 articles doesn't burn any provider's free-tier
-rate limit.
+Kept independent of every benchmarked LLM provider on purpose: if retrieval
+used e.g. Gemini's embedding API, a Gemini-specific embedding bias would leak
+into "which LLM answers best", contaminating the benchmark. A fixed local
+embedder keeps retrieval identical across every provider run so the
+benchmark only measures generation quality. It also means embedding 67
+articles doesn't burn any provider's free-tier rate limit.
 
 E5 models are trained with an instruction prefix baked into the training
 data ("query: " / "passage: ") -- omitting it measurably hurts retrieval
