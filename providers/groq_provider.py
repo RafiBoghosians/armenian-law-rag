@@ -3,7 +3,7 @@ import time
 
 from groq import Groq
 
-from providers.base import LLMProvider
+from providers.base import MAX_OUTPUT_TOKENS, LLMProvider
 
 
 class GroqProvider(LLMProvider):
@@ -26,6 +26,7 @@ class GroqProvider(LLMProvider):
                 {"role": "user", "content": user_prompt},
             ],
             stream=True,
+            max_tokens=MAX_OUTPUT_TOKENS,
         )
         for chunk in stream:
             delta = chunk.choices[0].delta.content if chunk.choices else None

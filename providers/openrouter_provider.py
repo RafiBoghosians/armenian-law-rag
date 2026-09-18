@@ -12,7 +12,7 @@ import time
 
 from openai import OpenAI
 
-from providers.base import LLMProvider
+from providers.base import MAX_OUTPUT_TOKENS, LLMProvider
 
 OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
 
@@ -37,6 +37,7 @@ class OpenRouterProvider(LLMProvider):
                 {"role": "user", "content": user_prompt},
             ],
             stream=True,
+            max_tokens=MAX_OUTPUT_TOKENS,
             extra_body={"usage": {"include": True}},  # OpenRouter's streaming-usage opt-in
         )
         for chunk in stream:

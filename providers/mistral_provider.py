@@ -3,7 +3,7 @@ import time
 
 from mistralai import Mistral
 
-from providers.base import LLMProvider
+from providers.base import MAX_OUTPUT_TOKENS, LLMProvider
 
 
 class MistralProvider(LLMProvider):
@@ -25,6 +25,7 @@ class MistralProvider(LLMProvider):
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": user_prompt},
             ],
+            max_tokens=MAX_OUTPUT_TOKENS,
         )
         for event in stream:
             data = getattr(event, "data", event)

@@ -14,6 +14,15 @@ from abc import ABC, abstractmethod
 
 import tenacity
 
+# Applied by every adapter's API call. Without this, a model that spends
+# excessive hidden "reasoning" tokens before any visible output (observed
+# live: one free-tier model burned 88K completion tokens and 41 minutes on
+# a single question, producing an empty answer) has nothing bounding it --
+# a streaming connection that keeps sending bytes never trips a plain
+# request timeout, since it's not idle. 1024 tokens is generous for this
+# assistant's answers (a few cited paragraphs), not a token-budget squeeze.
+MAX_OUTPUT_TOKENS = 1024
+
 
 @dataclasses.dataclass
 class ProviderResponse:

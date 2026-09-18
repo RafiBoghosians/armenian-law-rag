@@ -4,7 +4,7 @@ import time
 from google import genai
 from google.genai import types
 
-from providers.base import LLMProvider
+from providers.base import MAX_OUTPUT_TOKENS, LLMProvider
 
 
 class GeminiProvider(LLMProvider):
@@ -23,7 +23,10 @@ class GeminiProvider(LLMProvider):
         stream = self._client.models.generate_content_stream(
             model=self.model,
             contents=user_prompt,
-            config=types.GenerateContentConfig(system_instruction=system_prompt),
+            config=types.GenerateContentConfig(
+                system_instruction=system_prompt,
+                max_output_tokens=MAX_OUTPUT_TOKENS,
+            ),
         )
         for chunk in stream:
             if getattr(chunk, "text", None):
