@@ -4,6 +4,7 @@ from pydantic import BaseModel
 
 load_dotenv()
 
+from api.audit_log import AuditEntry, record as record_audit_entry
 from providers import ALL_PROVIDERS
 from rag.citations import extract_cited_articles
 from rag.pipeline import answer_question
@@ -43,6 +44,21 @@ def ask(req: AskRequest):
     response = result.response
     cited = sorted(extract_cited_articles(response.text))
     retrieved = sorted({c["article_num"] for c in result.retrieved_chunks})
+
+    record_audit_entry(AuditEntry(
+        question=req.question,
+        provider=req.provider,
+        model=response.model,
+        retrieved_articles=retrieved,
+        cited_articles=cited,
+        answer=response.text,
+        prompt_tokens=response.prompt_tokens,
+        completion_tokens=response.completion_tokens,
+        ttft_seconds=response.ttft_seconds,
+        total_seconds=response.total_seconds,
+        cost_usd=response.cost_usd,
+        error_type=response.error_type,
+    ))
 
     return AskResponse(
         question=req.question,

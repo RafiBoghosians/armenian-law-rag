@@ -142,6 +142,63 @@ retrieve → assemble_context → generate — the live API (`api/main.py`), the
 Ask tab, and `eval/run_benchmark.py` all go through it, so there is exactly one code
 path being benchmarked, not one per caller.
 
+## 6. Audit logging — `api/audit_log.py`
+
+Every `/ask` call appends one line to `logs/audit_log.jsonl`: timestamp, the question,
+which provider/model answered, which articles were retrieved vs. actually cited, the
+full answer text, and its token/latency/cost/error data.
+
+**Why this exists, and why it's not just a debug log:** this tool is for a regulatory
+affairs and legal team. If a decision or a customer dispute ever turns on "what did our
+internal assistant say the law required, and what text was it looking at when it said
+that," the audit trail is the first artifact compliance or legal will ask for — not a
+nice-to-have, the actual point of logging at all in this domain. It's deliberately a
+plain append-only JSONL file rather than a database: durable, `grep`-able without
+tooling, and the write path (`audit_log.record`) doesn't change if it's later pointed at
+a real log pipeline (SIEM, object storage with retention rules, etc.) instead of a local
+file. It intentionally only captures real `/ask` traffic, not `eval/run_benchmark.py`
+runs — the audit trail's purpose is recording production usage, not internal evaluation
+traffic, and conflating the two would make the log noisy for exactly the review it's
+meant to support.
+
+**What it deliberately does not do**, worth stating rather than assuming: no redaction,
+retention policy, or access control on the log file itself. A real deployment would
+need a retention/redaction policy before going live (see §7), since a user's question
+text is logged verbatim and could contain incidental personal information even though
+the law text itself contains none.
+
+## 7. Security and compliance considerations
+
+- **Prompt injection surface is narrower than a general-purpose RAG system.** The only
+  document ever retrieved from is one fixed, versioned government legal text ingested
+  once via `ingestion/scrape.py` — not arbitrary user-uploaded documents. That removes
+  the most common RAG injection vector (a malicious document chunk instructing the
+  model to ignore its system prompt) almost entirely, since the corpus isn't
+  user-controlled. It isn't zero: if the ingestion source were ever changed to accept
+  user-supplied documents, the context-assembly step would need explicit
+  instruction-injection filtering before that content reached the model, which nothing
+  here currently does.
+- **No PII in the corpus.** The law's text is public government content; nothing
+  retrieved or placed in a prompt originates from a customer record or private data
+  source. The one place personal information could enter the system at all is a user
+  typing it into their own question, which is why the audit log's retention/redaction
+  policy (§6) matters for a real deployment even though the underlying legal content is
+  fully public.
+- **Third-party data exposure.** Every question and every retrieved excerpt of the law
+  is sent to an external LLM API (Google, Groq, or OpenRouter's upstream model host) to
+  generate an answer. For a bank, that means accepting each provider's data-handling
+  terms for whatever leaves the perimeter in a prompt — worth a real data processing
+  agreement review before any production use, not just a demo-time assumption. Nothing
+  in this assessment's scope addresses that; it's flagged here so it isn't silently
+  assumed away.
+- **Answers are grounded-only by construction, not just by prompt request.** The system
+  prompt instructs the model not to use outside knowledge, but the real backstop is
+  architectural: `rag/prompt_templates.assemble_context` is the *only* source of
+  factual content in the prompt, so even a model that ignored the instruction has
+  nothing outside the retrieved articles to draw on for law-specific claims. This is
+  weaker than a hard technical guarantee (nothing stops a model from inventing a plausible-sounding but false statement) — which is exactly what the eval report's
+  hallucination-rate metric exists to measure empirically rather than assume away.
+
 ## What I'd change with more time
 
 See the "What I would do differently" section of `docs/EVALUATION_REPORT.md` — kept
