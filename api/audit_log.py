@@ -7,6 +7,15 @@ a debugging log, it's the audit record. Kept as a simple append-only
 JSONL file rather than a database: durable, human-greppable, trivial to
 ship to a real log pipeline (SIEM, object storage, etc.) later without
 changing the write path.
+
+`ungrounded_citations` is the pipeline's basic feedback-loop mechanism:
+rag.pipeline.answer_question checks, on every live call, whether the
+model cited an article that wasn't actually in its retrieved context,
+and that result lands here. It doesn't change that answer after the
+fact, but it means every ungrounded citation the system has ever
+produced is queryable in one place -- `grep '"ungrounded_citations": \[[^]]'
+logs/audit_log.jsonl` finds every occurrence -- instead of only being
+noticed if someone happens to run a benchmark and read that one row.
 """
 import dataclasses
 import json
@@ -23,6 +32,7 @@ class AuditEntry:
     model: str
     retrieved_articles: list[int]
     cited_articles: list[int]
+    ungrounded_citations: list[int]
     answer: str | None
     prompt_tokens: int
     completion_tokens: int

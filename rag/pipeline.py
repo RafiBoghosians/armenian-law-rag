@@ -9,6 +9,7 @@ import dataclasses
 
 from providers import safe_generate
 from providers.base import ProviderResponse
+from rag.citations import ungrounded_citations as find_ungrounded_citations
 from rag.prompt_templates import SYSTEM_PROMPT, assemble_context, build_user_prompt
 from retrieval.hybrid_retriever import HybridRetriever
 
@@ -29,6 +30,11 @@ class AnswerResult:
     retrieved_chunks: list[dict]
     context: str
     response: ProviderResponse
+    ungrounded_citations: list[int]
+
+    @property
+    def retrieved_articles(self) -> set[int]:
+        return {c["article_num"] for c in self.retrieved_chunks}
 
 
 def answer_question(question: str, provider_name: str, top_k: int = 5) -> AnswerResult:
@@ -38,10 +44,14 @@ def answer_question(question: str, provider_name: str, top_k: int = 5) -> Answer
 
     response = safe_generate(provider_name, SYSTEM_PROMPT, user_prompt)
 
+    retrieved_articles = {c["article_num"] for c in chunks}
+    flagged = find_ungrounded_citations(response.text, retrieved_articles) if response.ok else []
+
     return AnswerResult(
         question=question,
         provider=provider_name,
         retrieved_chunks=chunks,
         context=context,
         response=response,
+        ungrounded_citations=flagged,
     )

@@ -25,6 +25,7 @@ class AskResponse(BaseModel):
     answer: str | None
     cited_articles: list[int]
     retrieved_articles: list[int]
+    ungrounded_citations: list[int]
     prompt_tokens: int
     completion_tokens: int
     ttft_seconds: float | None
@@ -50,6 +51,7 @@ def ask(req: AskRequest):
         answer=response.text,
         cited_articles=sorted(extract_cited_articles(response.text)),
         retrieved_articles=sorted({c["article_num"] for c in result.retrieved_chunks}),
+        ungrounded_citations=result.ungrounded_citations,
         prompt_tokens=response.prompt_tokens,
         completion_tokens=response.completion_tokens,
         ttft_seconds=response.ttft_seconds,

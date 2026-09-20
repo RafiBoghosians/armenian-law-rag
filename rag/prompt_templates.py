@@ -20,6 +20,11 @@ English question -> English answer).
 4. If the context does not contain enough information to answer -- because the topic isn't \
 covered by this law, or the question is outside its scope -- say so explicitly instead of \
 guessing. Do not fabricate an answer to appear helpful.
+5. Never add a specific number, date, decree/reference ID, or figure unless it appears verbatim \
+in the context above -- even if it sounds plausible or you recall it from general knowledge. For \
+example, if asked when the law took effect and the context only says "the tenth day following \
+official publication," do not also state a specific calendar date or decree number unless that \
+exact text is in the context.
 """
 
 # character budget for assembled context, not a strict token count --

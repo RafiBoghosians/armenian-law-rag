@@ -78,6 +78,12 @@ with ask_tab:
             if data["error_type"]:
                 st.error(f"Provider error ({data['error_type']}): answer generation failed.")
             else:
+                if data["ungrounded_citations"]:
+                    st.warning(
+                        f"⚠️ This answer cites Article(s) {', '.join(str(a) for a in data['ungrounded_citations'])}, "
+                        "but that article wasn't in the text retrieved for this question — the model may have "
+                        "recalled it from training data rather than the source provided here. Verify before relying on it."
+                    )
                 st.markdown(data["answer"])
                 cols = st.columns(4)
                 cols[0].metric("Latency (total)", f"{data['total_seconds']:.2f}s")

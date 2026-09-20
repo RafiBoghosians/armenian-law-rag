@@ -249,9 +249,15 @@ later.
   expectation of citing nothing.
 - **No re-ranking step.** Retrieval is hybrid (embeddings + BM25 + RRF) but has no
   cross-encoder re-ranking pass, which could improve precision on ambiguous questions.
-- **Single-pass generation.** No self-critique, verification, or citation-checking loop
-  before returning an answer — the system prompt asks the model to cite correctly and
-  decline when unsure, but nothing enforces it after the fact.
+- **Generation is checked, but not corrected, in real time.** Since this report was
+  first drafted, `rag/pipeline.py` now runs the same ungrounded-citation check live on
+  every `/ask` call (see `docs/RAG_PIPELINE.md` §6), not just during benchmarking, and
+  surfaces it as a warning in the UI and in `logs/audit_log.jsonl`. What it still
+  doesn't do is act on that signal — no re-prompt loop that gives the model a second
+  attempt when it cites something ungrounded, so a flagged answer is still returned
+  as-is. The one fabrication this session did find and fix (the invented decree number
+  in q13) was fixed by strengthening the system prompt directly, not by an automated
+  correction loop.
 - **One document.** The pipeline is built and tuned against one law; chunking/retrieval
   choices that work well for this document's structure aren't validated against
   differently-formatted legal texts.
@@ -264,9 +270,12 @@ later.
 - Split `citation_correct` into "cited to support an answer" vs. "cited while
   declining/explaining absence" so a transparent decline isn't scored the same as a
   fabricated citation, per the spot-check finding above.
-- Add a citation-verification pass: after generation, check that every cited article
-  number actually appears in the retrieved context, and re-prompt or flag the answer if
-  not, rather than only measuring this after the fact in the benchmark.
+- ~~Add a citation-verification pass: after generation, check that every cited article
+  number actually appears in the retrieved context~~ -- **done**: `rag/pipeline.py` now
+  flags this on every live call, not just in the benchmark (see `docs/RAG_PIPELINE.md`
+  §6). The remaining half of this idea is still open: automatically re-prompt the
+  model for a corrected answer when a citation is flagged, instead of only surfacing a
+  warning alongside the original answer.
 - Extend hallucination detection beyond article numbers to specific factual claims
   (dates, decree numbers, figures) — the fabricated decree number in q13 would slip
   past every check this pipeline currently runs.

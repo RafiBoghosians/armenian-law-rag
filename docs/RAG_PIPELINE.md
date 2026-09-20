@@ -169,7 +169,31 @@ retrieve → assemble_context → generate — the live API (`api/main.py`), the
 Ask tab, and `eval/run_benchmark.py` all go through it, so there is exactly one code
 path being benchmarked, not one per caller.
 
-## 6. Audit logging — `api/audit_log.py`
+## 6. Grounding feedback loop — `rag/citations.py::ungrounded_citations`
+
+`eval/metrics.py`'s hallucination check (does the answer cite an article that wasn't
+retrieved) originally only ran during a benchmark, after the fact — a real
+hallucination in live use would only ever be noticed if someone happened to read that
+row later. `rag/pipeline.py::answer_question` now runs the identical check on every
+live call, not just benchmark runs: it compares the articles the model actually cited
+against the articles it was actually given, and surfaces the mismatch immediately —
+`AnswerResult.ungrounded_citations`, threaded through to the `/ask` response, a visible
+warning in the Streamlit Ask tab, and every entry in `logs/audit_log.jsonl`.
+
+This is a genuine, if basic, feedback loop rather than a one-time observation: every
+ungrounded citation the system has ever produced is queryable in the audit log
+(`grep`-able, one line per call), which is what turns "we noticed a hallucination once
+during testing" into "we can see every time this has happened, in production, without
+having to re-run a benchmark to find out." It's deliberately scoped as detection, not
+correction — it doesn't re-prompt the model to fix itself (that would roughly double
+API calls and, given this project's free-tier rate limits, was judged not worth the
+cost for a first version); a real hallucination found this way was also used to
+directly strengthen `rag/prompt_templates.SYSTEM_PROMPT` (rule 5, added after the
+spot-check found a model inventing a specific decree number and date that weren't in
+its context) — turning one observed failure into a standing instruction against the
+whole class of mistake, not just a note in a report.
+
+## 7. Audit logging — `api/audit_log.py`
 
 Every `/ask` call appends one line to `logs/audit_log.jsonl`: timestamp, the question,
 which provider/model answered, which articles were retrieved vs. actually cited, the
@@ -190,11 +214,11 @@ meant to support.
 
 **What it deliberately does not do**, worth stating rather than assuming: no redaction,
 retention policy, or access control on the log file itself. A real deployment would
-need a retention/redaction policy before going live (see §7), since a user's question
+need a retention/redaction policy before going live (see §8), since a user's question
 text is logged verbatim and could contain incidental personal information even though
 the law text itself contains none.
 
-## 7. Security and compliance considerations
+## 8. Security and compliance considerations
 
 - **Prompt injection surface is narrower than a general-purpose RAG system.** The only
   document ever retrieved from is one fixed, versioned government legal text ingested
@@ -209,7 +233,7 @@ the law text itself contains none.
   retrieved or placed in a prompt originates from a customer record or private data
   source. The one place personal information could enter the system at all is a user
   typing it into their own question, which is why the audit log's retention/redaction
-  policy (§6) matters for a real deployment even though the underlying legal content is
+  policy (§7) matters for a real deployment even though the underlying legal content is
   fully public.
 - **Third-party data exposure.** Every question and every retrieved excerpt of the law
   is sent to an external LLM API (Google, Groq, or OpenRouter's upstream model host) to
