@@ -7,6 +7,8 @@ the same /ask endpoint a curl call or the eval harness would use.
 import json
 import os
 import pathlib
+import re
+from datetime import datetime
 
 import pandas as pd
 import requests
@@ -16,6 +18,40 @@ from providers import ALL_PROVIDERS, FREE_TIER_PROVIDERS, PROVIDER_LABELS
 
 API_BASE_URL = os.environ.get("API_BASE_URL", "http://localhost:8000")
 RESULTS_DIR = pathlib.Path(__file__).resolve().parent / "eval" / "results"
+
+RUN_TS_RE = re.compile(r"^raw_(\d{8}T\d{6}Z)\.json$")
+
+
+def list_runs() -> list[str]:
+    """Timestamps of every saved run (not the 'latest' duplicate), newest first."""
+    timestamps = [m.group(1) for f in RESULTS_DIR.glob("raw_*.json") if (m := RUN_TS_RE.match(f.name))]
+    return sorted(timestamps, reverse=True)
+
+
+def format_run_label(ts: str) -> str:
+    dt = datetime.strptime(ts, "%Y%m%dT%H%M%SZ")
+    return dt.strftime("%Y-%m-%d %H:%M UTC")
+
+
+def load_run(ts: str) -> tuple[dict, list[dict]]:
+    summary = json.loads((RESULTS_DIR / f"summary_{ts}.json").read_text(encoding="utf-8"))
+    raw_rows = json.loads((RESULTS_DIR / f"raw_{ts}.json").read_text(encoding="utf-8"))
+    return summary, raw_rows
+
+
+def load_combined(timestamps: list[str]) -> tuple[dict, list[dict]]:
+    """Pool every question/answer row from every saved run and recompute summary
+    stats over the combined set -- e.g. two 21-question runs on different days
+    become one 42-question sample per provider, which is a sturdier read on a
+    provider's real accuracy than either single day alone (and, for a provider
+    that failed entirely on one of the days, an honest reminder of that too)."""
+    from eval.run_benchmark import summarize
+
+    all_rows = []
+    for ts in timestamps:
+        _, rows = load_run(ts)
+        all_rows.extend(rows)
+    return summarize(all_rows), all_rows
 
 st.set_page_config(page_title="Electronic Communications Law Q&A", layout="wide")
 st.title("Law on Electronic Communications — Q&A")
@@ -59,28 +95,44 @@ with benchmark_tab:
         f"({', '.join(PROVIDER_LABELS[p] for p in FREE_TIER_PROVIDERS)}). Mistral and Grok are also "
         "wired up (selectable in the Ask tab) but currently require a funded account, so they're excluded "
         "from the default benchmark run -- see docs/RAG_PIPELINE.md. A full live run can take a few "
-        "minutes and is subject to each provider's rate limits -- loading the most recent precomputed run "
-        "is usually faster for a demo."
+        "minutes and is subject to each provider's rate limits -- viewing a saved run, or the combined "
+        "view pooling every saved run, is usually faster for a demo and (for the combined view) more "
+        "statistically solid than any single day's 21 questions."
     )
 
-    summary_files = sorted(RESULTS_DIR.glob("summary_*.json"), reverse=True)
-    col1, col2 = st.columns(2)
-    run_live = col1.button("Run benchmark now (live API calls)")
-    load_latest = col2.button("Load latest saved results", disabled=not summary_files)
+    run_timestamps = list_runs()
+    view_options = ["Run new benchmark"]
+    if len(run_timestamps) > 1:
+        view_options.append(f"Combined ({len(run_timestamps)} runs pooled)")
+    view_options += [f"{format_run_label(ts)}" for ts in run_timestamps]
+
+    view = st.selectbox("View", view_options, index=1 if len(view_options) > 1 else 0)
 
     summary = None
     raw_rows = None
 
-    if run_live:
-        with st.spinner(f"Running eval set across {', '.join(FREE_TIER_PROVIDERS)}..."):
-            from eval.run_benchmark import run, summarize
-            raw_rows = run(FREE_TIER_PROVIDERS, judge_provider_name="gemini")
-            summary = summarize(raw_rows)
+    if view == "Run new benchmark":
+        if st.button("Run benchmark now (live API calls)"):
+            with st.spinner(f"Running eval set across {', '.join(FREE_TIER_PROVIDERS)}..."):
+                from eval.run_benchmark import run, summarize
+                raw_rows = run(FREE_TIER_PROVIDERS, judge_provider_name="gemini")
+                summary = summarize(raw_rows)
 
-    elif load_latest and summary_files:
-        summary = json.loads((RESULTS_DIR / "summary_latest.json").read_text(encoding="utf-8"))
-        raw_path = RESULTS_DIR / "raw_latest.json"
-        raw_rows = json.loads(raw_path.read_text(encoding="utf-8")) if raw_path.exists() else None
+    elif view.startswith("Combined"):
+        summary, raw_rows = load_combined(run_timestamps)
+        st.caption(
+            "Pooling all " + str(len(run_timestamps)) + " saved runs ("
+            + ", ".join(format_run_label(ts) for ts in reversed(run_timestamps)) + ") -- "
+            "each provider's row below is computed across every question from every run it appears in, "
+            "not just the most recent one. Note: if a provider's default model changed between runs "
+            "(see docs/EVALUATION_REPORT.md), this pools across model versions, not just across days -- "
+            "check the individual per-run views if that distinction matters for what you're reading."
+        )
+
+    else:
+        ts = run_timestamps[[format_run_label(t) for t in run_timestamps].index(view)]
+        summary, raw_rows = load_run(ts)
+        st.caption(f"Showing the single run from {view}.")
 
     if summary:
         df = pd.DataFrame(summary).T
