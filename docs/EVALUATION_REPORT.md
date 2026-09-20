@@ -132,12 +132,15 @@ code in isolation:
   model is currently reachable (sitewide shared-pool congestion hit three unrelated
   models within minutes during Run 2). See the dedicated section above.
 
-### Human-graded spot-check
+### AI-assisted spot-check (not independent human review)
 
-Per the plan to sanity-check the automatic metrics rather than trust them blindly, 8
-of the 21 questions were read manually across both providers (16 answer/provider
-pairs) before finalizing these numbers. This caught one real scoring bug and surfaced
-several nuances worth stating explicitly:
+To sanity-check the automatic metrics rather than trust them blindly, 8 of the 21
+questions were read across both providers (16 answer/provider pairs) before finalizing
+these numbers. This was done by Claude reading full answer context, not by an
+independent human reviewer with Armenian-language or legal expertise -- worth stating
+plainly, since it's a real limitation rather than the same thing as human grading. It
+still caught one real scoring bug and surfaced several nuances worth stating
+explicitly:
 
 - **Bug found and fixed**: the decline-detection regex only matched "**does** not
   cover/address/..." and a narrow set of Armenian negations. Real answers routinely
@@ -232,7 +235,7 @@ later.
   across either run.** Both accuracy proxies (embedding similarity, LLM-judge) are
   approximations, not human grading. In Run 1 the judge (Gemini) was quota-exhausted
   for the entire run; Run 2 disabled it deliberately to conserve Gemini's remaining
-  quota for its own answers. The human-graded spot-check exists precisely because
+  quota for its own answers. The AI-assisted spot-check exists precisely because
   neither proxy should be trusted unverified, and in practice it's the only accuracy
   validation this assessment actually has for provider comparison beyond embedding
   similarity.
