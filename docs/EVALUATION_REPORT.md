@@ -4,8 +4,8 @@
 
 `eval/dataset.json` holds 21 ground-truth questions against the Law on Electronic
 Communications: 11 answerable in Armenian, 10 in English, 6 adversarial (4 asking
-about a topic the law doesn't cover — GDPR-style data protection, 5G spectrum,
-cybersecurity incident reporting, social-media content moderation — and 2 requiring
+about a topic the law doesn't cover, such as GDPR-style data protection, 5G spectrum,
+cybersecurity incident reporting, or social-media content moderation, and 2 requiring
 synthesis across multiple articles), comfortably above the assignment's minimums
 (≥15 total, ≥5 AM, ≥5 EN, ≥3 adversarial).
 
@@ -13,17 +13,17 @@ synthesis across multiple articles), comfortably above the assignment's minimums
 (`rag/pipeline.answer_question`) once per provider and scores each answer with
 `eval/metrics.py`. The default benchmark run covers `providers.FREE_TIER_PROVIDERS`:
 **Gemini** (Google), **Groq** (GroqCloud), and **OpenRouter** (a free-model
-aggregator) — the three verified to have a genuine, ongoing, no-card-required free
+aggregator), the three verified to have a genuine, ongoing, no-card-required free
 tier. Two more providers are fully wired up and selectable from the Ask tab but
 excluded from the default benchmark, each for a documented reason (full story in
 `docs/RAG_PIPELINE.md` §5):
 
 - **Mistral** was one of the original three until testing with a real key found its
   console now requires enabling Pay-As-You-Go billing before any `chat.complete()`
-  call succeeds — a genuine finding from this assessment, not a guess. **OpenRouter
+  call succeeds. A genuine finding from this assessment, not a guess. **OpenRouter
   replaced it** as the third free-tier provider.
 - **Grok (xAI)** was added to cover the assignment's example list literally (it names
-  "Grok", not "Groq" — two unrelated companies), but xAI's API has never had a no-card
+  "Grok", not "Groq", two unrelated companies), but xAI's API has never had a no-card
   free tier either, so it was never part of the "free-tier" comparison to begin with.
 
 OpenAI was excluded from the start for the same reason as Grok and Mistral: no ongoing
@@ -43,11 +43,11 @@ standing no-cost tier).
 ## Benchmark results
 
 This assessment ran the full benchmark **twice, two days apart**, and the two runs
-turned out to be as informative about provider *reliability* as about answer quality —
+turned out to be as informative about provider *reliability* as about answer quality,
 which is itself the point of testing against live free-tier APIs instead of assuming
 they behave like a stable, versioned product.
 
-### Run 1 — 2026-09-18 ([raw](../eval/results/raw_20260918T225523Z.json) /
+### Run 1: 2026-09-18 ([raw](../eval/results/raw_20260918T225523Z.json) /
 [summary](../eval/results/summary_20260918T225523Z.json))
 
 | Provider | Model | Citation acc. | Hallucination rate | Embedding sim. | LLM-judge | Avg TTFT (s) | Avg total (s) | Avg tokens (prompt/completion) | Total cost (est., 21 q) | Failure rate |
@@ -57,9 +57,9 @@ they behave like a stable, versioned product.
 | Gemini | gemini-3.6-flash | n/a | n/a | n/a | n/a | n/a | n/a | n/a | $0.00 | **100%** |
 
 LLM-judge is `n/a`: the judge (Gemini) hit its own free-tier quota for the entire run,
-so every judge call failed — an actual outcome of this run, not a design choice.
+so every judge call failed. An actual outcome of this run, not a design choice.
 
-### Run 2 — 2026-09-20, two days later ([raw](../eval/results/raw_20260920T101138Z.json) /
+### Run 2: 2026-09-20, two days later ([raw](../eval/results/raw_20260920T101138Z.json) /
 [summary](../eval/results/summary_20260920T101138Z.json))
 
 Gemini's daily quota had reset, so this run used `--judge-provider ""` to disable
@@ -73,20 +73,20 @@ instead of also burning it judging Groq's and OpenRouter's.
 | OpenRouter | deepseek-v4-flash-0731:free | n/a | n/a | n/a | n/a | n/a | n/a | $0.00 | **100%** (model retired from OpenRouter's free catalog, see below) |
 
 **Groq: zero failures across both runs**, and its citation accuracy actually improved
-(76.2% → 85.7%). **Gemini** got real quality data for the first time this run — 61.1%
+(76.2% to 85.7%). **Gemini** got real quality data for the first time this run: 61.1%
 citation accuracy, sitting between Groq and OpenRouter, and genuinely the fastest of
-the three (6.2s average) when it isn't rate-limited — but still hit its daily cap
-again partway through a single 21-question run, confirming Run 1's finding wasn't a
+the three (6.2s average) when it isn't rate-limited, but still hit its daily cap again
+partway through a single 21-question run, confirming Run 1's finding wasn't a
 one-off. **OpenRouter failed for a new reason entirely**: see below.
 
 ### OpenRouter's free catalog is a moving target, confirmed twice in two days
 
 Attempting Run 2, every OpenRouter call for `deepseek/deepseek-v4-flash-0731:free`
 returned a 404: *"This model is unavailable for free. The paid version is available
-now — use this slug instead: deepseek/deepseek-v4-flash-0731."* The model used in Run
+now, use this slug instead: deepseek/deepseek-v4-flash-0731."* The model used in Run
 1 had been retired from OpenRouter's free catalog in the two days between runs. This
 is exactly the risk `docs/RAG_PIPELINE.md` already flagged when OpenRouter was chosen
-("a rotating set of genuinely free `:free` model variants") — now confirmed in
+("a rotating set of genuinely free `:free` model variants"), now confirmed in
 practice, not just in theory.
 
 Switching the default to `google/gemma-4-31b-it:free` (chosen as a plain
@@ -95,7 +95,7 @@ below) hit a *second*, different problem: a live 429 reading *"temporarily
 rate-limited upstream... limit_source: upstream_provider_shared_pool."* Three
 unrelated free models, routed through three different underlying infrastructure
 providers (Google AI Studio, ModelRun, Decart), all returned the identical shared-pool
-congestion error within the same few minutes — this was sitewide free-tier congestion
+congestion error within the same few minutes. This was sitewide free-tier congestion
 on OpenRouter at that moment, not anything specific to this project's key or account.
 `providers/pricing.py` and `.env.example` now document that `OPENROUTER_MODEL` has
 already needed to change once and should be expected to again.
@@ -137,7 +137,7 @@ code in isolation:
 To sanity-check the automatic metrics rather than trust them blindly, 8 of the 21
 questions were read across both providers (16 answer/provider pairs) before finalizing
 these numbers. This was done by Claude reading full answer context, not by an
-independent human reviewer with Armenian-language or legal expertise -- worth stating
+independent human reviewer with Armenian-language or legal expertise, worth stating
 plainly, since it's a real limitation rather than the same thing as human grading. It
 still caught one real scoring bug and surfaced several nuances worth stating
 explicitly:
@@ -145,18 +145,18 @@ explicitly:
 - **Bug found and fixed**: the decline-detection regex only matched "**does** not
   cover/address/..." and a narrow set of Armenian negations. Real answers routinely
   used "**do** not contain," "cannot answer," and Armenian forms like "չկա" ("there
-  isn't") and "նշում" ("mention") that the original pattern list missed entirely —
+  isn't") and "նշում" ("mention") that the original pattern list missed entirely.
   6 of 8 sampled adversarial rows were false-positive "hallucinations" from this gap
   alone. Fixed in `eval/metrics.py` and reflected in the numbers above.
 - **A genuine hallucination, correctly caught**: asked about cybersecurity incident
-  reporting (a topic this law doesn't cover), Groq didn't decline — it relabeled real
+  reporting (a topic this law doesn't cover), Groq didn't decline. It relabeled real
   but unrelated provisions (network outage/fault reporting, Articles 47 and 54) as if
   they answered the cybersecurity question. Confident-sounding and well-cited, and
   still wrong. Exactly the failure mode this eval set's adversarial questions exist to
   catch.
 - **A citation that was "right" without being grounded**: for the synthesis question
-  about confidentiality + penalties (q16), OpenRouter cited all three expected
-  articles (49, 51, 63) correctly — but one of them wasn't actually in the chunks our
+  about confidentiality and penalties (q16), OpenRouter cited all three expected
+  articles (49, 51, 63) correctly, but one of them wasn't actually in the chunks our
   retriever supplied for that query. The model's answer was accurate, most likely from
   its own training data rather than the retrieved context, which the hallucination
   metric correctly flags as ungrounded even though the citation itself was correct.
@@ -164,8 +164,8 @@ explicitly:
   we actually retrieved" aren't the same claim, and a legal tool should care about the
   second one specifically.
 - **A hallucination our metric doesn't catch**: OpenRouter's answer to "when does this
-  law enter into force" (q13) added an unprompted, specific detail — a decree number
-  and signing date — that wasn't present anywhere in the retrieved context. It happens
+  law enter into force" (q13) added an unprompted, specific detail (a decree number
+  and signing date) that wasn't present anywhere in the retrieved context. It happens
   to be a real detail, but nothing in the pipeline verified it, and the automatic
   hallucination check only looks at *article-number* grounding, not incidental facts
   like this. A known blind spot, not something this session had time to fix.
@@ -181,24 +181,24 @@ explicitly:
 
 **Standardize on Groq (`openai/gpt-oss-120b`).** This isn't a single-run call: Groq is
 the only one of the three free-tier providers that completed **both** benchmark runs,
-on two different days, with **zero failures each time** — and its citation accuracy
-*improved* between runs (76.2% → 85.7%), never regressed. It also had the lowest
+on two different days, with **zero failures each time**, and its citation accuracy
+*improved* between runs (76.2% to 85.7%), never regressed. It also had the lowest
 hallucination rate of the three by Run 2 (4.8%) and consistently low latency.
 
-Gemini cannot be recommended regardless of answer quality — its 61.1% citation
+Gemini cannot be recommended regardless of answer quality. Its 61.1% citation
 accuracy (Run 2) is respectable and it was the fastest provider when working, but a
 20-request/day free tier that gets exhausted mid-morning by ordinary use, confirmed in
 **both** runs, makes it structurally unsuitable for standardization today. OpenRouter
 is the weakest choice of the three: lower citation accuracy than Groq in its one
-working run, an empty-answer failure mode from hidden reasoning tokens, and — as Run 2
-demonstrated directly — no guarantee that any specific free model, or the free tier
+working run, an empty-answer failure mode from hidden reasoning tokens, and, as Run 2
+demonstrated directly, no guarantee that any specific free model, or the free tier
 itself, stays available or reachable from one week to the next.
 
 This recommendation should be revisited if Gemini's quota is upgraded (a paid tier
 removes the 20/day ceiling but doubles in price on 2027-01-01 per `providers/pricing.py`),
 or if Mistral's account situation is resolved and it re-enters the free-tier
 comparison. If a second provider is wanted for redundancy, re-benchmark rather than
-assume Run 1's OpenRouter numbers still apply — they were already stale two days
+assume Run 1's OpenRouter numbers still apply. They were already stale two days
 later.
 
 ## Trade-offs
@@ -206,16 +206,16 @@ later.
 - **Latency vs. accuracy**: Gemini was the fastest provider in Run 2 when it worked
   (6.2s average total), but that's moot given it fails outright after 20 requests.
   Between the two providers that actually finish a full run, Groq is both faster than
-  OpenRouter (11.1–15.2s vs. 21.2s) and more accurate — no latency/accuracy trade to
+  OpenRouter (11.1 to 15.2s vs. 21.2s) and more accurate. No latency/accuracy trade to
   make here, which won't always be true and is worth re-checking if either provider's
   model changes.
 - **Armenian-language handling**: both providers claim multilingual support, but
   quality on a lower-resource language like Armenian is not guaranteed to match their
-  English performance — this is exactly why the eval set has a dedicated Armenian
+  English performance. This is exactly why the eval set has a dedicated Armenian
   question set rather than assuming English results generalize. This showed up as a
   real, repeatable bug during recording prep: asked in English, Groq's `gpt-oss-120b`
   answered fully in Armenian for every one of several different English questions
-  tried — not a fluke, it was consistently mirroring the retrieved context's language
+  tried. Not a fluke, it was consistently mirroring the retrieved context's language
   (always Armenian, since that's the law's only official text) rather than the
   question's. Fixed by detecting the question's language in code and stating it
   explicitly next to the question (`rag/prompt_templates._detect_language_instruction`)
@@ -223,7 +223,7 @@ later.
   the prompt. Before the fix: 0 of 4 different English questions got an English
   answer from Groq. After it: 6 of 6 repeated attempts did.
 - **Rate-limit / account reliability**: free-tier limits and terms differ substantially
-  by provider and change without notice — this assessment is itself a case study on
+  by provider and change without notice. This assessment is itself a case study on
   three separate fronts, each on a different provider: Mistral had to be swapped for
   OpenRouter mid-project when its console started requiring billing setup; Gemini's
   20-req/day cap made it fail outright in both benchmark runs; and OpenRouter's own
@@ -231,7 +231,7 @@ later.
   then hit sitewide congestion on its replacement. Groq is the only provider that
   showed none of these problems across either run. A "standardize on this model"
   recommendation has to weight account/API stability at least as heavily as the
-  metrics table — arguably more, since it's what determines whether the tool is even
+  metrics table, arguably more, since it's what determines whether the tool is even
   available tomorrow.
 
 ## Known limitations of this pipeline
@@ -258,7 +258,7 @@ later.
   first drafted, `rag/pipeline.py` now runs the same ungrounded-citation check live on
   every `/ask` call (see `docs/RAG_PIPELINE.md` §6), not just during benchmarking, and
   surfaces it as a warning in the UI and in `logs/audit_log.jsonl`. What it still
-  doesn't do is act on that signal — no re-prompt loop that gives the model a second
+  doesn't do is act on that signal: no re-prompt loop that gives the model a second
   attempt when it cites something ungrounded, so a flagged answer is still returned
   as-is. The one fabrication this session did find and fix (the invented decree number
   in q13) was fixed by strengthening the system prompt directly, not by an automated
@@ -276,13 +276,13 @@ later.
   declining/explaining absence" so a transparent decline isn't scored the same as a
   fabricated citation, per the spot-check finding above.
 - ~~Add a citation-verification pass: after generation, check that every cited article
-  number actually appears in the retrieved context~~ -- **done**: `rag/pipeline.py` now
+  number actually appears in the retrieved context~~. **Done**: `rag/pipeline.py` now
   flags this on every live call, not just in the benchmark (see `docs/RAG_PIPELINE.md`
   §6). The remaining half of this idea is still open: automatically re-prompt the
   model for a corrected answer when a citation is flagged, instead of only surfacing a
   warning alongside the original answer.
 - Extend hallucination detection beyond article numbers to specific factual claims
-  (dates, decree numbers, figures) — the fabricated decree number in q13 would slip
+  (dates, decree numbers, figures). The fabricated decree number in q13 would slip
   past every check this pipeline currently runs.
 - Add a cross-encoder re-ranking step on top of the hybrid retriever for the handful of
   questions where BM25 and embeddings disagree.
