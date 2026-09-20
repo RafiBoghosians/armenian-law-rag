@@ -49,8 +49,24 @@ def assemble_context(chunks: list[dict]) -> str:
     return "\n\n".join(blocks)
 
 
+def _detect_language_instruction(question: str) -> str:
+    # Relying on the model to infer "reply in the question's language" from
+    # rule 3 alone wasn't reliable in testing -- Groq's gpt-oss-120b answered
+    # in Armenian for multiple different English questions in a row, almost
+    # certainly mirroring the retrieved context's language (always Armenian,
+    # since that's the law's only official text) instead of the question's.
+    # Detecting the language in code and stating it explicitly, right next
+    # to the question, removes the inference step entirely rather than
+    # hoping a general instruction earlier in the prompt wins out.
+    is_armenian = any("Ա" <= ch <= "և" for ch in question)
+    if is_armenian:
+        return "Պատասխանիր հայերենով, նույնիսկ եթե տրամադրված հատվածները այլ լեզվով են։"
+    return "Answer in English, even though the source excerpts above are in Armenian."
+
+
 def build_user_prompt(question: str, context: str) -> str:
     return (
         f"Context (excerpts from the Law on Electronic Communications):\n\n{context}\n\n"
-        f"---\n\nQuestion: {question}"
+        f"---\n\nQuestion: {question}\n\n"
+        f"({_detect_language_instruction(question)})"
     )

@@ -212,11 +212,16 @@ later.
 - **Armenian-language handling**: both providers claim multilingual support, but
   quality on a lower-resource language like Armenian is not guaranteed to match their
   English performance — this is exactly why the eval set has a dedicated Armenian
-  question set rather than assuming English results generalize. One concrete instance
-  observed during earlier ad-hoc testing (outside these two formal benchmark runs):
-  asked a question in English, Groq's `gpt-oss-120b` answered in Armenian instead,
-  mirroring the retrieved context's language rather than the question's — a real
-  instruction-following gap worth spot-checking per-language if this is deployed.
+  question set rather than assuming English results generalize. This showed up as a
+  real, repeatable bug during recording prep: asked in English, Groq's `gpt-oss-120b`
+  answered fully in Armenian for every one of several different English questions
+  tried — not a fluke, it was consistently mirroring the retrieved context's language
+  (always Armenian, since that's the law's only official text) rather than the
+  question's. Fixed by detecting the question's language in code and stating it
+  explicitly next to the question (`rag/prompt_templates._detect_language_instruction`)
+  instead of relying on the model to infer it from a general instruction earlier in
+  the prompt. Before the fix: 0 of 4 different English questions got an English
+  answer from Groq. After it: 6 of 6 repeated attempts did.
 - **Rate-limit / account reliability**: free-tier limits and terms differ substantially
   by provider and change without notice — this assessment is itself a case study on
   three separate fronts, each on a different provider: Mistral had to be swapped for

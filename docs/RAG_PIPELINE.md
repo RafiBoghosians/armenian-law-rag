@@ -112,9 +112,21 @@ be undermined by any per-provider prompt tuning. The prompt instructs the model 
 1. answer only from the supplied context (no outside knowledge),
 2. cite article numbers inline,
 3. answer in the question's own language,
-4. explicitly decline when the context doesn't support an answer, rather than guessing.
+4. explicitly decline when the context doesn't support an answer, rather than guessing,
+5. never state a specific number/date/reference ID unless it's verbatim in the context.
 
-Rule 4 is what the adversarial eval questions test directly.
+Rule 4 is what the adversarial eval questions test directly. Rule 5 was added after the
+spot-check found a fabricated decree number (see `docs/EVALUATION_REPORT.md`).
+
+Rule 3 alone turned out not to be reliable enough on its own: testing found Groq's
+`gpt-oss-120b` answering entirely in Armenian for English questions, consistently,
+across every different English question tried — almost certainly mirroring the
+retrieved context's language (always Armenian, since that's the law's only official
+text) rather than the question's. `rag/prompt_templates.build_user_prompt` now detects
+the question's language in code and states the required answer language explicitly,
+right next to the question, rather than leaving that inference to a general rule
+stated earlier in the prompt — confirmed reliable across repeated tests after the
+change, where it had failed on every attempt before it.
 
 `providers/base.py::LLMProvider` defines one interface (`generate` → `ProviderResponse`
 with text, prompt/completion tokens, time-to-first-token, total latency, and a
