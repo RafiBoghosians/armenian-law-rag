@@ -63,6 +63,19 @@ corpus during development.
 **Vector store:** Chroma, embedded and file-persisted under `chroma_db/` — no separate
 database process, matching the assessment's "minimal infra" framing.
 
+*A detail worth being precise about:* the collection is created with
+`metadata={"hnsw:space": "cosine"}`, but inspecting the collection's actual stored
+configuration directly (`chroma_db/chroma.sqlite3` → `collections` table) shows the
+real HNSW index space is `l2`, not `cosine` — that metadata key doesn't propagate to
+the internal index config in `chromadb==0.5.23`, and the documented fix (a
+`configuration=` object instead of `metadata=`) errors out under `PersistentClient` in
+this version. This doesn't affect results: `embed_documents`/`embed_query` L2-normalize
+every vector, and for unit-length vectors, ranking by L2 distance and by cosine
+similarity are mathematically identical (`L2² = 2 − 2·cosine` for unit vectors). Search
+quality is unaffected; only the index's self-reported label is misleading, which is
+exactly the kind of thing worth verifying rather than assuming once you've set a
+`metadata` key that sounds like it did what you asked.
+
 **Keyword search:** BM25 (`rank_bm25`) over the same chunks. Armenian is morphologically
 rich, and this text leans on exact defined terms and literal article-number references
 ("Հոդված 42") — cases where lexical overlap outperforms embedding similarity.

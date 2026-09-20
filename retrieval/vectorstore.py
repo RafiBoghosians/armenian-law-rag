@@ -4,6 +4,21 @@ Chroma runs embedded (no separate DB process) and persists to disk --
 matches the "minimal infra" spirit of a 7-day assessment. We compute
 embeddings ourselves (retrieval/embeddings.py) and hand Chroma raw
 vectors rather than letting it call an embedding API itself.
+
+On the `metadata={"hnsw:space": "cosine"}` below: verified directly
+against the collection's stored configuration (chroma_db/chroma.sqlite3
+-> collections table) that this metadata key does NOT actually change
+the real HNSW index space in chromadb==0.5.23 -- the internal config
+always reports "l2" regardless. The documented fix (passing a
+`configuration=CollectionConfiguration(...)` object instead of
+`metadata=`) throws an internal serialization error in this version
+when used with PersistentClient, so it isn't a viable workaround
+either. Kept here anyway as intent-documentation, and harmless in
+practice: retrieval/embeddings.py L2-normalizes every vector before it
+reaches Chroma, and for unit-length vectors, ranking by L2 distance and
+ranking by cosine similarity are mathematically identical (L2^2 = 2 -
+2*cosine for unit vectors) -- so the actual search results are
+cosine-equivalent regardless of which label the index reports.
 """
 import functools
 import pathlib
