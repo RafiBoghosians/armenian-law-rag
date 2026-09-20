@@ -21,7 +21,7 @@ class OpenRouterProvider(LLMProvider):
     name = "openrouter"
 
     def __init__(self, model: str | None = None):
-        self.model = model or os.environ.get("OPENROUTER_MODEL", "deepseek/deepseek-v4-flash-0731:free")
+        self.model = model or os.environ.get("OPENROUTER_MODEL", "google/gemma-4-31b-it:free")
         self._client = OpenAI(api_key=os.environ["OPENROUTER_API_KEY"], base_url=OPENROUTER_BASE_URL, timeout=45.0)
 
     def _call(self, system_prompt: str, user_prompt: str) -> tuple[str, int, int, float | None]:

@@ -24,10 +24,16 @@ Sources:
            billing, confirmed 2026-09-18; see FREE_TIER_PROVIDERS in
            providers/__init__.py. Not part of the default benchmark run.)
   OpenRouter: https://openrouter.ai/api/v1/models (public, no key needed).
-           deepseek/deepseek-v4-flash-0731:free costs $0 to actually call;
-           the rate below is its non-":free" sibling's published per-token
-           price (prompt $0.00000006, completion $0.00000012), i.e. what
-           this model would cost at OpenRouter's standard paid rate.
+           This project's default free model has already rotated out once --
+           deepseek/deepseek-v4-flash-0731:free (used through 2026-09-18) was
+           retired from OpenRouter's free catalog by 2026-09-20 (confirmed via
+           a live 404 asking callers to use the paid slug instead), replaced
+           with google/gemma-4-31b-it:free. Expect this to keep happening;
+           OpenRouter's free tier is explicitly a rotating set, not a fixed
+           model. google/gemma-4-31b-it:free costs $0 to actually call; the
+           rate below is its non-":free" sibling's published per-token price
+           (prompt $0.00000009, completion $0.00000034), i.e. what this model
+           would cost at OpenRouter's standard paid rate.
   xAI:     https://docs.x.ai/docs/models (grok-4-fast rate is an approximate
            figure pending re-verification -- xAI's pricing page/model
            lineup has changed frequently; confirm before citing this number
@@ -43,7 +49,7 @@ PRICING_USD_PER_1M: dict[tuple[str, str], dict[str, float]] = {
     ("groq", "openai/gpt-oss-120b"): {"input": 0.15, "output": 0.60},
     ("mistral", "mistral-small-latest"): {"input": 0.10, "output": 0.30},
     ("grok", "grok-4-fast"): {"input": 0.20, "output": 0.50},
-    ("openrouter", "deepseek/deepseek-v4-flash-0731:free"): {"input": 0.06, "output": 0.12},
+    ("openrouter", "google/gemma-4-31b-it:free"): {"input": 0.09, "output": 0.34},
 }
 
 

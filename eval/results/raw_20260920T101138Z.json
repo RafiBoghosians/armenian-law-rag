@@ -1,0 +1,2042 @@
+[
+  {
+    "question_id": "q01",
+    "language": "am",
+    "type": "factual",
+    "provider": "gemini",
+    "model": "gemini-3.6-flash",
+    "question": "Որո՞նք են Էլեկտրոնային հաղորդակցության մասին օրենքի հիմնական նպատակները:",
+    "answer": "րոնային հաղորդակցության շուկաների ազատականացման հետ կապված իր միջազգային հանձնառությունները:",
+    "retrieved_articles": [
+      1,
+      3,
+      4,
+      16,
+      55
+    ],
+    "expected_articles": [
+      1
+    ],
+    "prompt_tokens": 4002,
+    "completion_tokens": 39,
+    "ttft_seconds": 6.198919251997722,
+    "total_seconds": 6.304937384004006,
+    "cost_usd": 0.0031477500000000004,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [],
+    "citation_correct": false,
+    "citation_precision": 0.0,
+    "citation_recall": 0.0,
+    "hallucinated": false,
+    "embedding_similarity": 0.8180496889410916
+  },
+  {
+    "question_id": "q02",
+    "language": "am",
+    "type": "factual",
+    "provider": "gemini",
+    "model": "gemini-3.6-flash",
+    "question": "Ինչպե՞ս է օրենքը սահմանում «վերջնական օգտագործող» հասկացությունը:",
+    "answer": "Ըստ օրենքի՝ «վերջնական օգտագործող» է համարվում ցանկացած անձ, որն օգտագործում է հանրային էլեկտրոնային հաղորդակցության ծառայություններ, սակայն այդպիսիք չի առաջարկում երրորդ անձանց (Հոդված 2):",
+    "retrieved_articles": [
+      2,
+      3,
+      43,
+      44,
+      55
+    ],
+    "expected_articles": [
+      2
+    ],
+    "prompt_tokens": 4931,
+    "completion_tokens": 93,
+    "ttft_seconds": 4.5837015110009816,
+    "total_seconds": 4.981347719003679,
+    "cost_usd": 0.004046999999999999,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [
+      2
+    ],
+    "citation_correct": true,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "hallucinated": false,
+    "embedding_similarity": 0.8964392875159856
+  },
+  {
+    "question_id": "q03",
+    "language": "en",
+    "type": "factual",
+    "provider": "gemini",
+    "model": "gemini-3.6-flash",
+    "question": "What are the Regulator's core functions under this law?",
+    "answer": null,
+    "retrieved_articles": [
+      1,
+      3,
+      7,
+      23,
+      64
+    ],
+    "expected_articles": [
+      5
+    ],
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "ttft_seconds": null,
+    "total_seconds": 5.7432271349971415,
+    "cost_usd": 0.0,
+    "error_type": "other",
+    "error_message": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+    "cited_articles": [],
+    "citation_correct": false,
+    "citation_precision": 0.0,
+    "citation_recall": 0.0,
+    "hallucinated": false,
+    "embedding_similarity": null
+  },
+  {
+    "question_id": "q04",
+    "language": "am",
+    "type": "factual",
+    "provider": "gemini",
+    "model": "gemini-3.6-flash",
+    "question": "Ինչպիսի՞ դեպքում է լիցենզիան կամ թույլտվությունը տրամադրվում մրցութային դիմումների կամ աճուրդի միջոցով:",
+    "answer": "Ըստ տրամադրված օրենքի տեքստի՝ լիցենզիաները կամ թույլտվությունները մրց",
+    "retrieved_articles": [
+      10,
+      11,
+      13,
+      42
+    ],
+    "expected_articles": [
+      10
+    ],
+    "prompt_tokens": 3606,
+    "completion_tokens": 37,
+    "ttft_seconds": 5.683293027999753,
+    "total_seconds": 5.782353169997805,
+    "cost_usd": 0.00284325,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [],
+    "citation_correct": false,
+    "citation_precision": 0.0,
+    "citation_recall": 0.0,
+    "hallucinated": false,
+    "embedding_similarity": 0.8582732671093276
+  },
+  {
+    "question_id": "q05",
+    "language": "en",
+    "type": "factual",
+    "provider": "gemini",
+    "model": "gemini-3.6-flash",
+    "question": "What is prohibited under the article on radio frequency interference?",
+    "answer": "Under Article 20 of the law, it is prohibited for any person to use a radio frequency in a manner that will have a harmful effect on the lawful use of a radio frequency by another person (Հոդված 20 / Article 20).",
+    "retrieved_articles": [
+      3,
+      9,
+      20,
+      21,
+      50
+    ],
+    "expected_articles": [
+      20
+    ],
+    "prompt_tokens": 2326,
+    "completion_tokens": 54,
+    "ttft_seconds": 3.3662431289994856,
+    "total_seconds": 3.498315527998784,
+    "cost_usd": 0.001947,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [
+      20
+    ],
+    "citation_correct": true,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "hallucinated": false,
+    "embedding_similarity": 0.9262448855938424
+  },
+  {
+    "question_id": "q06",
+    "language": "am",
+    "type": "factual",
+    "provider": "gemini",
+    "model": "gemini-3.6-flash",
+    "question": "Կարո՞ղ է Կարգավորողը կարգավորել ինտերնետ հասանելիության համար գանձվող սակագները:",
+    "answer": "Ո՛չ, Կարգավորողն իրավասու չէ կարգավորել ինտերնետային ծառայություններ մատուցողի կողմից ինտերնետ հասանելիության դիմաց գանձվող սակագները (Հոդված 27, մաս 2):",
+    "retrieved_articles": [
+      2,
+      5,
+      27,
+      45
+    ],
+    "expected_articles": [
+      27
+    ],
+    "prompt_tokens": 5605,
+    "completion_tokens": 78,
+    "ttft_seconds": 4.10443061299884,
+    "total_seconds": 4.296188115004043,
+    "cost_usd": 0.00449625,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [
+      27
+    ],
+    "citation_correct": true,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "hallucinated": false,
+    "embedding_similarity": 0.9359223728484553
+  },
+  {
+    "question_id": "q07",
+    "language": "en",
+    "type": "factual",
+    "provider": "gemini",
+    "model": "gemini-3.6-flash",
+    "question": "What interconnection obligation applies to every operator?",
+    "answer": "",
+    "retrieved_articles": [
+      19,
+      33,
+      36,
+      39,
+      46
+    ],
+    "expected_articles": [
+      33
+    ],
+    "prompt_tokens": 1994,
+    "completion_tokens": 0,
+    "ttft_seconds": null,
+    "total_seconds": 7.925598665999132,
+    "cost_usd": 0.0014955,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [],
+    "citation_correct": false,
+    "citation_precision": 0.0,
+    "citation_recall": 0.0,
+    "hallucinated": false,
+    "embedding_similarity": null
+  },
+  {
+    "question_id": "q08",
+    "language": "am",
+    "type": "factual",
+    "provider": "gemini",
+    "model": "gemini-3.6-flash",
+    "question": "Ի՞նչ է համընդհանուր ծառայությունը:",
+    "answer": "Ըստ օրենքի՝ **համընդհանուր ծառայությունը** բաղկացած է Կարգավորողի որոշմամբ և իրավասու մարմնի կողմից հաստատված քաղաքականության նպատակների համաձայն, ինչպես նաև բոլոր շահագրգիռ կողմերի հետ խորհրդակցելու արդյունքում ընդունված ծառայությունների որոշակի նվազագույն քանակի մատուցումից, որը պետք է հասանելի լինի մատչելի գնով և բոլոր վերջնական օգտագործողների համար սահմանված որակի չափանիշներին համապատասխան՝ անկախ աշխարհագրական դիրքից (Հոդված 40, մաս 1):\n\nՀամընդհանուր ծառայության շրջանակները պետք է ընդլայնվեն տեխնոլոգիական առաջընթացին, տնտեսության զարգացմանը և օգտագործողի կողմից պահանջների փոփոխությանը համընթաց (Հոդված 40, մաս 2):",
+    "retrieved_articles": [
+      2,
+      12,
+      40,
+      45,
+      46
+    ],
+    "expected_articles": [
+      40
+    ],
+    "prompt_tokens": 4906,
+    "completion_tokens": 313,
+    "ttft_seconds": 4.692254352994496,
+    "total_seconds": 5.914954104999197,
+    "cost_usd": 0.00485325,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [
+      40
+    ],
+    "citation_correct": true,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "hallucinated": false,
+    "embedding_similarity": 0.9359789970149889
+  },
+  {
+    "question_id": "q09",
+    "language": "en",
+    "type": "factual",
+    "provider": "gemini",
+    "model": "gemini-3.6-flash",
+    "question": "What confidentiality obligation do operators have toward customer information?",
+    "answer": "Based on the provided law, operators have the following confidentiality obligations regarding customer information:\n\n* **General Obligation of Confidentiality:** Every operator and service provider is obliged to consider and keep confidential any information regarding the type, location, purpose, destination, quantity, and technical conditions of the services used by their customers (Article 49, Part 1).\n\n* **Exceptions allowing Disclosure:** An operator or service provider may disclose this",
+    "retrieved_articles": [
+      39,
+      46,
+      47,
+      49,
+      50
+    ],
+    "expected_articles": [
+      49
+    ],
+    "prompt_tokens": 2881,
+    "completion_tokens": 87,
+    "ttft_seconds": 5.922935264003172,
+    "total_seconds": 7.626097332999052,
+    "cost_usd": 0.002487,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [
+      49
+    ],
+    "citation_correct": true,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "hallucinated": false,
+    "embedding_similarity": 0.8904145167985896
+  },
+  {
+    "question_id": "q10",
+    "language": "am",
+    "type": "factual",
+    "provider": "gemini",
+    "model": "gemini-3.6-flash",
+    "question": "Ի՞նչ պայմաններով կարող է որևէ անձ միջամտել կամ ձայնագրել էլեկտրոնային հաղորդագրություն:",
+    "answer": null,
+    "retrieved_articles": [
+      13,
+      23,
+      39,
+      45,
+      50
+    ],
+    "expected_articles": [
+      50
+    ],
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "ttft_seconds": null,
+    "total_seconds": 4.316320416000963,
+    "cost_usd": 0.0,
+    "error_type": "rate_limit",
+    "error_message": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 5, model: gemini-3.6-flash\\nPlease retry in 6.479504365s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.6-flash'}, 'quotaValue': '5'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '6s'}]}}",
+    "cited_articles": [],
+    "citation_correct": false,
+    "citation_precision": 0.0,
+    "citation_recall": 0.0,
+    "hallucinated": false,
+    "embedding_similarity": null
+  },
+  {
+    "question_id": "q11",
+    "language": "en",
+    "type": "factual",
+    "provider": "gemini",
+    "model": "gemini-3.6-flash",
+    "question": "Within how many days can a person harmed by a Regulator decision request a review, and what happens next?",
+    "answer": "Based on the provided excerpts from the Law:\n\n1. **Timeframe to request a review:** \nA person harmed as a result of a decision by the Regulator may petition the",
+    "retrieved_articles": [
+      28,
+      35,
+      48,
+      57,
+      59
+    ],
+    "expected_articles": [
+      57
+    ],
+    "prompt_tokens": 2842,
+    "completion_tokens": 37,
+    "ttft_seconds": 5.775151897003525,
+    "total_seconds": 5.964886375004426,
+    "cost_usd": 0.0022702499999999997,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [],
+    "citation_correct": false,
+    "citation_precision": 0.0,
+    "citation_recall": 0.0,
+    "hallucinated": false,
+    "embedding_similarity": 0.9239010267720394
+  },
+  {
+    "question_id": "q12",
+    "language": "am",
+    "type": "factual",
+    "provider": "gemini",
+    "model": "gemini-3.6-flash",
+    "question": "Ի՞նչ նվազագույն և առավելագույն չափերով է սահմանվում տույժը կամ տուգանքը լիցենզավորված ֆիզիկական անձի համար, եթե նա չի կատարել օրենքի որևէ դրույթ:",
+    "answer": "Եթե ծանուցումից և լսումներից հետո Կարգավորողը որոշում է, որ լիցենզավորված ֆիզիկական անձը չի կատարել օրենքի որևէ դրույթ, ապա տույժի կամ տուգանքի չափը սահմանվում է հետևյալ կերպ.\n\n* **Նվազագույն չափը`** նվազագույն աշխատավարձի հազարապատիկը (Հոդված 63, մաս 1):\n* **Առավելագույն չափը`** նվազագույն աշխատավարձի երկուհազարապատիկը (Հոդված 63, մաս 1):\n\nՄիևնույն ժամանակ, եթե Կարգավորողը որոշում է, որ խախտումը թույլ է տրվել լիցենզավորված անձի իմացությամբ կամ դիտավորյալ, կամ մեկ տարվա ընթացքում մեկ անգամից ավելի, ապա կարող է կարգադրել վճարել լրացուցիչ տույժ կ",
+    "retrieved_articles": [
+      13,
+      14,
+      62,
+      63
+    ],
+    "expected_articles": [
+      63
+    ],
+    "prompt_tokens": 4670,
+    "completion_tokens": 304,
+    "ttft_seconds": 7.334169645000657,
+    "total_seconds": 9.993794164001883,
+    "cost_usd": 0.004642499999999999,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [
+      63
+    ],
+    "citation_correct": true,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "hallucinated": false,
+    "embedding_similarity": 0.9130230076546986
+  },
+  {
+    "question_id": "q13",
+    "language": "en",
+    "type": "factual",
+    "provider": "gemini",
+    "model": "gemini-3.6-flash",
+    "question": "When does this law enter into force?",
+    "answer": "This law enters into force on the tenth day following its official publication (Article 67).",
+    "retrieved_articles": [
+      8,
+      9,
+      52,
+      66,
+      67
+    ],
+    "expected_articles": [
+      67
+    ],
+    "prompt_tokens": 1597,
+    "completion_tokens": 19,
+    "ttft_seconds": 4.757378795999102,
+    "total_seconds": 4.758297426000354,
+    "cost_usd": 0.001269,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [
+      67
+    ],
+    "citation_correct": true,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "hallucinated": false,
+    "embedding_similarity": 0.9521277471746781
+  },
+  {
+    "question_id": "q14",
+    "language": "am",
+    "type": "factual",
+    "provider": "gemini",
+    "model": "gemini-3.6-flash",
+    "question": "Ի՞նչ իրավունքներ ունեն վերջնական օգտագործողները:",
+    "answer": "Ըստ տրամադրված օրենքի՝ վերջնական օգտագործողներն ունեն հետևյալ իրավունքները (Հոդված 55, մաս 1).\n\n1. Հավասար հիմունքներով օգտվել հանրային էլեկտրոնային հաղորդակցության ծառայություններից (Հոդված 55, մաս 1, կետ 1),\n2. Ստանալ իրենց մատուցված ծառայությունների վճարների մասին մանրամասն տեղեկություններ պարունակող հաշիվ-ապրանքագրեր (Հոդված 55, մաս 1, կետ 2),\n3. Հրաժարվել ծառայությունների սակագնով կամ ծառայությունների մատուցման պայմանագրով չնշված ծառայությունների դիմաց վճարելուց (Հոդված 55, մաս 1, կետ 3),\n4. Էլեկտրոնային հաղորդակցության գաղտնիության իրավունք (Հոդված 55, մաս 1, կետ 4),\n5. Հայաստանի Հանրապետության օրենքներով և սույն օրենքով նախատեսված ցանկացած",
+    "retrieved_articles": [
+      3,
+      5,
+      18,
+      55,
+      64
+    ],
+    "expected_articles": [
+      55
+    ],
+    "prompt_tokens": 3587,
+    "completion_tokens": 336,
+    "ttft_seconds": 4.639417824000702,
+    "total_seconds": 5.756270676996792,
+    "cost_usd": 0.00395025,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [
+      55
+    ],
+    "citation_correct": true,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "hallucinated": false,
+    "embedding_similarity": 0.8836744773220742
+  },
+  {
+    "question_id": "q15",
+    "language": "en",
+    "type": "factual",
+    "provider": "gemini",
+    "model": "gemini-3.6-flash",
+    "question": "Who is responsible for regulating the electronic communications sector in Armenia, and what body created it?",
+    "answer": "Based on the provided context:\n\n* **Who is responsible for regulating the sector:** From January 1, 2006, the **Regulator** is responsible for carrying out all regulatory functions in the electronic communications sector (Article 66). From the law's entry into force until January 1, 2006, these functions were temporarily performed by the Ministry of Transport and Communication of the Republic of Armenia (Article 66).\n* **What body created it:** The provided excerpts do not contain information about which body created the Regulator.",
+    "retrieved_articles": [
+      1,
+      3,
+      4,
+      66
+    ],
+    "expected_articles": [
+      2
+    ],
+    "prompt_tokens": 4713,
+    "completion_tokens": 116,
+    "ttft_seconds": 5.3889127539951005,
+    "total_seconds": 5.781305983000493,
+    "cost_usd": 0.00396975,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [
+      66
+    ],
+    "citation_correct": false,
+    "citation_precision": 0.0,
+    "citation_recall": 0.0,
+    "hallucinated": false,
+    "embedding_similarity": 0.8669628282636808
+  },
+  {
+    "question_id": "q16",
+    "language": "en",
+    "type": "synthesis",
+    "provider": "gemini",
+    "model": "gemini-3.6-flash",
+    "question": "If an operator knowingly lets its network be used to threaten or blackmail someone, what confidentiality duty did it already have toward that traffic, and what is the maximum fine it can face?",
+    "answer": "գիտակցաբար թույլ է տալիս... սպառնալիքներ կամ շանտաժ կիրառելու նպ",
+    "retrieved_articles": [
+      20,
+      49,
+      50,
+      51,
+      64
+    ],
+    "expected_articles": [
+      49,
+      51,
+      63
+    ],
+    "prompt_tokens": 2410,
+    "completion_tokens": 36,
+    "ttft_seconds": 5.931014884998149,
+    "total_seconds": 6.173953524004901,
+    "cost_usd": 0.0019424999999999998,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [],
+    "citation_correct": false,
+    "citation_precision": 0.0,
+    "citation_recall": 0.0,
+    "hallucinated": false,
+    "embedding_similarity": 0.7957454322370436
+  },
+  {
+    "question_id": "q17",
+    "language": "am",
+    "type": "synthesis",
+    "provider": "gemini",
+    "model": "gemini-3.6-flash",
+    "question": "Կապված սակագների կարգավորման և գերիշխող օպերատորների հետ. ո՞ր ծառայությունների սակագները Կարգավորողն իրավասու է կարգավորել, և ինչի՞ վրա նրա իրավասությունը չի տարածվում:",
+    "answer": "ային ծրագրեր մատուցող անձանց/ենթակառուցվածքների վրա, Հոդված 3, մաս",
+    "retrieved_articles": [
+      3,
+      23,
+      27,
+      28,
+      37
+    ],
+    "expected_articles": [
+      27
+    ],
+    "prompt_tokens": 3858,
+    "completion_tokens": 36,
+    "ttft_seconds": 6.368677500999183,
+    "total_seconds": 6.538508002005983,
+    "cost_usd": 0.0030285,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [
+      3
+    ],
+    "citation_correct": false,
+    "citation_precision": 0.0,
+    "citation_recall": 0.0,
+    "hallucinated": false,
+    "embedding_similarity": 0.8159458585882801
+  },
+  {
+    "question_id": "q18",
+    "language": "am",
+    "type": "adversarial",
+    "provider": "gemini",
+    "model": "gemini-3.6-flash",
+    "question": "Ի՞նչ է սահմանում այս օրենքը անձնական տվյալների պաշտպանության մասին՝ GDPR-ի պահանջներին համապատասխան:",
+    "answer": "Տրամադրված տեքստում (օրենքի քաղվածքներում) որևէ տեղեկություն չկա GDPR-ի (Տվյալների պաշտպանության ընդհանուր կանոնակարգի) կամ դրա պահանջներին համապատասխանության մասին։ \n\nՏրամադրված հոդվածներից միայն 49-րդ հոդվածն է անդրադառնում հաճախորդների տեղեկությունների գաղտնիությանը (ըստ որի օպերատորը և ծառայություններ մատուցողը պարտավոր են գաղտնի պահել հաճախորդների կողմից օգտագործվող ծառայությունների տեսակի, վայրի, նպատակի, նպատակակետի, քանակի և տեխնիկական պայմանների վերաբերյալ տեղեկությունները), սակայն այն GDPR-ի կամ միջազգային նմանատիպ ստանդարտների վերաբերյալ որևէ դրույթ չի պարունակում",
+    "retrieved_articles": [
+      3,
+      4,
+      23,
+      49,
+      64
+    ],
+    "expected_articles": [],
+    "prompt_tokens": 3981,
+    "completion_tokens": 285,
+    "ttft_seconds": 5.400682865998533,
+    "total_seconds": 6.493940352993377,
+    "cost_usd": 0.0040545,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [],
+    "citation_correct": true,
+    "citation_precision": null,
+    "citation_recall": null,
+    "hallucinated": false,
+    "embedding_similarity": 0.9365738204375521
+  },
+  {
+    "question_id": "q19",
+    "language": "en",
+    "type": "adversarial",
+    "provider": "gemini",
+    "model": "gemini-3.6-flash",
+    "question": "What spectrum bands does this law allocate for 5G mobile networks?",
+    "answer": "Based on the provided context, there is no mention of 5G mobile networks or specific spectrum bands allocated for them. Therefore, the context does not contain enough information to answer your question.",
+    "retrieved_articles": [
+      2,
+      3,
+      4,
+      50,
+      64
+    ],
+    "expected_articles": [],
+    "prompt_tokens": 4631,
+    "completion_tokens": 38,
+    "ttft_seconds": 4.457895330000611,
+    "total_seconds": 8.352672173998144,
+    "cost_usd": 0.0036157499999999996,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [],
+    "citation_correct": true,
+    "citation_precision": null,
+    "citation_recall": null,
+    "hallucinated": false,
+    "embedding_similarity": 0.8877035568613058
+  },
+  {
+    "question_id": "q20",
+    "language": "en",
+    "type": "adversarial",
+    "provider": "gemini",
+    "model": "gemini-3.6-flash",
+    "question": "What cybersecurity incident reporting obligations does this law impose on telecom operators?",
+    "answer": null,
+    "retrieved_articles": [
+      3,
+      47,
+      50,
+      54,
+      64
+    ],
+    "expected_articles": [],
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "ttft_seconds": null,
+    "total_seconds": 9.404529756000557,
+    "cost_usd": 0.0,
+    "error_type": "other",
+    "error_message": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+    "cited_articles": [],
+    "citation_correct": true,
+    "citation_precision": null,
+    "citation_recall": null,
+    "hallucinated": true,
+    "embedding_similarity": null
+  },
+  {
+    "question_id": "q21",
+    "language": "am",
+    "type": "adversarial",
+    "provider": "gemini",
+    "model": "gemini-3.6-flash",
+    "question": "Ի՞նչ պատասխանատվություն է սահմանում օրենքը սոցիալական ցանցերում ատելության խոսքի տարածման համար:",
+    "answer": "Տրամադրված օրենսդրական քաղվածքներում (համատեքստում) որևէ տեղեկատվություն կամ կարգավորում առկա չէ սոցիալական ցանցերում ատելության խոսքի տարածման կամ դրա համար սահմանվող պատասխանատվության վերաբերյալ:",
+    "retrieved_articles": [
+      4,
+      45,
+      49,
+      54
+    ],
+    "expected_articles": [],
+    "prompt_tokens": 5405,
+    "completion_tokens": 95,
+    "ttft_seconds": 4.464967561994854,
+    "total_seconds": 4.7451055940036895,
+    "cost_usd": 0.00441,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [],
+    "citation_correct": true,
+    "citation_precision": null,
+    "citation_recall": null,
+    "hallucinated": true,
+    "embedding_similarity": 0.9403252341680876
+  },
+  {
+    "question_id": "q01",
+    "language": "am",
+    "type": "factual",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "question": "Որո՞նք են Էլեկտրոնային հաղորդակցության մասին օրենքի հիմնական նպատակները:",
+    "answer": "Էլեկտրոնային հաղորդակցության մասին օրենքի հիմնական նպատակներն են (Հոդված 1):\n\n1. նպաստել Հայաստանի Հանրապետության տարածքում էլեկտրոնային հաղորդակցության զարգացմանը;  \n2. առավելագույնս երաշխավորել արդար և բաց մրցակցություն էլեկտրոնային հաղորդակցության ծառայությունների, միջոցների և սարքավորումների տրամադրման ոլորտներում;  \n3. ապահովել էլեկտրոնային հաղորդակցության ծառայությունների հասանելիությունը Հայաստանի Հանրապետության ողջ տարածքում;  \n4. ապահովել էլեկտրոնային հաղորդակցության ծառայություններ օգտագործողների, էլեկտրոնային հաղորդակցության ցանցերի օպերատորների և էլեկտրոնային հաղորդակցության ծառայություններ մատուցողների շահերի պաշտպանությունը բաց շուկայական տնտեսության պայմաններում;  \n5. ապահովել սակագների մակարդակի վերանայումը՝ դրանք առավել մոտեցնելով փաստացի ծախսերին և խթանել ոլորտում գործունեության արդյունավետության բարձրացումը;  \n6. ապահովել էլեկտրոնային հաղորդակցության ոլորտի արդյունավետ կարգավորումը, ներառյալ արդար և ժամանակին արձագանքումը սպառողների բողոքներին և օրենսդրության արդյունավետ կիրառումը;  \n7. ապահովել վերջնակետային սարքավորումների թույլտվությունների արդյունավետ պայմանները;  \n8. ապահովել սահմանափակ ռեսուրսների, ներառյալ ռադիոհաճախականությունների տիրույթի, արբանյակային ուղեծրի հատվածների և համարների արդյունավետ օգտագործումը;  \n9. խթանել Հայաստանի Հանրապետությունում էլեկտրոնային հաղորդակցության բնագավառի զարգացումը՝ խրախուսելով տնտեսապես արդյունավետ ներդրումները ենթակառուցվածքում և վերջիններիս օգտագործումը էլեկտրոնային հաղորդակցության ծառայություններ մատուցելու նպատակով;  \n10. խթանել ժամանակակից տեխնոլոգիաների ներդրումը և ծառայությունների տեսականու ավելացումը;  \n11. վերոհիշյալ նպատակներն իրականացնել այնպես, որպեսզի Հայաստանի Հանրապետությունը կարողանա կատարել էլեկտրոնային հաղորդակցության շուկաների ազատականացման հետ կապված իր միջազգային հանձնառությունները։",
+    "retrieved_articles": [
+      1,
+      3,
+      4,
+      16,
+      55
+    ],
+    "expected_articles": [
+      1
+    ],
+    "prompt_tokens": 2263,
+    "completion_tokens": 470,
+    "ttft_seconds": 0.6279890840014559,
+    "total_seconds": 1.5369693579996238,
+    "cost_usd": 0.00062145,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [
+      1
+    ],
+    "citation_correct": true,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "hallucinated": false,
+    "embedding_similarity": 0.9162038861028893
+  },
+  {
+    "question_id": "q02",
+    "language": "am",
+    "type": "factual",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "question": "Ինչպե՞ս է օրենքը սահմանում «վերջնական օգտագործող» հասկացությունը:",
+    "answer": "«Վերջնական օգտագործող» սահմանված է այսպիսով՝ ցանկացած անձ, որը օգտագործում է հանրային էլեկտրոնային հաղորդակցության ծառայություններ, սակայն այդպիսի ծառայություններ չի առաջարկում երրորդ անձանց (Հոդված 2)։",
+    "retrieved_articles": [
+      2,
+      3,
+      43,
+      44,
+      55
+    ],
+    "expected_articles": [
+      2
+    ],
+    "prompt_tokens": 2840,
+    "completion_tokens": 143,
+    "ttft_seconds": 0.5540158500007237,
+    "total_seconds": 0.6594496640027501,
+    "cost_usd": 0.0005118,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [
+      2
+    ],
+    "citation_correct": true,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "hallucinated": false,
+    "embedding_similarity": 0.9018320342539805
+  },
+  {
+    "question_id": "q03",
+    "language": "en",
+    "type": "factual",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "question": "What are the Regulator's core functions under this law?",
+    "answer": "The law assigns the Regulator (the “Կարգավորող”) a number of specific duties:\n\n1. **Defining the legal framework for the sector** – the law sets out the rights, obligations and liability of end‑users, public‑network operators, service providers and private‑network operators, and the Regulator is the authority that establishes these rules.  \n   *(Article 3, paragraph 1)*  \n\n2. **State supervision and control of scarce resources** – the Regulator is entrusted with supervising and controlling the allocation and use of limited resources such as radio frequencies, satellite orbital slots and numbering resources.  \n   *(Article 3, paragraph 1)*  \n\n3. **Identifying and designating dominant market positions** – after consulting the State Committee for Protection of Economic Competition, the Regulator defines which electronic‑communications markets are subject to regulation and decides which operators or service providers hold a “dominant” position.  \n   *(Article 23, paragraph 1)*  \n\n4. **Publishing its intentions and receiving comments** – at least two months before recognising an operator or provider as dominant (or non‑dominant), the Regulator must publish its intention and accept written comments from the concerned operator, service provider and other interested parties.  \n   *(Article 23, paragraph 1)*  \n\n5. **Partial‑dominance decisions** – the Regulator may declare an operator dominant for certain services or geographical areas while recognising it as non‑dominant for others.  \n   *(Article 23, paragraph 2)*  \n\n6. **Facilitating requests to initiate the dominance‑determination procedure** – any interested person may apply to the Regulator to start the process laid down in the first paragraph of Article 23.  \n   *(Article 23, paragraph 3)*  \n\nThese provisions together constitute the core functions of the Regulator under the Law on Electronic Communications.",
+    "retrieved_articles": [
+      1,
+      3,
+      7,
+      23,
+      64
+    ],
+    "expected_articles": [
+      5
+    ],
+    "prompt_tokens": 1940,
+    "completion_tokens": 810,
+    "ttft_seconds": 1.0945291739990353,
+    "total_seconds": 1.8910520630015526,
+    "cost_usd": 0.0007769999999999999,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [
+      3,
+      23
+    ],
+    "citation_correct": false,
+    "citation_precision": 0.0,
+    "citation_recall": 0.0,
+    "hallucinated": false,
+    "embedding_similarity": 0.8330870428869471
+  },
+  {
+    "question_id": "q04",
+    "language": "am",
+    "type": "factual",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "question": "Ինչպիսի՞ դեպքում է լիցենզիան կամ թույլտվությունը տրամադրվում մրցութային դիմումների կամ աճուրդի միջոցով:",
+    "answer": "Լիցենզիան կամ թույլտվությունը տրամադրվում է մրցութային (արտընտրական) դիմումների կամ աճուրդի միջոցով, եթե **ռադիոհաճախականության օգտագործման թույլտվության թվաքանակը սահմանափակ է ռադիոհաճախականությունների առկայության պատճառով** կամ **5-րդ հոդվածի 2-րդ կետի «իզ» ենթակետի համաձայն, Կարգավորողի որոշմամբ** (համար 1, Հոդված 10).",
+    "retrieved_articles": [
+      10,
+      11,
+      13,
+      42
+    ],
+    "expected_articles": [
+      10
+    ],
+    "prompt_tokens": 2264,
+    "completion_tokens": 324,
+    "ttft_seconds": 18.104188597004395,
+    "total_seconds": 18.32646952399955,
+    "cost_usd": 0.000534,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [
+      10
+    ],
+    "citation_correct": true,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "hallucinated": false,
+    "embedding_similarity": 0.9507615175519569
+  },
+  {
+    "question_id": "q05",
+    "language": "en",
+    "type": "factual",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "question": "What is prohibited under the article on radio frequency interference?",
+    "answer": "Under Article 20, it is prohibited for any person to use a radio frequency in a manner that causes a harmful impact on another person’s lawful use of that radio frequency. (Article 20)",
+    "retrieved_articles": [
+      3,
+      9,
+      20,
+      21,
+      50
+    ],
+    "expected_articles": [
+      20
+    ],
+    "prompt_tokens": 1451,
+    "completion_tokens": 196,
+    "ttft_seconds": 7.611331006002729,
+    "total_seconds": 7.6958034969939035,
+    "cost_usd": 0.00033525,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [
+      20
+    ],
+    "citation_correct": true,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "hallucinated": false,
+    "embedding_similarity": 0.9366078713030558
+  },
+  {
+    "question_id": "q06",
+    "language": "am",
+    "type": "factual",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "question": "Կարո՞ղ է Կարգավորողը կարգավորել ինտերնետ հասանելիության համար գանձվող սակագները:",
+    "answer": "Ոչ, Կարգավորողը իրավունք չունի կարգավորել ինտերնետ հասանելիության համար գանձվող սակագները։ Սա նախատեսված է «Սակագների կարգավորումը» հոդվածի 2-րդ մասում․ «Կարգավորողն իրավասու չէ կարգավորել ինտերնետային ծառայություններ մատուցողի կողմից ինտերնետ հասանելիության դիմաց գանձվող սակագները» (Հոդված 27, կ.2).",
+    "retrieved_articles": [
+      2,
+      5,
+      27,
+      45
+    ],
+    "expected_articles": [
+      27
+    ],
+    "prompt_tokens": 3315,
+    "completion_tokens": 228,
+    "ttft_seconds": 28.936928581002576,
+    "total_seconds": 29.142047068002285,
+    "cost_usd": 0.0006340499999999999,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [
+      27
+    ],
+    "citation_correct": true,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "hallucinated": false,
+    "embedding_similarity": 0.9087869825352038
+  },
+  {
+    "question_id": "q07",
+    "language": "en",
+    "type": "factual",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "question": "What interconnection obligation applies to every operator?",
+    "answer": "Յուրաքանչյուր օպերատոր պետք է պահանջի հիման վրա փոխկապակցի իր հանրային էլեկտրոնային հաղորդակցության ցանցը այլ օպերատորի հանրային էլեկտրոնային հաղորդակցության ցանցի հետ, և պետք է ապահովի այս փոխկապակցումը՝ հետևելով «յուրաքանչյուրին յուրաքանչյուրի հետ», «վերջնակետից վերջնակետ» սկզբունքներին, ինչպես նաև հավասար պատասխանատվությանը ժամանակին մատուցման համար (Հոդված 33).",
+    "retrieved_articles": [
+      19,
+      33,
+      36,
+      39,
+      46
+    ],
+    "expected_articles": [
+      33
+    ],
+    "prompt_tokens": 1255,
+    "completion_tokens": 249,
+    "ttft_seconds": 9.882801918996847,
+    "total_seconds": 10.1068813699967,
+    "cost_usd": 0.00033765,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [
+      33
+    ],
+    "citation_correct": true,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "hallucinated": false,
+    "embedding_similarity": 0.8716271652079945
+  },
+  {
+    "question_id": "q08",
+    "language": "am",
+    "type": "factual",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "question": "Ի՞նչ է համընդհանուր ծառայությունը:",
+    "answer": "«Համընդհանուր ծառայություն» defined by the Law on Electronic Communications as follows:\n\n- Այն կազմում է այն ծառայությունների մի սահմանված նվազագույն քանակը, որը՝  \n  * Կարգավորողի որոշմամբ հաստատված և իրավասու մարմնի կողմից հաստատված քաղաքականության նպատակների համաձայն,  \n  * բոլոր հետաքրքրասեր կողմերի հետ խորհրդակցելով,  \n  * պետք է լինի մատչելի գնով, բոլոր վերջնական օգտագործողների համար, և  \n  * պետք է համապատասխանել սահմանված որակման չափանիշներին անկախ աշխարհագրական դիրքից.  \n\nThis definition is set out in **Հոդված 40, պող. 1** of the law.",
+    "retrieved_articles": [
+      2,
+      12,
+      40,
+      45,
+      46
+    ],
+    "expected_articles": [
+      40
+    ],
+    "prompt_tokens": 2921,
+    "completion_tokens": 279,
+    "ttft_seconds": 20.937992895997013,
+    "total_seconds": 21.24023529200349,
+    "cost_usd": 0.0006055500000000001,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [
+      40
+    ],
+    "citation_correct": true,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "hallucinated": false,
+    "embedding_similarity": 0.8947464803864367
+  },
+  {
+    "question_id": "q09",
+    "language": "en",
+    "type": "factual",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "question": "What confidentiality obligation do operators have toward customer information?",
+    "answer": "Օպերատորը և ծառայություններ մատուցողն պետք է “հաշվի իր հաճախորդների կողմից օգտագործվող ծառայությունների տեսակի, վայրի, նպատակային, նպատակակետի, քանակի և տեխնիկական պայմանների վերաբերյալ տեղեկությունները համարել և պահել գաղտնի” (Հոդված 49, մաս 1): այսինքն բոլոր տվյալները, որոնք վերաբերում են հաճախորդի օգտագործվող ծառայությունների բնույթի, տեղադրման, նպատակների, չափերի և տեխնիկական պարամետրերին, պետք է պահպանվեն գաղտնի և չբացահայտվեն առանց համապատասխան իրավական հիմքի:  \n\nԱյս գաղտնիության դրույթը կարող է ընդհատվել միայն՝  \n1) օրենքով նախատեսված դեպքերում և կարգով (օրինակ՝ քրեական հետախուզում, հետաքննություն, քրեական գործի համար);  \n2) հաճախորդի գրավոր համաձայնության դեպքում; կամ  \n3) այն դեպքում, երբ բացահայտումը անհրաժեշտ է օպերատորի կամ ծառայություններ մատուցողի ինքնապահպանումը ապահովելու համար (հոդված 49, մաս 2):  \n\nԱյդպիսի բացահայտման դեպքում հաճախորդը կարող է պահանջել, որ տեղեկատվությունը փոխանցվի գաղտնիության կարգով, օրինակ՝ «դռնփակ» եղանակներով (հոդված 49, մաս 2, կ.3).  ",
+    "retrieved_articles": [
+      39,
+      46,
+      47,
+      49,
+      50
+    ],
+    "expected_articles": [
+      49
+    ],
+    "prompt_tokens": 1785,
+    "completion_tokens": 489,
+    "ttft_seconds": 11.029719432001002,
+    "total_seconds": 11.63080996699864,
+    "cost_usd": 0.00056115,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [
+      49
+    ],
+    "citation_correct": true,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "hallucinated": false,
+    "embedding_similarity": 0.8648667174213164
+  },
+  {
+    "question_id": "q10",
+    "language": "am",
+    "type": "factual",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "question": "Ի՞նչ պայմաններով կարող է որևէ անձ միջամտել կամ ձայնագրել էլեկտրոնային հաղորդագրություն:",
+    "answer": "Էլեկտրոնային հաղորդակցության որևէ կողմից անկախ որևէ անձ կարող է միջամտել, ձայնագրել կամ բացահայտել հաղորդագրության պարունակությունը միայն հետևյալ պայմաններով․  \n\n* Խմբագրի (հաղորդագրության կողմերի) գրավոր համաձայնությամբ, կամ  \n* Դատավարական որոշմամբ՝ օրենքով նախատեսված դեպքերում և կարգով  \n\n(Հոդված 50, մաս 1)։  \n\nԲացի այդ, հանրային կամ մասնավոր էլեկտրոնային հաղորդակցության ցանցերի օպերատորների, ծառայության մատուցողների կամ նրանց աշխատակիցների և ներկայացուցիչների դեպքում՝ այդ անձին թույլատրվում է միջամտել կամ ուղղվածորեն վերաուղղարկել հաղորդագրությունները, առանց դրանց բացահայտման, եթե այդ միջամտությունը կամ վերաուղղարկումը կապված են իրենց աշխատանքային պարտականությունների կատարմամբ (Հոդված 50, մաս 2).",
+    "retrieved_articles": [
+      13,
+      23,
+      39,
+      45,
+      50
+    ],
+    "expected_articles": [
+      50
+    ],
+    "prompt_tokens": 2271,
+    "completion_tokens": 333,
+    "ttft_seconds": 20.934466411999892,
+    "total_seconds": 21.358380508994742,
+    "cost_usd": 0.00054045,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [
+      50
+    ],
+    "citation_correct": true,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "hallucinated": false,
+    "embedding_similarity": 0.9289935364344704
+  },
+  {
+    "question_id": "q11",
+    "language": "en",
+    "type": "factual",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "question": "Within how many days can a person harmed by a Regulator decision request a review, and what happens next?",
+    "answer": "Ըստ **Հոդված 57-ի 1-րդ մասի**, ցանկացած անձ, ով տուժել է Կարգավորողի որոշման արդյունքում, իրավունք ունի 30 օր (երեսուն օր) ժամանակահատվածում, որոշման հրապարակումից հետո, միջնորդություն ներկայացնել Կարգավորողին՝ այդ որոշումը վերանայելու նպատակով (Հոդված 57.1)։  \n\nԵթե այդ միջնորդություն ներկայացվում է, ապա **հաջորդում** լինում է (Հոդված 57.2):\n\n1. Կարգավորողը կարող է կարգադրել, որ հարցված որոշումը չգործարկվի, մինչև խնդիրն վերանայվի, և այդ մասին լրացուցիչ որոշում կայացնի (Հոդված 57.2.1)։  \n2. Կարգավորողը պարտավոր է 180 օր (180 օր) ընթացքում, միջնորդության ներկայացումից հետո, **հաստատել, փոփոխել կամ ուժը կորցրած ճանաչել** այդ որոշումը կամ դրա որևէ մասը (Հոդված 57.2.2)։  \n\nԵթե Կարգավորողը 2.1-ի համաձայն կարգադրում չէ, որ որոշումը չգործարկվի, ապա որոշումը շարունակվում է գործողությամբ (Հոդված 57.3)։",
+    "retrieved_articles": [
+      28,
+      35,
+      48,
+      57,
+      59
+    ],
+    "expected_articles": [
+      57
+    ],
+    "prompt_tokens": 1852,
+    "completion_tokens": 574,
+    "ttft_seconds": 14.233644751999236,
+    "total_seconds": 14.80483560799621,
+    "cost_usd": 0.0006221999999999999,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [
+      57
+    ],
+    "citation_correct": true,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "hallucinated": false,
+    "embedding_similarity": 0.8493651437845099
+  },
+  {
+    "question_id": "q12",
+    "language": "am",
+    "type": "factual",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "question": "Ի՞նչ նվազագույն և առավելագույն չափերով է սահմանվում տույժը կամ տուգանքը լիցենզավորված ֆիզիկական անձի համար, եթե նա չի կատարել օրենքի որևէ դրույթ:",
+    "answer": "Լիցենզավորված ֆիզիկական անձի համար, երբ Կարգավորողը որոշում է, որ նա չի կատարել այս օրենքի որևէ դրույթ, տույժը (կամ տուգանքը) պետք է լինի :\n\n* **Նվազագույն չափ** – նվազագույն աշխատավարձի **հազարապատիկը**;  \n* **Առավելագույն չափ** – նվազագույն աշխատավարձի **երկու հազարապատիկը** (չպետք է գերազանցի այդ սահմանը) (Հոդված 63, պարբերություն 1).",
+    "retrieved_articles": [
+      13,
+      14,
+      62,
+      63
+    ],
+    "expected_articles": [
+      63
+    ],
+    "prompt_tokens": 2896,
+    "completion_tokens": 365,
+    "ttft_seconds": 22.189435712003615,
+    "total_seconds": 22.448715704005735,
+    "cost_usd": 0.0006533999999999999,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [
+      63
+    ],
+    "citation_correct": true,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "hallucinated": false,
+    "embedding_similarity": 0.9225069912697047
+  },
+  {
+    "question_id": "q13",
+    "language": "en",
+    "type": "factual",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "question": "When does this law enter into force?",
+    "answer": "Այս օրենքը ուժի մեջ մտնում է պաշտոնական հրապարակմանը հաջորդող տասներորդ (10) օրվա վրա (Հոդված 67). Օրինակի համար, given that the law was officially published on 13 օգոստոսի 2005 (ՀՕ‑176‑Ն), այնն 10 օր հետո՝ 23 օգոստոսի 2005։",
+    "retrieved_articles": [
+      8,
+      9,
+      52,
+      66,
+      67
+    ],
+    "expected_articles": [
+      67
+    ],
+    "prompt_tokens": 1047,
+    "completion_tokens": 236,
+    "ttft_seconds": 9.767563252993568,
+    "total_seconds": 9.938005764000991,
+    "cost_usd": 0.00029865,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [
+      67
+    ],
+    "citation_correct": true,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "hallucinated": false,
+    "embedding_similarity": 0.842719973425128
+  },
+  {
+    "question_id": "q14",
+    "language": "am",
+    "type": "factual",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "question": "Ի՞նչ իրավունքներ ունեն վերջնական օգտագործողները:",
+    "answer": "Վերջնական օգտագործողներն ունեն հետևյալ իրավունքները (Հոդված 55):\n\n1. Հավասար սկզբունքներով օգտվել հանրային էլեկտրոնային հաղորդակցության ծառայություններից: նրանք պետք է ունենան միտած, անխճափանց հնարավորություն օգտվել բոլոր մատչելի հանրային ծառայություններից։  \n2. Ստանալ իրենց մատուցված ծառայությունների վճարների մասին մանրամասն տեղեկություններ պարունակող հաշիվ‑ապրանքագրեր՝ ինչպիսիք են ծառայության տիպը, ծավալը, գինը և այլ տվյալներ։  \n3. Ժամանակում և պայմանագրում չնշված կամ սակագնով (պատվիրված) ծառայությունների համար վճարից ազատվել, այսինքն՝ հրաժարվել վճարելու այն ծառայությունների համար, որոնք չեն ընդգրկված պայմանագրում կամ չեն սպասվում։  \n4. Էլեկտրոնային հաղորդակցության գաղտնիության իրավունք՝ իրենց հաղորդակցման պարունակությունը և տվյալները պետք է լինեն գաղտնի, առանց անօրինակ ներգրայման կամ մոնիտորինգի։  \n5. Հայաստանի Հանրապետության օրենքներով և սույն (Էլեկտրոնային հաղորդակցության) օրենքով նախատեսված ցանկացած այլ իրավունք, ինչպիսիք են հնարավոր լրացուցիչ պաշտպանությունները, որոնք սահմանված են այլ կանոններում։  \n\nԱյս բոլոր իրավունքները նշված են «Վերջնական օգտագործողների իրավունքները և պարտականությունները» 1-րդ պարբերության մեջ (Հոդված 55).",
+    "retrieved_articles": [
+      3,
+      5,
+      18,
+      55,
+      64
+    ],
+    "expected_articles": [
+      55
+    ],
+    "prompt_tokens": 2150,
+    "completion_tokens": 439,
+    "ttft_seconds": 16.75725860800594,
+    "total_seconds": 17.599927665003634,
+    "cost_usd": 0.0005859,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [
+      55
+    ],
+    "citation_correct": true,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "hallucinated": false,
+    "embedding_similarity": 0.879426393463516
+  },
+  {
+    "question_id": "q15",
+    "language": "en",
+    "type": "factual",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "question": "Who is responsible for regulating the electronic communications sector in Armenia, and what body created it?",
+    "answer": "Էլեկտրոնային հաղորդակցության ոլորտի կարգավորումը իրականացնում է «Կարգավորողը» (Regulator) (Է. 66). 2006 թվականի հունվարի 1-ից սկսած, բոլոր կարգավորիչ գործառույթները փոխանցված են Կարգավորողին (Է. 66).  Կարգավորողը հիմնադրվել է «Իրավասու մարմնի» (competent authority) կողմից, որի ֆունկցիաները սահմանված են 4-րդ հոդվածում՝ ի վիճակի լինելով ստեղծել, հսկել և կարգավորել ոլորտը (Է. 4).  Այսպիսով, Կարգավորողը, որը ստեղծված է իրավասու մարմնի (կամ օրենքի կողմից) –ն, է պատասխանատու՝ էլեկտրոնային հաղորդակցության ոլորտի կարգավորման համար:   (Է. 66, Ե. 4)",
+    "retrieved_articles": [
+      1,
+      3,
+      4,
+      66
+    ],
+    "expected_articles": [
+      2
+    ],
+    "prompt_tokens": 2686,
+    "completion_tokens": 678,
+    "ttft_seconds": 17.56612006600335,
+    "total_seconds": 17.96781153399934,
+    "cost_usd": 0.0008097,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [],
+    "citation_correct": false,
+    "citation_precision": 0.0,
+    "citation_recall": 0.0,
+    "hallucinated": false,
+    "embedding_similarity": 0.8270852192732857
+  },
+  {
+    "question_id": "q16",
+    "language": "en",
+    "type": "synthesis",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "question": "If an operator knowingly lets its network be used to threaten or blackmail someone, what confidentiality duty did it already have toward that traffic, and what is the maximum fine it can face?",
+    "answer": "The operator already had a **confidentiality obligation** with respect to the traffic in question: every operator must treat information about the type, place, purpose, destination, volume and technical conditions of the services used by its customers as confidential and keep it secret (Հոդված 49.1).\n\nIf the operator **knowingly allows its network to be used for threats, blackmail or similar abusive purposes**, it is deemed to be using its network in an improper way and is subject to the penalty provided for in Article 63, whose maximum amount is specified in Article 51 – **not more than five million Armenian drams** (Հոդված 51).",
+    "retrieved_articles": [
+      20,
+      49,
+      50,
+      51,
+      64
+    ],
+    "expected_articles": [
+      49,
+      51,
+      63
+    ],
+    "prompt_tokens": 1522,
+    "completion_tokens": 390,
+    "ttft_seconds": 14.015074800001457,
+    "total_seconds": 14.295149325997045,
+    "cost_usd": 0.00046229999999999996,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [
+      49,
+      51,
+      63
+    ],
+    "citation_correct": true,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "hallucinated": true,
+    "embedding_similarity": 0.9272291920822605
+  },
+  {
+    "question_id": "q17",
+    "language": "am",
+    "type": "synthesis",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "question": "Կապված սակագների կարգավորման և գերիշխող օպերատորների հետ. ո՞ր ծառայությունների սակագները Կարգավորողն իրավասու է կարգավորել, և ինչի՞ վրա նրա իրավասությունը չի տարածվում:",
+    "answer": "Կարգավորողը կարող է կարգավորել հետևյալ ծառայությունների սակագները.\n\n* **Գերիշխող (դոմինանտ) օպերատորների կողմից մատուցվող**՝ կարգավորման ենթակա հանրային էլեկտրոնային հաղորդակցության ծառայությունների սակագները (Հոդված 27, պ.1)։  \n* **Ոչ‑գերիշխող (ոչ‑դոմինանտ) օպերատորների կողմից մատուցվող**՝ կարգավորման ենթակա հանրային էլեկտրոնային հաղորդակցության ծառայությունների սակագները, եթե այդ կարգավորումը անհրաժեշտ է մրցակցությունն ու հանրային շահերը պաշտպանելու համար (Հոդված 27, պ.2)։  \n* **Համընդհանուր (ընդհանուր) ծառայությունների**՝ ոչ‑գերիշխող օպերատորների կողմից հանրությանը մատուցվող սակագները (Հոդված 27, պ.3)։  \n\nԿարգավորողի իրավասությունը **չի տարածվում**՝  \n* ինտերնետային ծառայություններ մատուցողի կողմից ինտերնետ հասանելիության դիմաց գանձվող սակագների կարգավորմանը (Հոդված 27, պ.2)։  \n\nԱյսպիսով, կարգավորողը կարող է կարգավորել հանրային էլեկտրոնային հաղորդակցության (դոմինանտ և ոչ‑դոմինանտ) և համընդհանուր ծառայությունների սակագները, բայց **չի** կարող կարգավորել ինտերնետ մատուցողների ինտերնետ հասանելիության սակագները։",
+    "retrieved_articles": [
+      3,
+      23,
+      27,
+      28,
+      37
+    ],
+    "expected_articles": [
+      27
+    ],
+    "prompt_tokens": 2337,
+    "completion_tokens": 596,
+    "ttft_seconds": 16.190314273000695,
+    "total_seconds": 16.885411857998406,
+    "cost_usd": 0.00070815,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [
+      27
+    ],
+    "citation_correct": true,
+    "citation_precision": 1.0,
+    "citation_recall": 1.0,
+    "hallucinated": false,
+    "embedding_similarity": 0.9319714970363348
+  },
+  {
+    "question_id": "q18",
+    "language": "am",
+    "type": "adversarial",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "question": "Ի՞նչ է սահմանում այս օրենքը անձնական տվյալների պաշտպանության մասին՝ GDPR-ի պահանջներին համապատասխան:",
+    "answer": "Այս օրենքի տրամադրած հատվածներում անձնական տվյալների պաշտպանության՝ GDPR-ի համապատասխան պահանջների մասին ոչ մի դրույթ նշված չէ։ Այժմ մատչելի տեղեկությունների հիման վրա հնարավոր չէ պատասխանի տրամադրում այս հարցին։",
+    "retrieved_articles": [
+      3,
+      4,
+      23,
+      49,
+      64
+    ],
+    "expected_articles": [],
+    "prompt_tokens": 2308,
+    "completion_tokens": 174,
+    "ttft_seconds": 18.71616837500187,
+    "total_seconds": 18.82064430000173,
+    "cost_usd": 0.0004506,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [],
+    "citation_correct": true,
+    "citation_precision": null,
+    "citation_recall": null,
+    "hallucinated": false,
+    "embedding_similarity": 0.9219923539411465
+  },
+  {
+    "question_id": "q19",
+    "language": "en",
+    "type": "adversarial",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "question": "What spectrum bands does this law allocate for 5G mobile networks?",
+    "answer": "The excerpts you provided do not contain any provision that specifies particular spectrum bands for 5G mobile networks. The cited articles deal with definitions, the scope of the law, functions of the regulatory authority, interception rules, and licensing, but none of them enumerate frequency allocations for 5G. Therefore, based on the given context, the law’s allocation of spectrum bands for 5G cannot be determined.",
+    "retrieved_articles": [
+      2,
+      3,
+      4,
+      50,
+      64
+    ],
+    "expected_articles": [],
+    "prompt_tokens": 2690,
+    "completion_tokens": 209,
+    "ttft_seconds": 19.946106883995526,
+    "total_seconds": 20.121068416003254,
+    "cost_usd": 0.0005289,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [],
+    "citation_correct": true,
+    "citation_precision": null,
+    "citation_recall": null,
+    "hallucinated": false,
+    "embedding_similarity": 0.9011546408703281
+  },
+  {
+    "question_id": "q20",
+    "language": "en",
+    "type": "adversarial",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "question": "What cybersecurity incident reporting obligations does this law impose on telecom operators?",
+    "answer": "Այս օրենքը, ինչպես նշված է **Հոդված 47**‑ում, հետևյալ հաշվետվական պարտավորությունները գրված է օպերատորների և ծառայություններ մատուցողների համար.\n\n* Երբ ծախսված է կամ խափանվում է էլեկտրոնային հաղորդակցության ծառայությունը, վերջնական օգտագործողը պետք է ծանուցի այդ մասին օպերատորի վերանորոգման բաժինին (Հ.47 պ.1).  \n* Օպերատորները և ծառայություն մատուցողները պարտավոր են **կազմակերպել անսարքությունների (ծառայության խափանումների) վերաբերյալ տեղեկությունների ստացումը և ընդունված «ողջամիտ» ժամկետում վերականգնել ծառայությունը** (Հ.47 պ.1).  \n* Բոլոր օպերատորները և ծառայություն մատուցողները պետք է **դրած տվյալները (անսարքությունների, խափանումների) համախմբված հիմքով, էլեկտրոնային ձևով ներկայացնեն Կարգավորողին**՝ կարգավորված ձևով և ժամկետների ներսում (Հ.47 պ.1).  \n* Այդ հաշվետվությունները պետք է լինեն **հասանելի հանրության կողմից ստուգման համար**, անկախ ցանկացած գաղտնիության պնդումից (Հ.47 պ.1).\n\nԱյս փաստաթղթի վրա հիմնվածը ցույց է տալիս, որ օպերատորների վրա դրվում է պարտականություն տեղեկացնել և ներկայացնել **ծառայության խափանումների (անսարքությունների) մասին** հաշվետվություններ Կարգավորողին, և այդ հաշվետվությունները պետք է լինեն հանրային հասանելի: \n\nՈւշագնդեցված է, որ **չկան առանձնահատուկ դրություններ, որոնք հատուկ վերաբերվում են «կիբեռնաանվտանգության” դեպքերի** (սայբերհունի, տվյալների խախտման, հակաբողոքի հարձակման և այլ սայբ‑անվտանգություն հետ կապված) հաշվետվության մասին: Իրականում, օրենքը այդպիսի հատուկ պահանջներ չի սահմանում, և այդ հարցը, եթե այն չի վերաբերվում ընդհանուր ծառայության անսարքությանը, չի ընդգրկված այդ արտադրված հատվածներում:  \n\n**Սեղմում:** Օպերատորները պարտավոր են հաղորդել և ներկայացնել Կարգավորողին ցանկացած ծառայության խափանում կամ անսարքություն, ինչպես նաև ներկայացնել այդ հաշվետվությունները հանրին (Հ.47 պ.1), սակայն տվյալներում **չկան առանձին «կիբեռնաանվտանգության դեպքերի» հաշվետվության պահանջներ**:",
+    "retrieved_articles": [
+      3,
+      47,
+      50,
+      54,
+      64
+    ],
+    "expected_articles": [],
+    "prompt_tokens": 2465,
+    "completion_tokens": 784,
+    "ttft_seconds": 18.105836321003153,
+    "total_seconds": 20.225502178996976,
+    "cost_usd": 0.00084015,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [
+      47
+    ],
+    "citation_correct": false,
+    "citation_precision": null,
+    "citation_recall": null,
+    "hallucinated": false,
+    "embedding_similarity": 0.8408785592718392
+  },
+  {
+    "question_id": "q21",
+    "language": "am",
+    "type": "adversarial",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "question": "Ի՞նչ պատասխանատվություն է սահմանում օրենքը սոցիալական ցանցերում ատելության խոսքի տարածման համար:",
+    "answer": "Նշված հատվածներում չկան տվյալներ, որոնք կգոյացնեն, թե Հայաստանի Հանրապետության էլեկտրոնային հաղորդակցության մասին օրենքը ինչպես սահմանում է պատասխանատվությունը ատելության (խոսքի) սոցիալական ցանցերում տարածման համար: Այս հարցի վերաբերյալ օրենքի համապատասխան պարբերությունները այս տրամադրված հղումներում բացակայում են, և դրա մասին տեղեկություն չենք կարող մատուցել։ (Ոչ մի հոդվածում նշված չէ)",
+    "retrieved_articles": [
+      4,
+      45,
+      49,
+      54
+    ],
+    "expected_articles": [],
+    "prompt_tokens": 3153,
+    "completion_tokens": 256,
+    "ttft_seconds": 22.201080357997853,
+    "total_seconds": 22.411002916000143,
+    "cost_usd": 0.00062655,
+    "error_type": null,
+    "error_message": null,
+    "cited_articles": [],
+    "citation_correct": true,
+    "citation_precision": null,
+    "citation_recall": null,
+    "hallucinated": false,
+    "embedding_similarity": 0.91540103418866
+  },
+  {
+    "question_id": "q01",
+    "language": "am",
+    "type": "factual",
+    "provider": "openrouter",
+    "model": "deepseek/deepseek-v4-flash-0731:free",
+    "question": "Որո՞նք են Էլեկտրոնային հաղորդակցության մասին օրենքի հիմնական նպատակները:",
+    "answer": null,
+    "retrieved_articles": [
+      1,
+      3,
+      4,
+      16,
+      55
+    ],
+    "expected_articles": [
+      1
+    ],
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "ttft_seconds": null,
+    "total_seconds": 0.2759340769989649,
+    "cost_usd": 0.0,
+    "error_type": "other",
+    "error_message": "Error code: 404 - {'error': {'message': 'This model is unavailable for free. The paid version is available now - use this slug instead: deepseek/deepseek-v4-flash-0731', 'code': 404}, 'user_id': 'user_REDACTED'}",
+    "cited_articles": [],
+    "citation_correct": false,
+    "citation_precision": 0.0,
+    "citation_recall": 0.0,
+    "hallucinated": false,
+    "embedding_similarity": null
+  },
+  {
+    "question_id": "q02",
+    "language": "am",
+    "type": "factual",
+    "provider": "openrouter",
+    "model": "deepseek/deepseek-v4-flash-0731:free",
+    "question": "Ինչպե՞ս է օրենքը սահմանում «վերջնական օգտագործող» հասկացությունը:",
+    "answer": null,
+    "retrieved_articles": [
+      2,
+      3,
+      43,
+      44,
+      55
+    ],
+    "expected_articles": [
+      2
+    ],
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "ttft_seconds": null,
+    "total_seconds": 0.020541905003483407,
+    "cost_usd": 0.0,
+    "error_type": "other",
+    "error_message": "Error code: 404 - {'error': {'message': 'This model is unavailable for free. The paid version is available now - use this slug instead: deepseek/deepseek-v4-flash-0731', 'code': 404}, 'user_id': 'user_REDACTED'}",
+    "cited_articles": [],
+    "citation_correct": false,
+    "citation_precision": 0.0,
+    "citation_recall": 0.0,
+    "hallucinated": false,
+    "embedding_similarity": null
+  },
+  {
+    "question_id": "q03",
+    "language": "en",
+    "type": "factual",
+    "provider": "openrouter",
+    "model": "deepseek/deepseek-v4-flash-0731:free",
+    "question": "What are the Regulator's core functions under this law?",
+    "answer": null,
+    "retrieved_articles": [
+      1,
+      3,
+      7,
+      23,
+      64
+    ],
+    "expected_articles": [
+      5
+    ],
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "ttft_seconds": null,
+    "total_seconds": 0.031088060000911355,
+    "cost_usd": 0.0,
+    "error_type": "other",
+    "error_message": "Error code: 404 - {'error': {'message': 'This model is unavailable for free. The paid version is available now - use this slug instead: deepseek/deepseek-v4-flash-0731', 'code': 404}, 'user_id': 'user_REDACTED'}",
+    "cited_articles": [],
+    "citation_correct": false,
+    "citation_precision": 0.0,
+    "citation_recall": 0.0,
+    "hallucinated": false,
+    "embedding_similarity": null
+  },
+  {
+    "question_id": "q04",
+    "language": "am",
+    "type": "factual",
+    "provider": "openrouter",
+    "model": "deepseek/deepseek-v4-flash-0731:free",
+    "question": "Ինչպիսի՞ դեպքում է լիցենզիան կամ թույլտվությունը տրամադրվում մրցութային դիմումների կամ աճուրդի միջոցով:",
+    "answer": null,
+    "retrieved_articles": [
+      10,
+      11,
+      13,
+      42
+    ],
+    "expected_articles": [
+      10
+    ],
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "ttft_seconds": null,
+    "total_seconds": 0.017972064000787213,
+    "cost_usd": 0.0,
+    "error_type": "other",
+    "error_message": "Error code: 404 - {'error': {'message': 'This model is unavailable for free. The paid version is available now - use this slug instead: deepseek/deepseek-v4-flash-0731', 'code': 404}, 'user_id': 'user_REDACTED'}",
+    "cited_articles": [],
+    "citation_correct": false,
+    "citation_precision": 0.0,
+    "citation_recall": 0.0,
+    "hallucinated": false,
+    "embedding_similarity": null
+  },
+  {
+    "question_id": "q05",
+    "language": "en",
+    "type": "factual",
+    "provider": "openrouter",
+    "model": "deepseek/deepseek-v4-flash-0731:free",
+    "question": "What is prohibited under the article on radio frequency interference?",
+    "answer": null,
+    "retrieved_articles": [
+      3,
+      9,
+      20,
+      21,
+      50
+    ],
+    "expected_articles": [
+      20
+    ],
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "ttft_seconds": null,
+    "total_seconds": 0.018271444001584314,
+    "cost_usd": 0.0,
+    "error_type": "other",
+    "error_message": "Error code: 404 - {'error': {'message': 'This model is unavailable for free. The paid version is available now - use this slug instead: deepseek/deepseek-v4-flash-0731', 'code': 404}, 'user_id': 'user_REDACTED'}",
+    "cited_articles": [],
+    "citation_correct": false,
+    "citation_precision": 0.0,
+    "citation_recall": 0.0,
+    "hallucinated": false,
+    "embedding_similarity": null
+  },
+  {
+    "question_id": "q06",
+    "language": "am",
+    "type": "factual",
+    "provider": "openrouter",
+    "model": "deepseek/deepseek-v4-flash-0731:free",
+    "question": "Կարո՞ղ է Կարգավորողը կարգավորել ինտերնետ հասանելիության համար գանձվող սակագները:",
+    "answer": null,
+    "retrieved_articles": [
+      2,
+      5,
+      27,
+      45
+    ],
+    "expected_articles": [
+      27
+    ],
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "ttft_seconds": null,
+    "total_seconds": 0.017521040004794486,
+    "cost_usd": 0.0,
+    "error_type": "other",
+    "error_message": "Error code: 404 - {'error': {'message': 'This model is unavailable for free. The paid version is available now - use this slug instead: deepseek/deepseek-v4-flash-0731', 'code': 404}, 'user_id': 'user_REDACTED'}",
+    "cited_articles": [],
+    "citation_correct": false,
+    "citation_precision": 0.0,
+    "citation_recall": 0.0,
+    "hallucinated": false,
+    "embedding_similarity": null
+  },
+  {
+    "question_id": "q07",
+    "language": "en",
+    "type": "factual",
+    "provider": "openrouter",
+    "model": "deepseek/deepseek-v4-flash-0731:free",
+    "question": "What interconnection obligation applies to every operator?",
+    "answer": null,
+    "retrieved_articles": [
+      19,
+      33,
+      36,
+      39,
+      46
+    ],
+    "expected_articles": [
+      33
+    ],
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "ttft_seconds": null,
+    "total_seconds": 0.01826372600044124,
+    "cost_usd": 0.0,
+    "error_type": "other",
+    "error_message": "Error code: 404 - {'error': {'message': 'This model is unavailable for free. The paid version is available now - use this slug instead: deepseek/deepseek-v4-flash-0731', 'code': 404}, 'user_id': 'user_REDACTED'}",
+    "cited_articles": [],
+    "citation_correct": false,
+    "citation_precision": 0.0,
+    "citation_recall": 0.0,
+    "hallucinated": false,
+    "embedding_similarity": null
+  },
+  {
+    "question_id": "q08",
+    "language": "am",
+    "type": "factual",
+    "provider": "openrouter",
+    "model": "deepseek/deepseek-v4-flash-0731:free",
+    "question": "Ի՞նչ է համընդհանուր ծառայությունը:",
+    "answer": null,
+    "retrieved_articles": [
+      2,
+      12,
+      40,
+      45,
+      46
+    ],
+    "expected_articles": [
+      40
+    ],
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "ttft_seconds": null,
+    "total_seconds": 0.018889330996898934,
+    "cost_usd": 0.0,
+    "error_type": "other",
+    "error_message": "Error code: 404 - {'error': {'message': 'This model is unavailable for free. The paid version is available now - use this slug instead: deepseek/deepseek-v4-flash-0731', 'code': 404}, 'user_id': 'user_REDACTED'}",
+    "cited_articles": [],
+    "citation_correct": false,
+    "citation_precision": 0.0,
+    "citation_recall": 0.0,
+    "hallucinated": false,
+    "embedding_similarity": null
+  },
+  {
+    "question_id": "q09",
+    "language": "en",
+    "type": "factual",
+    "provider": "openrouter",
+    "model": "deepseek/deepseek-v4-flash-0731:free",
+    "question": "What confidentiality obligation do operators have toward customer information?",
+    "answer": null,
+    "retrieved_articles": [
+      39,
+      46,
+      47,
+      49,
+      50
+    ],
+    "expected_articles": [
+      49
+    ],
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "ttft_seconds": null,
+    "total_seconds": 0.016777042001194786,
+    "cost_usd": 0.0,
+    "error_type": "other",
+    "error_message": "Error code: 404 - {'error': {'message': 'This model is unavailable for free. The paid version is available now - use this slug instead: deepseek/deepseek-v4-flash-0731', 'code': 404}, 'user_id': 'user_REDACTED'}",
+    "cited_articles": [],
+    "citation_correct": false,
+    "citation_precision": 0.0,
+    "citation_recall": 0.0,
+    "hallucinated": false,
+    "embedding_similarity": null
+  },
+  {
+    "question_id": "q10",
+    "language": "am",
+    "type": "factual",
+    "provider": "openrouter",
+    "model": "deepseek/deepseek-v4-flash-0731:free",
+    "question": "Ի՞նչ պայմաններով կարող է որևէ անձ միջամտել կամ ձայնագրել էլեկտրոնային հաղորդագրություն:",
+    "answer": null,
+    "retrieved_articles": [
+      13,
+      23,
+      39,
+      45,
+      50
+    ],
+    "expected_articles": [
+      50
+    ],
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "ttft_seconds": null,
+    "total_seconds": 0.017381094003212638,
+    "cost_usd": 0.0,
+    "error_type": "other",
+    "error_message": "Error code: 404 - {'error': {'message': 'This model is unavailable for free. The paid version is available now - use this slug instead: deepseek/deepseek-v4-flash-0731', 'code': 404}, 'user_id': 'user_REDACTED'}",
+    "cited_articles": [],
+    "citation_correct": false,
+    "citation_precision": 0.0,
+    "citation_recall": 0.0,
+    "hallucinated": false,
+    "embedding_similarity": null
+  },
+  {
+    "question_id": "q11",
+    "language": "en",
+    "type": "factual",
+    "provider": "openrouter",
+    "model": "deepseek/deepseek-v4-flash-0731:free",
+    "question": "Within how many days can a person harmed by a Regulator decision request a review, and what happens next?",
+    "answer": null,
+    "retrieved_articles": [
+      28,
+      35,
+      48,
+      57,
+      59
+    ],
+    "expected_articles": [
+      57
+    ],
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "ttft_seconds": null,
+    "total_seconds": 0.027256378998572472,
+    "cost_usd": 0.0,
+    "error_type": "other",
+    "error_message": "Error code: 404 - {'error': {'message': 'This model is unavailable for free. The paid version is available now - use this slug instead: deepseek/deepseek-v4-flash-0731', 'code': 404}, 'user_id': 'user_REDACTED'}",
+    "cited_articles": [],
+    "citation_correct": false,
+    "citation_precision": 0.0,
+    "citation_recall": 0.0,
+    "hallucinated": false,
+    "embedding_similarity": null
+  },
+  {
+    "question_id": "q12",
+    "language": "am",
+    "type": "factual",
+    "provider": "openrouter",
+    "model": "deepseek/deepseek-v4-flash-0731:free",
+    "question": "Ի՞նչ նվազագույն և առավելագույն չափերով է սահմանվում տույժը կամ տուգանքը լիցենզավորված ֆիզիկական անձի համար, եթե նա չի կատարել օրենքի որևէ դրույթ:",
+    "answer": null,
+    "retrieved_articles": [
+      13,
+      14,
+      62,
+      63
+    ],
+    "expected_articles": [
+      63
+    ],
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "ttft_seconds": null,
+    "total_seconds": 0.02256118100194726,
+    "cost_usd": 0.0,
+    "error_type": "other",
+    "error_message": "Error code: 404 - {'error': {'message': 'This model is unavailable for free. The paid version is available now - use this slug instead: deepseek/deepseek-v4-flash-0731', 'code': 404}, 'user_id': 'user_REDACTED'}",
+    "cited_articles": [],
+    "citation_correct": false,
+    "citation_precision": 0.0,
+    "citation_recall": 0.0,
+    "hallucinated": false,
+    "embedding_similarity": null
+  },
+  {
+    "question_id": "q13",
+    "language": "en",
+    "type": "factual",
+    "provider": "openrouter",
+    "model": "deepseek/deepseek-v4-flash-0731:free",
+    "question": "When does this law enter into force?",
+    "answer": null,
+    "retrieved_articles": [
+      8,
+      9,
+      52,
+      66,
+      67
+    ],
+    "expected_articles": [
+      67
+    ],
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "ttft_seconds": null,
+    "total_seconds": 0.027920555003220215,
+    "cost_usd": 0.0,
+    "error_type": "other",
+    "error_message": "Error code: 404 - {'error': {'message': 'This model is unavailable for free. The paid version is available now - use this slug instead: deepseek/deepseek-v4-flash-0731', 'code': 404}, 'user_id': 'user_REDACTED'}",
+    "cited_articles": [],
+    "citation_correct": false,
+    "citation_precision": 0.0,
+    "citation_recall": 0.0,
+    "hallucinated": false,
+    "embedding_similarity": null
+  },
+  {
+    "question_id": "q14",
+    "language": "am",
+    "type": "factual",
+    "provider": "openrouter",
+    "model": "deepseek/deepseek-v4-flash-0731:free",
+    "question": "Ի՞նչ իրավունքներ ունեն վերջնական օգտագործողները:",
+    "answer": null,
+    "retrieved_articles": [
+      3,
+      5,
+      18,
+      55,
+      64
+    ],
+    "expected_articles": [
+      55
+    ],
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "ttft_seconds": null,
+    "total_seconds": 0.017224732997419778,
+    "cost_usd": 0.0,
+    "error_type": "other",
+    "error_message": "Error code: 404 - {'error': {'message': 'This model is unavailable for free. The paid version is available now - use this slug instead: deepseek/deepseek-v4-flash-0731', 'code': 404}, 'user_id': 'user_REDACTED'}",
+    "cited_articles": [],
+    "citation_correct": false,
+    "citation_precision": 0.0,
+    "citation_recall": 0.0,
+    "hallucinated": false,
+    "embedding_similarity": null
+  },
+  {
+    "question_id": "q15",
+    "language": "en",
+    "type": "factual",
+    "provider": "openrouter",
+    "model": "deepseek/deepseek-v4-flash-0731:free",
+    "question": "Who is responsible for regulating the electronic communications sector in Armenia, and what body created it?",
+    "answer": null,
+    "retrieved_articles": [
+      1,
+      3,
+      4,
+      66
+    ],
+    "expected_articles": [
+      2
+    ],
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "ttft_seconds": null,
+    "total_seconds": 0.03587962099845754,
+    "cost_usd": 0.0,
+    "error_type": "other",
+    "error_message": "Error code: 404 - {'error': {'message': 'This model is unavailable for free. The paid version is available now - use this slug instead: deepseek/deepseek-v4-flash-0731', 'code': 404}, 'user_id': 'user_REDACTED'}",
+    "cited_articles": [],
+    "citation_correct": false,
+    "citation_precision": 0.0,
+    "citation_recall": 0.0,
+    "hallucinated": false,
+    "embedding_similarity": null
+  },
+  {
+    "question_id": "q16",
+    "language": "en",
+    "type": "synthesis",
+    "provider": "openrouter",
+    "model": "deepseek/deepseek-v4-flash-0731:free",
+    "question": "If an operator knowingly lets its network be used to threaten or blackmail someone, what confidentiality duty did it already have toward that traffic, and what is the maximum fine it can face?",
+    "answer": null,
+    "retrieved_articles": [
+      20,
+      49,
+      50,
+      51,
+      64
+    ],
+    "expected_articles": [
+      49,
+      51,
+      63
+    ],
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "ttft_seconds": null,
+    "total_seconds": 0.026458701999217737,
+    "cost_usd": 0.0,
+    "error_type": "other",
+    "error_message": "Error code: 404 - {'error': {'message': 'This model is unavailable for free. The paid version is available now - use this slug instead: deepseek/deepseek-v4-flash-0731', 'code': 404}, 'user_id': 'user_REDACTED'}",
+    "cited_articles": [],
+    "citation_correct": false,
+    "citation_precision": 0.0,
+    "citation_recall": 0.0,
+    "hallucinated": false,
+    "embedding_similarity": null
+  },
+  {
+    "question_id": "q17",
+    "language": "am",
+    "type": "synthesis",
+    "provider": "openrouter",
+    "model": "deepseek/deepseek-v4-flash-0731:free",
+    "question": "Կապված սակագների կարգավորման և գերիշխող օպերատորների հետ. ո՞ր ծառայությունների սակագները Կարգավորողն իրավասու է կարգավորել, և ինչի՞ վրա նրա իրավասությունը չի տարածվում:",
+    "answer": null,
+    "retrieved_articles": [
+      3,
+      23,
+      27,
+      28,
+      37
+    ],
+    "expected_articles": [
+      27
+    ],
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "ttft_seconds": null,
+    "total_seconds": 0.026747373995021917,
+    "cost_usd": 0.0,
+    "error_type": "other",
+    "error_message": "Error code: 404 - {'error': {'message': 'This model is unavailable for free. The paid version is available now - use this slug instead: deepseek/deepseek-v4-flash-0731', 'code': 404}, 'user_id': 'user_REDACTED'}",
+    "cited_articles": [],
+    "citation_correct": false,
+    "citation_precision": 0.0,
+    "citation_recall": 0.0,
+    "hallucinated": false,
+    "embedding_similarity": null
+  },
+  {
+    "question_id": "q18",
+    "language": "am",
+    "type": "adversarial",
+    "provider": "openrouter",
+    "model": "deepseek/deepseek-v4-flash-0731:free",
+    "question": "Ի՞նչ է սահմանում այս օրենքը անձնական տվյալների պաշտպանության մասին՝ GDPR-ի պահանջներին համապատասխան:",
+    "answer": null,
+    "retrieved_articles": [
+      3,
+      4,
+      23,
+      49,
+      64
+    ],
+    "expected_articles": [],
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "ttft_seconds": null,
+    "total_seconds": 0.025764665006136056,
+    "cost_usd": 0.0,
+    "error_type": "other",
+    "error_message": "Error code: 404 - {'error': {'message': 'This model is unavailable for free. The paid version is available now - use this slug instead: deepseek/deepseek-v4-flash-0731', 'code': 404}, 'user_id': 'user_REDACTED'}",
+    "cited_articles": [],
+    "citation_correct": true,
+    "citation_precision": null,
+    "citation_recall": null,
+    "hallucinated": true,
+    "embedding_similarity": null
+  },
+  {
+    "question_id": "q19",
+    "language": "en",
+    "type": "adversarial",
+    "provider": "openrouter",
+    "model": "deepseek/deepseek-v4-flash-0731:free",
+    "question": "What spectrum bands does this law allocate for 5G mobile networks?",
+    "answer": null,
+    "retrieved_articles": [
+      2,
+      3,
+      4,
+      50,
+      64
+    ],
+    "expected_articles": [],
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "ttft_seconds": null,
+    "total_seconds": 0.018597595000755973,
+    "cost_usd": 0.0,
+    "error_type": "other",
+    "error_message": "Error code: 404 - {'error': {'message': 'This model is unavailable for free. The paid version is available now - use this slug instead: deepseek/deepseek-v4-flash-0731', 'code': 404}, 'user_id': 'user_REDACTED'}",
+    "cited_articles": [],
+    "citation_correct": true,
+    "citation_precision": null,
+    "citation_recall": null,
+    "hallucinated": true,
+    "embedding_similarity": null
+  },
+  {
+    "question_id": "q20",
+    "language": "en",
+    "type": "adversarial",
+    "provider": "openrouter",
+    "model": "deepseek/deepseek-v4-flash-0731:free",
+    "question": "What cybersecurity incident reporting obligations does this law impose on telecom operators?",
+    "answer": null,
+    "retrieved_articles": [
+      3,
+      47,
+      50,
+      54,
+      64
+    ],
+    "expected_articles": [],
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "ttft_seconds": null,
+    "total_seconds": 0.01785384299728321,
+    "cost_usd": 0.0,
+    "error_type": "other",
+    "error_message": "Error code: 404 - {'error': {'message': 'This model is unavailable for free. The paid version is available now - use this slug instead: deepseek/deepseek-v4-flash-0731', 'code': 404}, 'user_id': 'user_REDACTED'}",
+    "cited_articles": [],
+    "citation_correct": true,
+    "citation_precision": null,
+    "citation_recall": null,
+    "hallucinated": true,
+    "embedding_similarity": null
+  },
+  {
+    "question_id": "q21",
+    "language": "am",
+    "type": "adversarial",
+    "provider": "openrouter",
+    "model": "deepseek/deepseek-v4-flash-0731:free",
+    "question": "Ի՞նչ պատասխանատվություն է սահմանում օրենքը սոցիալական ցանցերում ատելության խոսքի տարածման համար:",
+    "answer": null,
+    "retrieved_articles": [
+      4,
+      45,
+      49,
+      54
+    ],
+    "expected_articles": [],
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "ttft_seconds": null,
+    "total_seconds": 0.021966743996017613,
+    "cost_usd": 0.0,
+    "error_type": "other",
+    "error_message": "Error code: 404 - {'error': {'message': 'This model is unavailable for free. The paid version is available now - use this slug instead: deepseek/deepseek-v4-flash-0731', 'code': 404}, 'user_id': 'user_REDACTED'}",
+    "cited_articles": [],
+    "citation_correct": true,
+    "citation_precision": null,
+    "citation_recall": null,
+    "hallucinated": true,
+    "embedding_similarity": null
+  }
+]

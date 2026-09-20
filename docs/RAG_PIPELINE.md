@@ -134,7 +134,12 @@ account:
   assessment, not a hypothetical. **OpenRouter** replaced it: it hosts a rotating set of
   genuinely free `:free` model variants (verified live against its public,
   no-key-required `/models` endpoint), so `providers/openrouter_provider.py` calls
-  `deepseek/deepseek-v4-flash-0731:free`.
+  whatever `OPENROUTER_MODEL` names (default `google/gemma-4-31b-it:free` as of
+  2026-09-20). "Rotating" isn't theoretical: the original default,
+  `deepseek/deepseek-v4-flash-0731:free`, was retired from OpenRouter's free catalog
+  entirely two days after it was first chosen — see `docs/EVALUATION_REPORT.md`'s Run 2
+  for what that looked like in practice, including a second free model hitting sitewide
+  congestion right after the swap.
 - **Grok (xAI)** was added specifically because the assignment's example list names
   "Grok", easy to conflate with Groq (GroqCloud) — two unrelated companies. OpenAI was
   never added at all: as of this writing its API has no ongoing free tier either (a

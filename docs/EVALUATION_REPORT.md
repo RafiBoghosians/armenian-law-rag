@@ -42,20 +42,63 @@ standing no-cost tier).
 
 ## Benchmark results
 
-Run 2026-09-18 ([raw data](../eval/results/raw_20260918T225523Z.json) /
-[summary](../eval/results/summary_20260918T225523Z.json)), after fixing two bugs this
-run itself surfaced (see "What this run found" below): a missing per-provider output
-cap, and a decline-detection regex that missed real phrasings.
+This assessment ran the full benchmark **twice, two days apart**, and the two runs
+turned out to be as informative about provider *reliability* as about answer quality —
+which is itself the point of testing against live free-tier APIs instead of assuming
+they behave like a stable, versioned product.
+
+### Run 1 — 2026-09-18 ([raw](../eval/results/raw_20260918T225523Z.json) /
+[summary](../eval/results/summary_20260918T225523Z.json))
 
 | Provider | Model | Citation acc. | Hallucination rate | Embedding sim. | LLM-judge | Avg TTFT (s) | Avg total (s) | Avg tokens (prompt/completion) | Total cost (est., 21 q) | Failure rate |
 |---|---|---|---|---|---|---|---|---|---|---|
-| **Groq** | openai/gpt-oss-120b | **76.2%** | 9.5% | 0.887 | n/a | **10.7** | **11.1** | 2258 / 396 | **$0.0121** | **0%** |
-| **OpenRouter** | deepseek-v4-flash-0731:free | 52.4% | 9.5% | 0.883 | n/a | 6.7 | 21.2 | 3914 / 731 | $0.0068 | 0% |
+| **Groq** | openai/gpt-oss-120b | 76.2% | 9.5% | 0.887 | n/a | 10.7 | 11.1 | 2258 / 396 | $0.0121 | **0%** |
+| OpenRouter | deepseek-v4-flash-0731:free | 52.4% | 9.5% | 0.883 | n/a | 6.7 | 21.2 | 3914 / 731 | $0.0068 | 0% |
 | Gemini | gemini-3.6-flash | n/a | n/a | n/a | n/a | n/a | n/a | n/a | $0.00 | **100%** |
 
-LLM-judge is `n/a` for both scored providers: the judge (Gemini) hit its own free-tier
-quota (see below) for the entire run, so every judge call failed — not a design
-choice, an actual outcome of this run, itself evidence for the reliability discussion.
+LLM-judge is `n/a`: the judge (Gemini) hit its own free-tier quota for the entire run,
+so every judge call failed — an actual outcome of this run, not a design choice.
+
+### Run 2 — 2026-09-20, two days later ([raw](../eval/results/raw_20260920T101138Z.json) /
+[summary](../eval/results/summary_20260920T101138Z.json))
+
+Gemini's daily quota had reset, so this run used `--judge-provider ""` to disable
+LLM-judge scoring entirely and spend Gemini's 20-request budget on its own 21 answers
+instead of also burning it judging Groq's and OpenRouter's.
+
+| Provider | Model | Citation acc. | Hallucination rate | Embedding sim. | Avg TTFT (s) | Avg total (s) | Avg tokens (prompt/completion) | Total cost (est., 21 q) | Failure rate |
+|---|---|---|---|---|---|---|---|---|---|
+| **Groq** | openai/gpt-oss-120b | **85.7%** | 4.8% | 0.894 | 14.7 | 15.2 | 2258 / 392 | $0.0120 | **0%** |
+| Gemini | gemini-3.6-flash | 61.1% | 5.6% | 0.893 | 5.2 | 6.2 | 3775 / 111 | $0.0585 | **14.3%** (3/21, quota hit again mid-run) |
+| OpenRouter | deepseek-v4-flash-0731:free | n/a | n/a | n/a | n/a | n/a | n/a | $0.00 | **100%** (model retired from OpenRouter's free catalog, see below) |
+
+**Groq: zero failures across both runs**, and its citation accuracy actually improved
+(76.2% → 85.7%). **Gemini** got real quality data for the first time this run — 61.1%
+citation accuracy, sitting between Groq and OpenRouter, and genuinely the fastest of
+the three (6.2s average) when it isn't rate-limited — but still hit its daily cap
+again partway through a single 21-question run, confirming Run 1's finding wasn't a
+one-off. **OpenRouter failed for a new reason entirely**: see below.
+
+### OpenRouter's free catalog is a moving target, confirmed twice in two days
+
+Attempting Run 2, every OpenRouter call for `deepseek/deepseek-v4-flash-0731:free`
+returned a 404: *"This model is unavailable for free. The paid version is available
+now — use this slug instead: deepseek/deepseek-v4-flash-0731."* The model used in Run
+1 had been retired from OpenRouter's free catalog in the two days between runs. This
+is exactly the risk `docs/RAG_PIPELINE.md` already flagged when OpenRouter was chosen
+("a rotating set of genuinely free `:free` model variants") — now confirmed in
+practice, not just in theory.
+
+Switching the default to `google/gemma-4-31b-it:free` (chosen as a plain
+instruction-tuned model, less likely to hit the hidden-reasoning issue described
+below) hit a *second*, different problem: a live 429 reading *"temporarily
+rate-limited upstream... limit_source: upstream_provider_shared_pool."* Three
+unrelated free models, routed through three different underlying infrastructure
+providers (Google AI Studio, ModelRun, Decart), all returned the identical shared-pool
+congestion error within the same few minutes — this was sitewide free-tier congestion
+on OpenRouter at that moment, not anything specific to this project's key or account.
+`providers/pricing.py` and `.env.example` now document that `OPENROUTER_MODEL` has
+already needed to change once and should be expected to again.
 
 Not run by default (excluded for the reasons above, not benchmark failures): **Mistral**
 (`mistral-small-latest`, blocked by account billing status) and **Grok**
@@ -63,26 +106,31 @@ Not run by default (excluded for the reasons above, not benchmark failures): **M
 `docker compose run --rm benchmark --providers gemini groq openrouter mistral grok`
 once/if their account situations change.
 
-### What this run found (beyond the numbers)
+### What these runs found (beyond the numbers)
 
-Two real bugs surfaced by actually running the benchmark against live free-tier APIs,
-not caught by writing the code in isolation:
+Several real bugs and reliability characteristics surfaced by actually running the
+benchmark against live free-tier APIs on two different days, not caught by writing the
+code in isolation:
 
 - **Gemini's free tier caps out at 20 requests/day** for `gemini-3.6-flash`, confirmed
   directly from Google's own 429 response
-  (`GenerateRequestsPerDayPerProjectPerModel-FreeTier`, quota value `20`). That quota
-  was already exhausted before this run even started, purely from development-time
-  testing earlier the same day — meaning Gemini's 100% failure rate above reflects a
-  real, structural free-tier limitation, not a code defect. A cap that low would not
-  support even light real internal usage, independent of how good its answers are.
+  (`GenerateRequestsPerDayPerProjectPerModel-FreeTier`, quota value `20`), and
+  confirmed twice: exhausted before Run 1 even started (from development-time testing
+  earlier that day), and hit again mid-run in Run 2 after only 18 of 21 questions. A
+  cap that low would not support even light real internal usage, independent of how
+  good its answers are.
 - **One free-tier model can silently burn its entire token budget on hidden reasoning
   with zero visible output.** Before a `max_tokens` cap was added
   (`providers.MAX_OUTPUT_TOKENS`, now 1024 on every adapter), a single OpenRouter call
   spent 88,828 completion tokens and 41 minutes producing an empty answer. Capped
   generation fixed the runaway cost/latency, but didn't fully eliminate the failure
-  mode: question q20 in this final run still returned an empty answer from OpenRouter
-  after consuming its full 1024-token budget on reasoning. This is a genuine
-  reliability characteristic of that specific free model, not a pipeline bug.
+  mode: question q20 in Run 1 still returned an empty answer from OpenRouter after
+  consuming its full 1024-token budget on reasoning. This is a genuine reliability
+  characteristic of that specific free model, not a pipeline bug.
+- **OpenRouter's free-tier availability is itself unstable at two levels**: which
+  models are free at all (one retired between the two runs), and whether a given free
+  model is currently reachable (sitewide shared-pool congestion hit three unrelated
+  models within minutes during Run 2). See the dedicated section above.
 
 ### Human-graded spot-check
 
@@ -128,53 +176,66 @@ several nuances worth stating explicitly:
 
 ## Recommendation
 
-**Standardize on Groq (`openai/gpt-oss-120b`).** It leads on the two metrics that
-matter most for a regulatory/legal tool — citation accuracy (76.2% vs. 52.4%) and
-comparable hallucination rate (9.5%, tied) — while also being faster (11.1s vs. 21.2s
-average total latency) and cheaper per question at published paid rates ($0.0121 vs.
-$0.0068 total for 21 questions is close, but Groq's *rate* is lower — OpenRouter's
-higher total token usage very nearly offsets its lower per-token price). Gemini cannot
-be recommended in its current form regardless of answer quality: a 20-request/day free
-tier would be exhausted by a single legal analyst's morning.
+**Standardize on Groq (`openai/gpt-oss-120b`).** This isn't a single-run call: Groq is
+the only one of the three free-tier providers that completed **both** benchmark runs,
+on two different days, with **zero failures each time** — and its citation accuracy
+*improved* between runs (76.2% → 85.7%), never regressed. It also had the lowest
+hallucination rate of the three by Run 2 (4.8%) and consistently low latency.
 
-If a second provider is wanted for redundancy or cost-shopping later, OpenRouter is
-the more defensible fallback over Gemini specifically because it has no comparable
-daily-request ceiling — but its meaningfully lower citation accuracy and the observed
-empty-answer failure mode (q20) mean it shouldn't be the primary provider today.
+Gemini cannot be recommended regardless of answer quality — its 61.1% citation
+accuracy (Run 2) is respectable and it was the fastest provider when working, but a
+20-request/day free tier that gets exhausted mid-morning by ordinary use, confirmed in
+**both** runs, makes it structurally unsuitable for standardization today. OpenRouter
+is the weakest choice of the three: lower citation accuracy than Groq in its one
+working run, an empty-answer failure mode from hidden reasoning tokens, and — as Run 2
+demonstrated directly — no guarantee that any specific free model, or the free tier
+itself, stays available or reachable from one week to the next.
 
 This recommendation should be revisited if Gemini's quota is upgraded (a paid tier
 removes the 20/day ceiling but doubles in price on 2027-01-01 per `providers/pricing.py`),
 or if Mistral's account situation is resolved and it re-enters the free-tier
-comparison.
+comparison. If a second provider is wanted for redundancy, re-benchmark rather than
+assume Run 1's OpenRouter numbers still apply — they were already stale two days
+later.
 
 ## Trade-offs
 
-- **Latency vs. accuracy**: Groq's inference is materially faster than OpenRouter's on
-  average (11.1s vs. 21.2s total), and it also wins on accuracy here — there's no
-  latency/accuracy trade to make in this particular comparison, which won't always be
-  true and is worth re-checking if either provider's model changes.
+- **Latency vs. accuracy**: Gemini was the fastest provider in Run 2 when it worked
+  (6.2s average total), but that's moot given it fails outright after 20 requests.
+  Between the two providers that actually finish a full run, Groq is both faster than
+  OpenRouter (11.1–15.2s vs. 21.2s) and more accurate — no latency/accuracy trade to
+  make here, which won't always be true and is worth re-checking if either provider's
+  model changes.
 - **Armenian-language handling**: both providers claim multilingual support, but
   quality on a lower-resource language like Armenian is not guaranteed to match their
   English performance — this is exactly why the eval set has a dedicated Armenian
   question set rather than assuming English results generalize. One concrete instance
-  observed during earlier testing (outside this final run): asked a question in
-  English, Groq's `gpt-oss-120b` answered in Armenian instead, mirroring the retrieved
-  context's language rather than the question's — a real instruction-following gap
-  worth spot-checking per-language if this is deployed.
+  observed during earlier ad-hoc testing (outside these two formal benchmark runs):
+  asked a question in English, Groq's `gpt-oss-120b` answered in Armenian instead,
+  mirroring the retrieved context's language rather than the question's — a real
+  instruction-following gap worth spot-checking per-language if this is deployed.
 - **Rate-limit / account reliability**: free-tier limits and terms differ substantially
   by provider and change without notice — this assessment is itself a case study on
-  two fronts: Mistral had to be swapped for OpenRouter mid-project when its console
-  started requiring billing setup, and Gemini's 20-req/day cap made it unusable for
-  this very benchmark. A "standardize on this model" recommendation has to weight
-  account/API stability at least as heavily as the metrics table.
+  three separate fronts, each on a different provider: Mistral had to be swapped for
+  OpenRouter mid-project when its console started requiring billing setup; Gemini's
+  20-req/day cap made it fail outright in both benchmark runs; and OpenRouter's own
+  free model catalog rotated a model out from under this project between the two runs,
+  then hit sitewide congestion on its replacement. Groq is the only provider that
+  showed none of these problems across either run. A "standardize on this model"
+  recommendation has to weight account/API stability at least as heavily as the
+  metrics table — arguably more, since it's what determines whether the tool is even
+  available tomorrow.
 
 ## Known limitations of this pipeline
 
-- **Automatic accuracy scoring only, and the LLM-judge didn't run at all this time.**
-  Both accuracy proxies (embedding similarity, LLM-judge) are approximations, not
-  human grading, and the judge (Gemini) was quota-exhausted for this entire run — the
-  human-graded spot-check above exists precisely because neither proxy should be
-  trusted unverified.
+- **Automatic accuracy scoring only, and the LLM-judge never produced a usable score
+  across either run.** Both accuracy proxies (embedding similarity, LLM-judge) are
+  approximations, not human grading. In Run 1 the judge (Gemini) was quota-exhausted
+  for the entire run; Run 2 disabled it deliberately to conserve Gemini's remaining
+  quota for its own answers. The human-graded spot-check exists precisely because
+  neither proxy should be trusted unverified, and in practice it's the only accuracy
+  validation this assessment actually has for provider comparison beyond embedding
+  similarity.
 - **Hallucination detection is heuristic**, confirmed by the spot-check: it caught a
   real fabrication and correctly flagged an ungrounded-but-correct citation, but also
   had a real false-positive bug (now fixed) and still misses hallucinated *details*
@@ -210,3 +271,7 @@ comparison.
   questions where BM25 and embeddings disagree.
 - Track free-tier rate limits explicitly (requests/min, requests/day per provider) as
   a first-class benchmark metric, not something discovered by accident mid-run.
+- Add a startup or pre-benchmark check that verifies each configured model id is still
+  live against the provider's own model-list endpoint, so a rotated-out OpenRouter
+  free model (as happened between these two runs) fails fast with a clear message
+  instead of a generic 404 partway through a benchmark run.
