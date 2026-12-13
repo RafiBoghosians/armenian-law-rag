@@ -113,10 +113,36 @@ be undermined by any per-provider prompt tuning. The prompt instructs the model 
 2. cite article numbers inline,
 3. answer in the question's own language,
 4. explicitly decline when the context doesn't support an answer, rather than guessing,
-5. never state a specific number/date/reference ID unless it's verbatim in the context.
+5. never state a specific number/date/reference ID unless it's verbatim in the context,
+6. treat a greeting or small talk as exactly that, not a question rule 4 should decline,
+7. a real, well-formed excerpt on a different topic than the question is still a decline
+   under rule 4, not an answer.
 
 Rule 4 is what the adversarial eval questions test directly. Rule 5 was added after the
-spot-check found a fabricated decree number (see `docs/EVALUATION_REPORT.md`).
+spot-check found a fabricated decree number (see `docs/EVALUATION_REPORT.md`). Rule 6 was
+added after live testing showed Groq's `gpt-oss-120b` declining a plain "hello" under rule
+4, since there was no context relevant to a greeting, while Gemini answered it naturally
+without being told to. Rather than rely on one provider's own judgment to override a
+literal reading of rule 4, the exception is now stated directly in the prompt so every
+provider handles it the same way.
+
+Rule 7 was added after a repeatable failure found while re-testing eval question q21 (a
+social-media hate-speech question the law doesn't cover): retrieval always returns its 5
+closest matches even when none are genuinely relevant, and for this question one of them,
+Article 23 (how the regulator determines market dominance), is a real, complete, coherent
+procedure, just not one that answers the question. Across 20 repeated live calls (Groq),
+roughly half the time the model correctly declined, and roughly half the time it
+confidently explained Article 23 as though it were the answer, a real, well-cited,
+completely wrong response with no acknowledgment it wasn't addressing the actual question.
+Rule 7 alone didn't fully fix this (still failed about half the time even with a concrete
+worked example added to the prompt), and neither did lowering `TEMPERATURE` below. What
+did resolve the live demo risk was realizing this failure was narrow to q21's specific
+retrieval result, not a general problem: the eval set's other three adversarial questions
+(GDPR, 5G spectrum, cybersecurity incident reporting) were 100% reliable across repeated
+testing under the same setup. the live demo now uses the GDPR
+question instead of q21 for this reason. Rule 7 and the temperature change were kept
+regardless, since they're genuine improvements even though neither fully solved q21 on its
+own; see `docs/EVALUATION_REPORT.md` for how this shows up in the Run 3 numbers.
 
 Rule 3 alone turned out not to be reliable enough on its own: testing found Groq's
 `gpt-oss-120b` answering entirely in Armenian for English questions, consistently,
@@ -135,6 +161,21 @@ the underlying SDK's chat/generate call. Streaming is what makes TTFT measurable
 all, rather than only total latency. `providers/pricing.py` holds a static, dated,
 sourced $/1M-token table so cost is reported at each provider's published paid rate
 even though every call in this assessment runs on a free-tier key.
+
+Every adapter also now passes `TEMPERATURE = 0.1` (`providers/base.py`), applied
+uniformly so the benchmark's identical-pipeline comparison isn't biased toward whichever
+provider happened to have a lower default. None of the five had a temperature set before;
+each was running at its own provider's default, generally tuned for varied, natural-
+sounding output, not the repeatable behavior a legal assistant answering from fixed
+retrieved text should have. Not zero, since some models loop or degrade at temperature 0.
+
+`ProviderResponse.ok` also now treats a stream that completes without raising but
+produces no visible text as a failure (`error_type = "empty_response"`), not a successful
+empty answer. This was already a known risk, it's the exact scenario `MAX_OUTPUT_TOKENS`
+below exists for, but was still possible even with that cap in place, and a live Run 3
+benchmark call confirmed it: Gemini returned a `completion_tokens: 0` empty response that
+the benchmark's own summary logged as `"OK"` before this fix. See
+`docs/EVALUATION_REPORT.md` for how that changed the reported numbers.
 
 `generate()` also retries automatically (`tenacity`, up to 2 retries with exponential
 backoff), but only for errors classified as `rate_limit` or `timeout`. An `auth_error`
@@ -205,7 +246,27 @@ spot-check found a model inventing a specific decree number and date that weren'
 its context), turning one observed failure into a standing instruction against the
 whole class of mistake, not just a note in a report.
 
-## 7. Audit logging (`api/audit_log.py`)
+## 7. Human feedback (`api/feedback_log.py`, Ask tab thumbs up/down)
+
+Section 6 is an automated check, not a human judgment. Nothing in it involves an actual
+person deciding anything, so it shouldn't be described as human-in-the-loop on its own.
+The Ask tab has a real one: a thumbs up / thumbs down control under every answer. A
+click posts to `POST /feedback` with the question, answer, provider, model, and vote,
+which `api/feedback_log.py` appends to its own append-only log,
+`logs/feedback.jsonl`, kept separate from the audit log so an automated flag is never
+confused with an actual human opinion. Each `/ask` response carries a `request_id`
+(generated in `api/main.py`, also written to the matching audit log row), which the
+feedback row echoes back, so a vote can always be traced to the exact call and context
+it was judging.
+
+This is deliberately just a signal, not a training or auto-correction mechanism: there
+is no fine-tuning loop and no automatic prompt change triggered by a downvote. What it
+gives is the actual missing piece from Section 6, a real record of what a human thought
+of a specific answer, queryable the same way the audit log is (`grep '"vote": "down"'
+logs/feedback.jsonl`). Turning that into an automated retraining or prompt-update
+pipeline would be a reasonable next step, not something this version claims to do.
+
+## 8. Audit logging (`api/audit_log.py`)
 
 Every `/ask` call appends one line to `logs/audit_log.jsonl`: timestamp, the question,
 which provider/model answered, which articles were retrieved vs. actually cited, the
@@ -230,7 +291,7 @@ need a retention/redaction policy before going live (see §8), since a user's qu
 text is logged verbatim and could contain incidental personal information even though
 the law text itself contains none.
 
-## 8. Security and compliance considerations
+## 9. Security and compliance considerations
 
 - **Prompt injection surface is narrower than a general-purpose RAG system.** The only
   document ever retrieved from is one fixed, versioned government legal text ingested

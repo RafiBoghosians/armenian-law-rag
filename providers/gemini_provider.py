@@ -4,7 +4,7 @@ import time
 from google import genai
 from google.genai import types
 
-from providers.base import MAX_OUTPUT_TOKENS, LLMProvider
+from providers.base import MAX_OUTPUT_TOKENS, TEMPERATURE, LLMProvider
 
 
 class GeminiProvider(LLMProvider):
@@ -26,6 +26,7 @@ class GeminiProvider(LLMProvider):
             config=types.GenerateContentConfig(
                 system_instruction=system_prompt,
                 max_output_tokens=MAX_OUTPUT_TOKENS,
+                temperature=TEMPERATURE,
             ),
         )
         for chunk in stream:

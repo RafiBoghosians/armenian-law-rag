@@ -23,6 +23,15 @@ import tenacity
 # assistant's answers (a few cited paragraphs), not a token-budget squeeze.
 MAX_OUTPUT_TOKENS = 1024
 
+# Low, not zero: a legal assistant answering from fixed retrieved text should
+# give the same answer to the same question every time, not vary run to run.
+# Observed live: on a question with no genuinely relevant retrieved context,
+# the same call at each provider's default temperature sometimes correctly
+# declined and sometimes confidently explained an unrelated article as if it
+# answered the question, a roughly 50/50 split across repeated identical
+# calls. Zero is avoided since some models loop or degrade at temperature 0.
+TEMPERATURE = 0.1
+
 
 @dataclasses.dataclass
 class ProviderResponse:
@@ -34,12 +43,12 @@ class ProviderResponse:
     ttft_seconds: float | None
     total_seconds: float
     cost_usd: float
-    error_type: str | None = None  # None | "rate_limit" | "timeout" | "malformed_output" | "other"
+    error_type: str | None = None  # None | "rate_limit" | "timeout" | "malformed_output" | "empty_response" | "other"
     error_message: str | None = None
 
     @property
     def ok(self) -> bool:
-        return self.error_type is None and self.text is not None
+        return self.error_type is None and bool(self.text)
 
 
 class LLMProvider(ABC):
@@ -71,6 +80,11 @@ class LLMProvider(ABC):
         try:
             text, prompt_tokens, completion_tokens, ttft = retrying(self._call, system_prompt, user_prompt)
             total = time.monotonic() - start
+            # a stream that completes without raising but yields no visible
+            # text (e.g. a model that spends its whole token budget on hidden
+            # reasoning) is a failure, not a successful empty answer -- see
+            # MAX_OUTPUT_TOKENS above for the incident that first surfaced this
+            empty = not text
             return ProviderResponse(
                 provider=self.name,
                 model=self.model,
@@ -80,6 +94,8 @@ class LLMProvider(ABC):
                 ttft_seconds=ttft,
                 total_seconds=total,
                 cost_usd=estimate_cost_usd(self.name, self.model, prompt_tokens, completion_tokens),
+                error_type="empty_response" if empty else None,
+                error_message="Model returned no visible text" if empty else None,
             )
         except Exception as exc:  # noqa: BLE001 - classify below, don't crash the benchmark loop
             total = time.monotonic() - start

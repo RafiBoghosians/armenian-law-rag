@@ -13,9 +13,14 @@ rag.pipeline.answer_question checks, on every live call, whether the
 model cited an article that wasn't actually in its retrieved context,
 and that result lands here. It doesn't change that answer after the
 fact, but it means every ungrounded citation the system has ever
-produced is queryable in one place -- `grep '"ungrounded_citations": \[[^]]'
+produced is queryable in one place -- `grep '"ungrounded_citations": \\[[^]]'
 logs/audit_log.jsonl` finds every occurrence -- instead of only being
 noticed if someone happens to run a benchmark and read that one row.
+
+`request_id` links a row here to a row in `logs/feedback.jsonl` (see
+`api/feedback_log.py`), if a person using the Ask tab actually voted on
+that answer. That vote is the real human-in-the-loop signal; this file
+on its own is only an automated check, not a human judgment.
 """
 import dataclasses
 import json
@@ -27,6 +32,7 @@ LOG_PATH = pathlib.Path(__file__).resolve().parent.parent / "logs" / "audit_log.
 
 @dataclasses.dataclass
 class AuditEntry:
+    request_id: str
     question: str
     provider: str
     model: str

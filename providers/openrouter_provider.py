@@ -12,7 +12,7 @@ import time
 
 from openai import OpenAI
 
-from providers.base import MAX_OUTPUT_TOKENS, LLMProvider
+from providers.base import MAX_OUTPUT_TOKENS, TEMPERATURE, LLMProvider
 
 OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
 
@@ -38,6 +38,7 @@ class OpenRouterProvider(LLMProvider):
             ],
             stream=True,
             max_tokens=MAX_OUTPUT_TOKENS,
+            temperature=TEMPERATURE,
             extra_body={"usage": {"include": True}},  # OpenRouter's streaming-usage opt-in
         )
         for chunk in stream:

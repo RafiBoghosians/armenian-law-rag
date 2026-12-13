@@ -54,7 +54,7 @@ def load_combined(timestamps: list[str]) -> tuple[dict, list[dict]]:
     return summarize(all_rows), all_rows
 
 st.set_page_config(page_title="Electronic Communications Law Q&A", layout="wide")
-st.title("Law on Electronic Communications — Q&A")
+st.title("Law on Electronic Communications: Q&A")
 
 ask_tab, benchmark_tab, about_tab = st.tabs(["Ask", "Benchmark", "About this pipeline"])
 
@@ -64,35 +64,63 @@ with ask_tab:
     provider = st.radio("Model", ALL_PROVIDERS, format_func=lambda p: PROVIDER_LABELS[p], horizontal=True)
     question = st.text_area("Your question", placeholder="Օրինակ՝ Ի՞նչ է համընդհանուր ծառայությունը: / e.g. What is a universal service?")
 
+    if "last_answer" not in st.session_state:
+        st.session_state.last_answer = None
+    if "feedback_vote" not in st.session_state:
+        st.session_state.feedback_vote = None
+
     if st.button("Ask", type="primary") and question.strip():
         with st.spinner(f"Retrieving relevant articles and asking {provider}..."):
             try:
                 resp = requests.post(f"{API_BASE_URL}/ask", json={"question": question, "provider": provider}, timeout=60)
                 resp.raise_for_status()
-                data = resp.json()
+                st.session_state.last_answer = resp.json()
+                st.session_state.feedback_vote = None
             except Exception as exc:
                 st.error(f"Request failed: {exc}")
-                data = None
+                st.session_state.last_answer = None
 
-        if data:
-            if data["error_type"]:
-                st.error(f"Provider error ({data['error_type']}): answer generation failed.")
+    data = st.session_state.last_answer
+    if data:
+        if data["error_type"]:
+            st.error(f"Provider error ({data['error_type']}): answer generation failed.")
+        else:
+            if data["ungrounded_citations"]:
+                st.warning(
+                    f"⚠️ This answer cites Article(s) {', '.join(str(a) for a in data['ungrounded_citations'])}, "
+                    "but that article wasn't in the text retrieved for this question. The model may have recalled "
+                    "it from training data rather than the source provided here. Verify before relying on it."
+                )
+            st.markdown(data["answer"])
+            cols = st.columns(4)
+            cols[0].metric("Latency (total)", f"{data['total_seconds']:.2f}s")
+            cols[1].metric("Tokens (prompt/completion)", f"{data['prompt_tokens']}/{data['completion_tokens']}")
+            cols[2].metric("Cost (est.)", f"${data['cost_usd']:.5f}")
+            cols[3].metric("Cited articles", ", ".join(str(a) for a in data["cited_articles"]) or "none")
+
+            st.caption("Was this answer good? This is the actual human feedback signal, logged separately from the automated grounding check above.")
+            if st.session_state.feedback_vote:
+                st.caption(f"Feedback recorded: {'👍 good' if st.session_state.feedback_vote == 'up' else '👎 bad'}")
             else:
-                if data["ungrounded_citations"]:
-                    st.warning(
-                        f"⚠️ This answer cites Article(s) {', '.join(str(a) for a in data['ungrounded_citations'])}, "
-                        "but that article wasn't in the text retrieved for this question — the model may have "
-                        "recalled it from training data rather than the source provided here. Verify before relying on it."
-                    )
-                st.markdown(data["answer"])
-                cols = st.columns(4)
-                cols[0].metric("Latency (total)", f"{data['total_seconds']:.2f}s")
-                cols[1].metric("Tokens (prompt/completion)", f"{data['prompt_tokens']}/{data['completion_tokens']}")
-                cols[2].metric("Cost (est.)", f"${data['cost_usd']:.5f}")
-                cols[3].metric("Cited articles", ", ".join(str(a) for a in data["cited_articles"]) or "none")
+                fb_cols = st.columns([1, 1, 6])
+                vote = None
+                if fb_cols[0].button("👍 Good answer"):
+                    vote = "up"
+                if fb_cols[1].button("👎 Bad answer"):
+                    vote = "down"
+                if vote:
+                    payload = {k: data[k] for k in ("request_id", "question", "provider", "model", "answer")}
+                    try:
+                        requests.post(f"{API_BASE_URL}/feedback", json={**payload, "vote": vote}, timeout=10).raise_for_status()
+                    except Exception as exc:
+                        st.error(f"Could not record feedback: {exc}")
+                    else:
+                        st.session_state.feedback_vote = vote
+                        st.rerun()
 
-            with st.expander("Retrieved articles (context sent to the model)"):
-                st.write(sorted(data["retrieved_articles"]))
+        with st.expander("Retrieved articles (context sent to the model)"):
+            st.caption(f"Articles: {', '.join(str(a) for a in sorted(data['retrieved_articles']))}")
+            st.text(data["retrieved_context"])
 
 with benchmark_tab:
     st.caption(
@@ -165,11 +193,11 @@ This app answers questions about the Armenian **Law on Electronic Communications
 using retrieval-augmented generation:
 
 1. **Ingestion** (`ingestion/`): the law's HTML is parsed by its own article/chapter
-   headings into structured records — articles are the law's natural citable unit.
+   headings into structured records, since articles are the law's natural citable unit.
 2. **Chunking** (`ingestion/chunk.py`): one chunk per article; only unusually long
    articles are split, never mid-sentence and never across an article boundary.
 3. **Retrieval** (`retrieval/`): a fixed local multilingual embedding model plus BM25
-   keyword search, fused with reciprocal rank fusion — kept independent of the LLM
+   keyword search, fused with reciprocal rank fusion, kept independent of the LLM
    providers being benchmarked so retrieval quality can't bias the comparison.
 4. **Context assembly** (`rag/prompt_templates.py`): retrieved chunks are deduped,
    re-ordered by article number, and capped to a character budget.

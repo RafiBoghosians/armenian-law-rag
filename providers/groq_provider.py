@@ -3,7 +3,7 @@ import time
 
 from groq import Groq
 
-from providers.base import MAX_OUTPUT_TOKENS, LLMProvider
+from providers.base import MAX_OUTPUT_TOKENS, TEMPERATURE, LLMProvider
 
 
 class GroqProvider(LLMProvider):
@@ -27,6 +27,7 @@ class GroqProvider(LLMProvider):
             ],
             stream=True,
             max_tokens=MAX_OUTPUT_TOKENS,
+            temperature=TEMPERATURE,
         )
         for chunk in stream:
             delta = chunk.choices[0].delta.content if chunk.choices else None

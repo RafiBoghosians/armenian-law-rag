@@ -8,7 +8,7 @@ import time
 
 from openai import OpenAI
 
-from providers.base import MAX_OUTPUT_TOKENS, LLMProvider
+from providers.base import MAX_OUTPUT_TOKENS, TEMPERATURE, LLMProvider
 
 XAI_BASE_URL = "https://api.x.ai/v1"
 
@@ -34,6 +34,7 @@ class GrokProvider(LLMProvider):
             ],
             stream=True,
             max_tokens=MAX_OUTPUT_TOKENS,
+            temperature=TEMPERATURE,
             stream_options={"include_usage": True},
         )
         for chunk in stream:

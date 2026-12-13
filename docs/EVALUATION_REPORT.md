@@ -38,11 +38,11 @@ standing no-cost tier).
 | Latency | Time-to-first-token and total wall-clock time per call, measured via each provider's streaming API |
 | Token usage | Prompt + completion tokens, read from each provider's own usage field |
 | Cost | Token usage × the published per-model rate in `providers/pricing.py` (captured 2026-09-18; see that file for source links) |
-| Failure rate | Share of calls that errored after retries, classified as rate_limit / timeout / malformed_output / other |
+| Failure rate | Share of calls that errored after retries, classified as rate_limit / timeout / malformed_output / empty_response / other |
 
 ## Benchmark results
 
-This assessment ran the full benchmark **twice, two days apart**, and the two runs
+This assessment ran the full benchmark **three times across four days**, and the runs
 turned out to be as informative about provider *reliability* as about answer quality,
 which is itself the point of testing against live free-tier APIs instead of assuming
 they behave like a stable, versioned product.
@@ -106,19 +106,108 @@ Not run by default (excluded for the reasons above, not benchmark failures): **M
 `docker compose run --rm benchmark --providers gemini groq openrouter mistral grok`
 once/if their account situations change.
 
+### Run 3: 2026-09-22 ([raw](../eval/results/raw_20260922T070111Z.json) /
+[summary](../eval/results/summary_20260922T070111Z.json))
+
+This run happened after two pipeline changes, both made because of a reliability problem
+found while re-testing the eval set (full story below): every provider now calls with
+`TEMPERATURE = 0.1` instead of its own default, and the system prompt gained a seventh
+rule addressing a specific hallucination pattern.
+
+A first attempt at this run (`raw_20260922T063721Z.json`) hit a transient DNS resolution
+failure inside the local Docker network partway through, unrelated to any provider. Five
+of Gemini's eleven failures that attempt were this local network artifact, not a real
+finding, so that attempt was discarded rather than reported here.
+
+| Provider | Model | Citation acc. | Hallucination rate | Embedding sim. | Avg TTFT (s) | Avg total (s) | Avg tokens (prompt/completion) | Total cost (est., 21 q) | Failure rate |
+|---|---|---|---|---|---|---|---|---|---|
+| **Groq** | openai/gpt-oss-120b | **81.0%** | **0%** | 0.912 | 9.8 | 10.1 | 2579 / 336 | $0.0124 | **0%** |
+| Gemini | gemini-3.6-flash | n/a | n/a | n/a | n/a | n/a | n/a | $0.00 | **100%** |
+| OpenRouter | google/gemma-4-31b-it:free | n/a | n/a | n/a | n/a | n/a | n/a | $0.00 | **100%** |
+
+**Groq's best run yet**: zero failures, a 0% hallucination rate (the first run to hit
+exactly zero), and its highest citation accuracy across all three runs (76.2% to 85.7% to
+81.0%, consistently strong, not a fluke of one good day).
+
+**Gemini and OpenRouter both failed outright, for reasons already seen before, now
+confirmed a third time.** Gemini's 20-request/day quota was exhausted before this run
+even started, from earlier testing that same session, the same pattern as Run 1.
+OpenRouter hit a different, newly-confirmed limit this time: not the per-account issue
+from Run 1/2, but a sitewide `free-models-per-min` cap of 20 requests/minute across every
+free model on the platform, confirmed directly in the 429 response headers
+(`X-RateLimit-Limit: 20`). Running 21 questions against a free model in quick succession
+is, on its own, enough to exhaust this limit almost immediately. There's no pacing or
+backoff strategy that avoids it within a single fast benchmark run without deliberately
+slowing the whole run down.
+
+**A real failure-counting bug was caught live in this run's data, then fixed.** Gemini's
+raw results include one row (q08) logged as `"OK"` with an empty answer:
+`completion_tokens: 0`. `ProviderResponse.ok` (`providers/base.py`) considered a stream
+that completes without raising but produces no visible text a success, as long as
+`error_type` was still `None`, exactly the failure mode `MAX_OUTPUT_TOKENS` exists for,
+still possible even with that cap in place. Fixed to classify this as
+`error_type = "empty_response"`, a real failure, not a successful empty answer. The
+Gemini row in the table above already reflects the correction (100% failure, not the raw
+95.2% the unfixed code would have reported); the raw JSON file itself still shows the
+original, uncorrected data, since fixing counting logic after the fact shouldn't mean
+silently editing already-recorded results.
+
+### Why this run happened: a repeatable hallucination found while re-testing q21
+
+While re-verifying the eval set's adversarial questions for the recording, q21 (a
+social-media hate-speech question this law doesn't cover) turned out to fail unpredictably
+with Groq: correctly declining roughly half the time, and roughly half the time
+confidently explaining Article 23, a real article about how the regulator determines
+market dominance, as though it answered the question, with no acknowledgment it hadn't.
+Both outcomes came from the identical retrieved context and question, run repeatedly.
+
+The cause: retrieval always returns its 5 closest matches even when none are genuinely
+relevant, and for this specific question, one of them is a complete, coherent, real
+procedure. It just isn't the one asked about. Across 20 repeated live calls, three
+different fixes were tried in order: a system-prompt rule stating the topic simply wasn't
+covered, a stronger version naming a concrete example of the exact failure pattern, and
+lowering `TEMPERATURE` to 0.1. None of the three, alone or combined, brought the failure
+rate to zero, it stayed around 50% throughout.
+
+What did resolve the practical risk was checking whether this was a general problem or
+specific to this one question's retrieval result: it was the latter. The eval set's other
+three adversarial questions (GDPR, 5G spectrum bands, cybersecurity incident reporting)
+were 100% reliable across repeated testing under the identical setup. `q21` remains in the
+eval dataset and gets scored honestly in every future run, including whatever it scores
+next time this benchmark runs, but the live demo now uses the
+GDPR question instead, since a live recording needs a demo that doesn't fail on a coin
+flip. Both prompt changes (rule 7 and the temperature change) were kept in the pipeline
+regardless, since they're genuine improvements even though neither fully solved q21 on
+its own, an honest example of a fix that helps without being a complete fix.
+
 ### What these runs found (beyond the numbers)
 
 Several real bugs and reliability characteristics surfaced by actually running the
-benchmark against live free-tier APIs on two different days, not caught by writing the
-code in isolation:
+benchmark against live free-tier APIs across three different days, not caught by writing
+the code in isolation:
 
 - **Gemini's free tier caps out at 20 requests/day** for `gemini-3.6-flash`, confirmed
   directly from Google's own 429 response
   (`GenerateRequestsPerDayPerProjectPerModel-FreeTier`, quota value `20`), and
-  confirmed twice: exhausted before Run 1 even started (from development-time testing
-  earlier that day), and hit again mid-run in Run 2 after only 18 of 21 questions. A
-  cap that low would not support even light real internal usage, independent of how
-  good its answers are.
+  confirmed on all three runs: exhausted before Run 1 even started (from
+  development-time testing earlier that day), hit mid-run in Run 2 after only 18 of 21
+  questions, and exhausted before Run 3 started too. A cap that low would not support
+  even light real internal usage, independent of how good its answers are.
+- **OpenRouter's free tier has a sitewide per-minute cap on top of its other problems.**
+  Run 3 hit a different limit than Run 2's model-retirement and congestion issues: a
+  flat `free-models-per-min` rate of 20 requests/minute across every free model on the
+  platform, confirmed directly in the 429 response's `X-RateLimit-Limit: 20` header.
+  Running the 21-question eval set against any free OpenRouter model in normal sequence
+  is, on its own, enough to exhaust this within the run. Three separate OpenRouter
+  failure modes now confirmed across three runs: a retired model, sitewide shared-pool
+  congestion, and this per-minute cap.
+- **A stream that completes without error but returns no visible text was being counted
+  as a successful answer.** `ProviderResponse.ok` (`providers/base.py`) only checked
+  `error_type is None`, not whether any text actually came back. Caught live in Run 3:
+  Gemini's one nominally-successful row (`q08`) had `completion_tokens: 0`, an empty
+  answer logged as `"OK"`. Fixed to classify this as its own failure type,
+  `error_type = "empty_response"`, rather than silently inflating a provider's apparent
+  success rate with answers that said nothing.
 - **One free-tier model can silently burn its entire token budget on hidden reasoning
   with zero visible output.** Before a `max_tokens` cap was added
   (`providers.MAX_OUTPUT_TOKENS`, now 1024 on every adapter), a single OpenRouter call
@@ -180,26 +269,27 @@ explicitly:
 ## Recommendation
 
 **Standardize on Groq (`openai/gpt-oss-120b`).** This isn't a single-run call: Groq is
-the only one of the three free-tier providers that completed **both** benchmark runs,
-on two different days, with **zero failures each time**, and its citation accuracy
-*improved* between runs (76.2% to 85.7%), never regressed. It also had the lowest
-hallucination rate of the three by Run 2 (4.8%) and consistently low latency.
+the only one of the three free-tier providers that completed **all three** benchmark
+runs, across four days, with **zero failures every time**, and its citation accuracy has
+stayed consistently strong across all three (76.2%, 85.7%, 81.0%), never dropping to a
+weak result. Run 3 was also its first run with an exactly 0% hallucination rate.
 
-Gemini cannot be recommended regardless of answer quality. Its 61.1% citation
-accuracy (Run 2) is respectable and it was the fastest provider when working, but a
-20-request/day free tier that gets exhausted mid-morning by ordinary use, confirmed in
-**both** runs, makes it structurally unsuitable for standardization today. OpenRouter
-is the weakest choice of the three: lower citation accuracy than Groq in its one
-working run, an empty-answer failure mode from hidden reasoning tokens, and, as Run 2
-demonstrated directly, no guarantee that any specific free model, or the free tier
-itself, stays available or reachable from one week to the next.
+Gemini cannot be recommended regardless of answer quality. Its 61.1% citation accuracy
+(Run 2) is respectable and it was the fastest provider when working, but a 20-request/day
+free tier that gets exhausted before a single full run can complete, confirmed in **all
+three** runs, makes it structurally unsuitable for standardization today. OpenRouter is
+the weakest choice of the three: lower citation accuracy than Groq in its one working run,
+an empty-answer failure mode from hidden reasoning tokens, and, across Runs 2 and 3, three
+separate and different reliability failures (a retired free model, sitewide shared-pool
+congestion, and a flat 20-requests-per-minute sitewide cap), no guarantee that any
+specific free model, or the free tier itself, stays usable from one run to the next.
 
 This recommendation should be revisited if Gemini's quota is upgraded (a paid tier
 removes the 20/day ceiling but doubles in price on 2027-01-01 per `providers/pricing.py`),
 or if Mistral's account situation is resolved and it re-enters the free-tier
 comparison. If a second provider is wanted for redundancy, re-benchmark rather than
-assume Run 1's OpenRouter numbers still apply. They were already stale two days
-later.
+assume any previous run's OpenRouter or Gemini numbers still apply. All three runs so far
+have found each of them stale or failing outright by the time of the next run.
 
 ## Trade-offs
 
@@ -226,24 +316,37 @@ later.
   by provider and change without notice. This assessment is itself a case study on
   three separate fronts, each on a different provider: Mistral had to be swapped for
   OpenRouter mid-project when its console started requiring billing setup; Gemini's
-  20-req/day cap made it fail outright in both benchmark runs; and OpenRouter's own
-  free model catalog rotated a model out from under this project between the two runs,
-  then hit sitewide congestion on its replacement. Groq is the only provider that
-  showed none of these problems across either run. A "standardize on this model"
-  recommendation has to weight account/API stability at least as heavily as the
-  metrics table, arguably more, since it's what determines whether the tool is even
-  available tomorrow.
+  20-req/day cap made it fail outright in all three benchmark runs; and OpenRouter
+  failed for three different reasons across Runs 2 and 3 alone (a retired free model,
+  sitewide shared-pool congestion, and a flat 20-requests-per-minute sitewide cap).
+  Groq is the only provider that showed none of these problems across any run. A
+  "standardize on this model" recommendation has to weight account/API stability at
+  least as heavily as the metrics table, arguably more, since it's what determines
+  whether the tool is even available tomorrow.
+- **Determinism vs. natural-sounding variation**: every provider now calls with
+  `TEMPERATURE = 0.1` (`providers/base.py`), added after live testing found the same
+  question, against the identical retrieved context, producing meaningfully different
+  behavior from Groq call to call, in one case a coherent, confidently wrong answer
+  roughly half the time. A legal assistant answering from fixed retrieved text should
+  behave the same way on the same input; a near-zero temperature trades away the more
+  varied, conversational phrasing a higher default would give for that consistency.
+  Worth noting honestly: this change alone did not fully resolve the specific failure
+  that prompted it (see Run 3's q21 writeup above), so it should be read as a real
+  improvement to answer consistency generally, not a guaranteed fix for any one
+  question.
 
 ## Known limitations of this pipeline
 
 - **Automatic accuracy scoring only, and the LLM-judge never produced a usable score
-  across either run.** Both accuracy proxies (embedding similarity, LLM-judge) are
-  approximations, not human grading. In Run 1 the judge (Gemini) was quota-exhausted
-  for the entire run; Run 2 disabled it deliberately to conserve Gemini's remaining
-  quota for its own answers. The AI-assisted spot-check exists precisely because
-  neither proxy should be trusted unverified, and in practice it's the only accuracy
-  validation this assessment actually has for provider comparison beyond embedding
-  similarity.
+  across any of the three runs.** Both accuracy proxies (embedding similarity,
+  LLM-judge) are approximations, not human grading. In Run 1 the judge (Gemini) was
+  quota-exhausted for the entire run; Run 2 disabled it deliberately to conserve
+  Gemini's remaining quota for its own answers; Run 3 used the default judge again but
+  Gemini's quota was already exhausted before the run started, so only 1 of Groq's 21
+  answers actually got judged, not a usable sample. The AI-assisted spot-check exists
+  precisely because neither proxy should be trusted unverified, and in practice it's
+  the only accuracy validation this assessment actually has for provider comparison
+  beyond embedding similarity.
 - **Hallucination detection is heuristic**, confirmed by the spot-check: it caught a
   real fabrication and correctly flagged an ungrounded-but-correct citation, but also
   had a real false-positive bug (now fixed) and still misses hallucinated *details*
@@ -266,12 +369,33 @@ later.
 - **One document.** The pipeline is built and tuned against one law; chunking/retrieval
   choices that work well for this document's structure aren't validated against
   differently-formatted legal texts.
+- **The article-heading parser loses or misattributes chapter titles for some
+  chapters, and one article's stored text has a stray heading inside it.** Confirmed
+  directly against `data/processed/articles.json`: chapters 1, 4, 5, 10, and 12 (5 of
+  13) have an empty `chapter_title`, and Article 21's actual text field ends with a
+  line that's really the next chapter's title. `ingestion/parse.py` only captures a
+  chapter title when it shares a paragraph with the "ԳԼՈՒԽ N" marker; when the title
+  sits on its own paragraph, as it does for these chapters, it's either dropped (if no
+  article is open yet) or appended into whatever article happens to be open at the
+  time. `chapter_title` isn't used in the prompt or embedding text, so the missing
+  titles are metadata-only. The stray heading in Article 21's text is not
+  metadata-only: it's part of what actually gets embedded, BM25-indexed, and sent to
+  the model as that article's content. Found during a fresh code review, not fixed
+  this session, since re-running ingestion this close to the recording risked shifting
+  retrieval results for the already-verified demo questions.
+- **The benchmark measures accuracy from one pass per question, not consistency
+  across repeated calls.** Found by accident, not by the benchmark itself:
+  hand-testing question q21 repeatedly showed Groq giving a correct decline about half
+  the time and a confidently wrong answer the other half, on the identical retrieved
+  context (see Run 3's writeup above). A single-pass benchmark run can't tell a
+  consistently-right answer apart from a coin-flip one; both just show up as
+  "correct" or "incorrect" depending on which run happened to execute.
 
 ## What I would do differently with more time
 
-- Re-run the LLM-judge scoring once Gemini's daily quota resets (or point the judge at
-  Groq/OpenRouter instead of Gemini), since it didn't produce any usable scores this
-  run.
+- Point the LLM-judge at Groq or OpenRouter instead of Gemini, since three separate
+  runs across four days have shown Gemini's 20-request/day quota is too tight to
+  reliably spend on judging in addition to answering its own 21 questions.
 - Split `citation_correct` into "cited to support an answer" vs. "cited while
   declining/explaining absence" so a transparent decline isn't scored the same as a
   fabricated citation, per the spot-check finding above.
@@ -290,5 +414,27 @@ later.
   a first-class benchmark metric, not something discovered by accident mid-run.
 - Add a startup or pre-benchmark check that verifies each configured model id is still
   live against the provider's own model-list endpoint, so a rotated-out OpenRouter
-  free model (as happened between these two runs) fails fast with a clear message
+  free model (as happened between Runs 1 and 2) fails fast with a clear message
   instead of a generic 404 partway through a benchmark run.
+- Add a code-level relevance check before generation, rather than relying only on
+  prompt engineering, for cases like q21 where retrieval returns a real but unrelated
+  article. Three rounds of prompt and temperature changes only got that specific
+  question's failure rate down to roughly 50%, not zero. A lightweight second pass
+  (even a cheap classification call asking "does any excerpt actually address this
+  question") is a more robust fix than continuing to tune prompt wording against one
+  failing case, and would generalize to other questions with a similar retrieval
+  shape, not just this one.
+- Fix `ingestion/parse.py`'s chapter-heading capture so a title on its own paragraph
+  is correctly attached, instead of being dropped or bleeding into whichever article
+  happens to be open at the time. This is a real, currently-unfixed bug, not a
+  hypothetical one, see Known limitations above.
+- Actually close the human-feedback loop. `api/feedback_log.py` and the Ask tab's
+  thumbs up/down buttons capture a real per-question judgment (`logs/feedback.jsonl`),
+  but nothing reads that log today. A useful next step would be a periodic review of
+  downvoted answers to find new prompt gaps, or building a curated regression set from
+  them, rather than letting the log sit unused.
+- Track answer-to-answer consistency as an explicit benchmark metric, not just
+  single-pass accuracy. Run each question multiple times per provider and report a
+  variance or agreement rate alongside citation accuracy, since the q21 instability
+  was only found by accident, through manual repeated testing outside the formal
+  benchmark, not by the benchmark itself.

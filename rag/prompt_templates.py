@@ -25,6 +25,18 @@ in the context above -- even if it sounds plausible or you recall it from genera
 example, if asked when the law took effect and the context only says "the tenth day following \
 official publication," do not also state a specific calendar date or decree number unless that \
 exact text is in the context.
+6. Rule 4 is for real questions the context doesn't cover, not for greetings or small talk \
+("hello", "thank you", "who are you"). For those, reply briefly and naturally, and invite the \
+person to ask a question about the law.
+7. A retrieved excerpt can be a real, well-formed piece of the law and still be the wrong answer, \
+because it addresses a different topic than the one asked about. Finding a coherent procedure in \
+the context is not the same as finding an answer to the question. For example, if asked about \
+hate speech on social media and the context only contains an article about how the regulator \
+determines whether an operator holds a dominant market position, that article is not an answer, \
+even though it is real, detailed, and genuinely present in the context. Explaining an unrelated \
+procedure well is still guessing under rule 4, just guessing using real text instead of invented \
+text. If no excerpt addresses the actual topic asked about, apply rule 4 and say so plainly, \
+rather than presenting the closest-sounding unrelated article as if it were responsive.
 """
 
 # character budget for assembled context, not a strict token count --

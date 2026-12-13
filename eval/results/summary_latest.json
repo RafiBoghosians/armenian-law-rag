@@ -1,4 +1,32 @@
 {
+  "gemini": {
+    "n_questions": 21,
+    "n_failed": 20,
+    "failure_rate": 0.9523809523809523,
+    "citation_accuracy": 0.0,
+    "hallucination_rate": 0.0,
+    "avg_embedding_similarity": null,
+    "avg_llm_judge_score": null,
+    "avg_ttft_seconds": null,
+    "avg_total_seconds": 9.233965760999126,
+    "avg_prompt_tokens": 5253.0,
+    "avg_completion_tokens": 0.0,
+    "total_cost_usd": 0.00393975
+  },
+  "groq": {
+    "n_questions": 21,
+    "n_failed": 0,
+    "failure_rate": 0.0,
+    "citation_accuracy": 0.8095238095238095,
+    "hallucination_rate": 0.0,
+    "avg_embedding_similarity": 0.9120160326825901,
+    "avg_llm_judge_score": 1.0,
+    "avg_ttft_seconds": 9.781834436475904,
+    "avg_total_seconds": 10.11930939600002,
+    "avg_prompt_tokens": 2578.904761904762,
+    "avg_completion_tokens": 335.4761904761905,
+    "total_cost_usd": 0.01235055
+  },
   "openrouter": {
     "n_questions": 21,
     "n_failed": 21,
@@ -12,33 +40,5 @@
     "avg_prompt_tokens": null,
     "avg_completion_tokens": null,
     "total_cost_usd": 0.0
-  },
-  "gemini": {
-    "n_questions": 21,
-    "n_failed": 3,
-    "failure_rate": 0.14285714285714285,
-    "citation_accuracy": 0.6111111111111112,
-    "hallucination_rate": 0.05555555555555555,
-    "avg_embedding_similarity": 0.892782706194219,
-    "avg_llm_judge_score": null,
-    "avg_ttft_seconds": 5.239414482940286,
-    "avg_total_seconds": 6.160473682889763,
-    "avg_prompt_tokens": 3774.722222222222,
-    "avg_completion_tokens": 111.27777777777777,
-    "total_cost_usd": 0.05847000000000001
-  },
-  "groq": {
-    "n_questions": 21,
-    "n_failed": 0,
-    "failure_rate": 0.0,
-    "citation_accuracy": 0.8571428571428571,
-    "hallucination_rate": 0.047619047619047616,
-    "avg_embedding_similarity": 0.8936782967948078,
-    "avg_llm_judge_score": null,
-    "avg_ttft_seconds": 14.733455540619616,
-    "avg_total_seconds": 15.195532075333176,
-    "avg_prompt_tokens": 2257.6666666666665,
-    "avg_completion_tokens": 391.5238095238095,
-    "total_cost_usd": 0.012044850000000001
   }
 }
