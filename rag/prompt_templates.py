@@ -46,19 +46,28 @@ rather than presenting the closest-sounding unrelated article as if it were resp
 MAX_CONTEXT_CHARS = 12000
 
 
-def assemble_context(chunks: list[dict]) -> str:
+def select_chunks(chunks: list[dict]) -> list[dict]:
+    """The chunks that fit the context budget, i.e. what the model actually sees."""
     # sort by article number (not retrieval rank) so multi-article
     # synthesis questions read in a coherent, law-order sequence
     ordered = sorted(chunks, key=lambda c: (c["article_num"], c["part_index"]))
-    blocks = []
+    selected = []
     used = 0
     for c in ordered:
-        block = f"[{c['header']}]\n{c['text']}"
-        if used + len(block) > MAX_CONTEXT_CHARS and blocks:
+        size = len(_format_block(c))
+        if used + size > MAX_CONTEXT_CHARS and selected:
             break
-        blocks.append(block)
-        used += len(block)
-    return "\n\n".join(blocks)
+        selected.append(c)
+        used += size
+    return selected
+
+
+def _format_block(chunk: dict) -> str:
+    return f"[{chunk['header']}]\n{chunk['text']}"
+
+
+def assemble_context(chunks: list[dict]) -> str:
+    return "\n\n".join(_format_block(c) for c in select_chunks(chunks))
 
 
 def _detect_language_instruction(question: str) -> str:

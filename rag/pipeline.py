@@ -10,7 +10,7 @@ import dataclasses
 from providers import safe_generate
 from providers.base import ProviderResponse
 from rag.citations import ungrounded_citations as find_ungrounded_citations
-from rag.prompt_templates import SYSTEM_PROMPT, assemble_context, build_user_prompt
+from rag.prompt_templates import SYSTEM_PROMPT, assemble_context, build_user_prompt, select_chunks
 from retrieval.hybrid_retriever import HybridRetriever
 
 _retriever: HybridRetriever | None = None
@@ -39,6 +39,8 @@ class AnswerResult:
 
 def answer_question(question: str, provider_name: str, top_k: int = 5) -> AnswerResult:
     chunks = get_retriever().retrieve(question, top_k=top_k)
+    # anything over the budget never reaches the model, so it must not count as retrieved
+    chunks = select_chunks(chunks)
     context = assemble_context(chunks)
     user_prompt = build_user_prompt(question, context)
 

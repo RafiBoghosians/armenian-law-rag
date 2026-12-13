@@ -38,7 +38,7 @@ To run the full benchmark from the command line instead of the Benchmark tab:
 docker compose run --rm benchmark
 ```
 Raw results land in `eval/results/raw_<timestamp>.json`, with a per-model summary in
-`eval/results/summary_<timestamp>.json` (and `*_latest.json` symlinked copies).
+`eval/results/summary_<timestamp>.json` (and `*_latest.json` copies).
 
 ## Repo layout
 
@@ -69,6 +69,9 @@ from `eval/dataset.json`; the third is built to trigger the live grounding check
 
 ## Known constraints
 
+- Citation detection matches "Article 49" and "Հոդված 49", but not lists such as
+  "Articles 47 and 54" or the form "49-րդ հոդված", so both the live grounding check
+  and the citation metric can miss those.
 - Real API keys are required for a live demo/benchmark run; none are committed
   (`.env` is gitignored, see `.env.example`).
 - Free-tier rate limits mean a live "Run benchmark now" click in the UI can be slow
